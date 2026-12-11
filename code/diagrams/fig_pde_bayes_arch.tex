@@ -1,0 +1,154 @@
+\documentclass[border=5pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext,newtxmath}
+\usepackage{amsmath}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,fit,backgrounds,calc}
+
+\definecolor{FillBlue}{HTML}{E8F1F8}
+\definecolor{EdgeBlue}{HTML}{4A7EB3}
+\definecolor{FillGreen}{HTML}{E9F5EE}
+\definecolor{EdgeGreen}{HTML}{3B8E6C}
+\definecolor{FillOrange}{HTML}{FDF0E6}
+\definecolor{EdgeOrange}{HTML}{D47A3A}
+\definecolor{FillRed}{HTML}{FBEAEA}
+\definecolor{EdgeRed}{HTML}{C24B4B}
+\definecolor{FillPurple}{HTML}{F1ECF7}
+\definecolor{EdgePurple}{HTML}{7A5EA8}
+\definecolor{FillGray}{HTML}{F7F8FA}
+\definecolor{EdgeGray}{HTML}{8D99AE}
+\definecolor{Navy}{HTML}{1B365D}
+\definecolor{Ink}{HTML}{222222}
+\definecolor{ArrowInk}{HTML}{3B4252}
+
+\input{stair_icons.tex}
+
+\begin{document}
+\initStairIcons
+\begin{tikzpicture}[
+  font=\footnotesize\color{Ink},
+  blk/.style={rectangle, rounded corners=4pt, draw=#1, fill=white, line width=0.85pt, inner sep=5pt, align=center, text width=4.65cm},
+  chip/.style={rectangle, rounded corners=3.5pt, draw=#1, fill=#1!12, line width=0.8pt, inner sep=4pt, align=center, text width=2.22cm},
+  arr/.style={-{Stealth[length=4.8pt,width=3.6pt]}, line width=0.95pt, color=ArrowInk, rounded corners=3pt},
+  fbarr/.style={-{Stealth[length=4.5pt,width=3.4pt]}, line width=0.85pt, color=EdgeRed, dashed, rounded corners=3pt}
+]
+
+% ======== Column 1: Nonlinear Forward PDE ========
+\node[blk=EdgeGreen, fill=FillGreen!65!white] (pde_eq) at (-5.35, 3.25) {
+  \textbf{Free-Boundary Evolution PDE}\\[2pt]
+  $\frac{\partial w_s}{\partial t} = \sqrt{1+|\nabla w_s|^2}\, k_{\text{eff}}\sum\limits_{c,d}\Lambda_{c,d}\mathcal{K}_{c,d} + \nu_{\text{edge}}\nabla^2 w_s + r_{\text{env}}$
+};
+
+\node[blk=EdgeBlue, below=0.30cm of pde_eq] (pde_plot) {
+  \textbf{Physical Feedback Mechanisms}\\[3pt]
+  \begin{tikzpicture}[scale=0.45]
+    % Stone cross-section mini-plot
+    \fill[EdgeGray!22] (0,-0.4) -- (0,0.85) .. controls (1.2,0.72) and (2.1,0.18) .. (2.9,0.28) .. controls (3.35,0.30) and (3.45,0.05) .. (3.5,-0.4) -- cycle;
+    \draw[EdgeGray, dotted, line width=0.8pt] (0,0.88) -- (3.5,0.88) -- (3.5,-0.4);
+    \draw[EdgeRed, dashed, line width=0.8pt] (0,0.85) .. controls (1.6,0.75) and (2.3,-0.10) .. (3.0,0.25) -- (3.5,0.05);
+    \draw[EdgeGreen!90!black, line width=1.15pt] (0,0.85) .. controls (1.2,0.72) and (2.1,0.18) .. (2.9,0.28) .. controls (3.35,0.30) and (3.45,0.05) .. (3.5,-0.4);
+    \node[font=\tiny, color=EdgeGreen!80!black] at (1.55,1.22) {Boltzmann drift + nosing fillet};
+    % Counterflow arrows on right
+    \draw[-{Stealth[length=3.5pt]}, EdgeRed, line width=1.0pt] (4.4,0.85) -- (4.4,0.15);
+    \draw[-{Stealth[length=3.5pt]}, EdgeGreen!85!black, line width=1.0pt] (5.1,0.15) -- (5.1,0.85);
+    \node[font=\tiny, color=Ink] at (4.75,-0.18) {2D $\Lambda_{c,d}$};
+  \end{tikzpicture}\\[-1pt]
+  \scriptsize Descent ($2.76\times$ work) vs. Ascent $\cdot$ Deep bowl widening
+};
+
+\node[blk=EdgeOrange, below=0.30cm of pde_plot] (surr) {
+  \textbf{6D Surrogate $\widetilde{\mathcal{F}}_S(\boldsymbol{\vartheta})$ \& Consistency Gate}\\[1.5pt]
+  \scriptsize $\mathbf{S}(w_s) = (V_s, \bar{y}_w, \kappa_{\text{nosing}}, \sigma_x, \text{Kurt}_x, \mathcal{I}_{\text{cnt}})^\top$\\
+  Eval $<0.2\text{ ms}$ ($<0.3\%$ err) $\to$ Mahalanobis $D_{\text{prior}}^2, p_{\text{PPC}}$
+};
+
+\draw[arr] (pde_eq) -- (pde_plot);
+\draw[arr] (pde_plot) -- (surr);
+
+\begin{scope}[on background layer]
+  \node[rectangle, rounded corners=6pt, draw=EdgeGreen, fill=FillGray, dashed, line width=0.85pt,
+        fit=(pde_eq)(pde_plot)(surr), inner xsep=7pt, inner ysep=10pt, yshift=4pt] (col1) {};
+  \node[font=\footnotesize\bfseries\color{EdgeGreen!85!black}, anchor=north west, inner sep=3pt] at ($(col1.north west)+(4pt,-1pt)$)
+    {A. Nonlinear Forward Operator};
+\end{scope}
+
+% ======== Column 2: Cross-Step Bayesian Inverse & Renovation ========
+\node[blk=EdgePurple, fill=FillPurple!65!white] (mcmc) at (0.85, 2.85) {
+  \textbf{Cross-Step DE + 4-Chain MCMC}\\[3pt]
+  \begin{tikzpicture}[scale=0.45]
+    \draw[EdgeGray!70, line width=0.7pt] (0,0) -- (3.8,0) (0,0) -- (0,1.75);
+    \draw[EdgeBlue, dashed, fill=FillBlue!70, line width=0.8pt] (1.9,0.88) ellipse [x radius=1.25, y radius=0.52, rotate=-14];
+    \draw[EdgeRed, fill=FillRed!70, line width=0.9pt] (1.9,0.88) ellipse [x radius=0.75, y radius=0.30, rotate=-14];
+    \fill[EdgeRed] (1.95,0.85) circle (2.2pt);
+    \node[font=\tiny, color=Navy] at (1.9,-0.25) {Age $T_{\text{stair}}$};
+    \node[font=\tiny, color=Navy, rotate=90] at (-0.28,0.88) {$\lambda_{\text{daily}}$};
+    \node[font=\tiny\bfseries, color=EdgeRed] at (3.25,1.45) {96\% PICP};
+  \end{tikzpicture}\\[-1pt]
+  \scriptsize Global DE init $\to$ 4-chain MH ($\hat{R}<1.01$) $\to$ Reliability RI
+};
+
+\node[blk=EdgeRed, below=0.35cm of mcmc] (pelt) {
+  \textbf{End-Step Strip \& PELT Repairs}\\[2pt]
+  \begin{tikzpicture}[scale=0.42]
+    \draw[EdgeGray!70, line width=0.7pt] (0,0) -- (4.2,0) (0,0) -- (0,1.4);
+    \draw[EdgeGray, dashed, line width=0.8pt] (0.2,1.15) .. controls (0.4,0.88) .. (0.8,0.88) -- (2.1,0.88) -- (2.3,0.45) -- (3.6,0.45) .. controls (3.8,0.45) .. (4.0,0.62);
+    \draw[EdgeBlue!90!black, line width=1.05pt] (0.2,0.88) -- (2.1,0.88) (2.3,0.45) -- (4.0,0.45);
+    \draw[EdgeRed, dotted, line width=1.0pt] (2.2,0) -- (2.2,1.35);
+    \node[font=\tiny\bfseries, color=EdgeRed] at (2.85,1.15) {Step 19};
+  \end{tikzpicture}\\[-1pt]
+  \scriptsize Subtract $\psi_{\text{bound}}(s)$ ($\text{FPR}\to 0\%$) $\cdot$ Replace / Flip / Patch / Phased
+};
+
+\draw[arr] (mcmc) -- (pelt);
+\draw[fbarr] ($(pelt.west)+(-0.08,0)$) -- ++(-0.32,0) |- ($(mcmc.west)+(-0.08,0)$)
+  node[pos=0.25, left, font=\tiny\bfseries, color=EdgeRed, align=right, fill=FillGray, inner sep=1.5pt]{Clean\\[-1pt]$\mathcal{S}_{\text{intact}}$};
+
+\begin{scope}[on background layer]
+  \node[rectangle, rounded corners=6pt, draw=EdgePurple, fill=FillGray, dashed, line width=0.85pt,
+        fit=(mcmc)(pelt), inner xsep=7pt, inner ysep=10pt, yshift=4pt] (col2) {};
+  \node[font=\footnotesize\bfseries\color{EdgePurple!85!black}, anchor=north west, inner sep=3pt] at ($(col2.north west)+(4pt,-1pt)$)
+    {B. Bayesian Dating \& Repairs};
+\end{scope}
+
+% ======== Column 3: 4D Symmetry-Breaking Decoupling ========
+\node[blk=EdgeBlue, fill=FillBlue!65!white] (hyp) at (6.75, 2.95) {
+  \textbf{Hyperbola Symmetry Breaking}\\[3pt]
+  \begin{tikzpicture}[scale=0.45]
+    \draw[EdgeGray!70, line width=0.7pt] (0,0) -- (4.2,0) (0,0) -- (0,2.1);
+    % Hyperbola N_daily * T = const
+    \draw[Ink, line width=1.2pt] (0.45,1.85) .. controls (1.1,0.85) and (2.2,0.42) .. (3.9,0.28);
+    % Vertical g1 edge band
+    \fill[EdgeBlue!25, opacity=0.7] (0.85,0) rectangle (1.25,2.0);
+    \fill[EdgeBlue!25, opacity=0.7] (2.95,0) rectangle (3.35,2.0);
+    % Horizontal g3 roughness band
+    \fill[EdgeRed!22, opacity=0.7] (0,1.08) rectangle (4.1,1.42);
+    \fill[EdgeRed!22, opacity=0.7] (0,0.22) rectangle (4.1,0.52);
+    % Two resolved points
+    \fill[EdgeRed] (1.05,1.25) circle (3.2pt);
+    \fill[Navy] (3.15,0.36) circle (3.2pt);
+    \node[font=\tiny\bfseries, color=EdgeRed] at (1.95,1.58) {Burst};
+    \node[font=\tiny\bfseries, color=Navy] at (3.25,0.75) {Sparse};
+    \node[font=\tiny] at (2.1,-0.25) {$T_{\text{stair}}$};
+    \node[font=\tiny, rotate=90] at (-0.28,1.05) {$N_{\text{daily}}$};
+  \end{tikzpicture}\\[-1pt]
+  \scriptsize Intersects $N_{\text{daily}}\cdot T_{\text{stair}}=\text{const}$ cleanly
+};
+
+\node[chip=EdgeBlue, below=0.28cm of hyp, xshift=-1.22cm] (g1) {\textbf{$g_1$: Edge Clock}\\ \scriptsize $w_{\text{edge}}$ / Patina $\Delta E$};
+\node[chip=EdgeGreen, right=0.18cm of g1] (g2) {\textbf{$g_2$: Interval}\\ \scriptsize Moisture film $\Delta t$};
+\node[chip=EdgeRed, below=0.20cm of g1] (g3) {\textbf{$g_3$: Roughness $R_a$}\\ \scriptsize Polish vs. 3-body};
+\node[chip=EdgePurple, right=0.18cm of g3] (g4) {\textbf{$g_4$: Spread $\sigma_x$}\\ \scriptsize Crowd dispersion};
+
+\begin{scope}[on background layer]
+  \node[rectangle, rounded corners=6pt, draw=EdgeBlue, fill=FillGray, dashed, line width=0.85pt,
+        fit=(hyp)(g1)(g2)(g3)(g4), inner xsep=7pt, inner ysep=10pt, yshift=4pt] (col3) {};
+  \node[font=\footnotesize\bfseries\color{Navy}, anchor=north west, inner sep=3pt] at ($(col3.north west)+(4pt,-1pt)$)
+    {C. 4D Regime Decoupling};
+\end{scope}
+
+\draw[arr, line width=1.1pt, color=Navy] (col1.east) -- (col2.west);
+\draw[arr, line width=1.1pt, color=Navy] (col2.east) -- (col3.west);
+
+\end{tikzpicture}
+\end{document}

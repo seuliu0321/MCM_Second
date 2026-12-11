@@ -1,0 +1,172 @@
+\documentclass[border=5pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext,newtxmath}
+\usepackage{amsmath}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,fit,backgrounds,calc,shapes.arrows}
+
+% Core 3-color semantic O-award palette
+\definecolor{SteelLine}{HTML}{3D6D99}
+\definecolor{SteelTint}{HTML}{EDF4FA}
+\definecolor{BrickLine}{HTML}{A64B4B}
+\definecolor{BrickTint}{HTML}{FBF0F0}
+\definecolor{SageLine}{HTML}{368268}
+\definecolor{SageTint}{HTML}{EDF7F2}
+
+% Icon palette compatibility definitions for stair_icons.tex
+\definecolor{FillBlue}{HTML}{EDF4FA}
+\definecolor{EdgeBlue}{HTML}{3D6D99}
+\definecolor{FillGreen}{HTML}{EDF7F2}
+\definecolor{EdgeGreen}{HTML}{368268}
+\definecolor{FillOrange}{HTML}{FDF3E7}
+\definecolor{EdgeOrange}{HTML}{C47B2B}
+\definecolor{FillRed}{HTML}{FBF0F0}
+\definecolor{EdgeRed}{HTML}{A64B4B}
+\definecolor{FillPurple}{HTML}{F2EEF8}
+\definecolor{EdgePurple}{HTML}{6E5A99}
+\definecolor{FillGray}{HTML}{F7F8FA}
+\definecolor{EdgeGray}{HTML}{8D99AE}
+\definecolor{Navy}{HTML}{1B365D}
+\definecolor{Ink}{HTML}{222222}
+\definecolor{ArrowInk}{HTML}{3B4252}
+
+\input{stair_icons.tex}
+
+\begin{document}
+\initStairIcons
+\begin{tikzpicture}[
+  font=\footnotesize\color{Ink},
+  hdr/.style={rectangle, rounded corners=2pt, draw=#1, fill=white, line width=0.85pt, minimum height=0.60cm, align=center},
+  cardB/.style={rectangle, rounded corners=2pt, draw=SteelLine, fill=white, line width=0.75pt, align=center, inner sep=2.5pt},
+  cardR/.style={rectangle, rounded corners=2pt, draw=BrickLine, fill=white, line width=0.75pt, align=center, inner sep=2.5pt},
+  cardS/.style={rectangle, rounded corners=2pt, draw=SageLine, fill=white, line width=0.75pt, align=center, inner sep=2.5pt},
+  hollowR/.style={single arrow, draw=#1, fill=#1!12, line width=0.65pt, minimum height=0.44cm, minimum width=0.30cm, single arrow head extend=1.8pt, inner sep=0.5pt},
+  hollowU/.style={single arrow, shape border rotate=90, draw=SteelLine, fill=SteelTint, line width=0.6pt, minimum height=0.26cm, minimum width=0.22cm, single arrow head extend=1.5pt, inner sep=0.5pt},
+  hollowD/.style={single arrow, shape border rotate=270, draw=SageLine, fill=SageTint, line width=0.65pt, minimum height=0.32cm, minimum width=0.26cm, single arrow head extend=1.6pt, inner sep=0.5pt}
+]
+
+% ======== Top Twin Header Banners ========
+\node[hdr=SteelLine, minimum width=7.20cm] (hdrL) at (-4.00, 3.28)
+  {\textbf{\small\color{SteelLine!90!black}CHRONO-WEAR Core Physics Model}};
+\node[hdr=BrickLine, minimum width=7.20cm] (hdrR) at (4.00, 3.28)
+  {\textbf{\small\color{BrickLine!90!black}Further Archaeological Problems}};
+\node[hollowR=SteelLine] at (0.00, 3.28) {};
+
+% ======== Main Twin Dashed Outer Containers (Exact Equal Height) ========
+\draw[draw=SteelLine, fill=white, dashed, line width=0.85pt, rounded corners=3pt]
+  (-7.60, -3.05) rectangle (-0.40, 2.68);
+\draw[draw=BrickLine, fill=white, dashed, line width=0.85pt, rounded corners=3pt]
+  (0.40, -3.05) rectangle (7.60, 2.68);
+
+% Mid-height Stage-to-Stage bridge arrow
+\node[hollowR=SteelLine, minimum height=0.48cm] at (0.00, -0.18) {};
+
+% ======== Left Dashed Container: Stage I Physics Stack ========
+% Vertical Field Measurement Bar strictly constrained inside [-2.85, 2.48]
+\node[cardB, minimum width=0.72cm, minimum height=5.32cm, inner sep=1pt] (meas) at (-7.02, -0.185)
+  {\rotatebox{90}{\parbox{5.0cm}{\centering\textbf{\footnotesize Field Measurements (\$325)}}}};
+
+% Top Output Summary Bar (y = 1.92 .. 2.50)
+\node[cardB, minimum width=5.86cm, minimum height=0.56cm] (wvm) at (-3.51, 2.21)
+  {\textbf{\small Wear Volume \& 6D Morphology Model}};
+
+% Middle-Upper Sub-Modules (clean breathing room above & below)
+\node[cardB, minimum width=1.40cm, minimum height=0.68cm] (pde) at (-5.72, 1.14)
+  {\textbf{Nonlinear}\\[-0.5pt]\textbf{Wear PDE}};
+\node[cardB, minimum width=1.34cm, minimum height=0.68cm] (tilt) at (-4.24, 1.14)
+  {\textbf{RANSAC}\\[-0.5pt]\textbf{Tilt Strip}};
+
+\node at (-2.68, 1.38) {\scalebox{0.66}{\usebox{\iconClock}}};
+\node[cardB, minimum width=1.24cm, minimum height=0.42cm] (age) at (-2.68, 0.96)
+  {\textbf{Age ($T$)}};
+
+\node at (-1.28, 1.38) {\scalebox{0.66}{\usebox{\iconRunner}}};
+\node[cardB, minimum width=1.24cm, minimum height=0.42cm] (freq) at (-1.28, 0.96)
+  {\textbf{Frequency}};
+
+% Middle-Lower Row: Traffic Direction & Parallel Lanes
+\node[cardB, minimum width=2.84cm, minimum height=0.42cm] (dir) at (-4.98, 0.04)
+  {\textbf{Traffic Direction}};
+\node[cardB, minimum width=2.66cm, minimum height=0.42cm] (lanes) at (-1.98, 0.04)
+  {\textbf{Parallel Lanes}};
+
+% Bottom Foundation Frame: 2D Lane-Gait Coupling Tensor
+\draw[draw=SteelLine!85!black, fill=white, dashed, line width=0.7pt, rounded corners=2pt]
+  (-6.44, -2.85) rectangle (-0.58, -0.74);
+\node[cardB, minimum width=2.58cm, minimum height=0.48cm] (gaity) at (-4.98, -1.36)
+  {\textbf{Longitudinal Gait ($y$)}};
+\node[cardB, minimum width=2.58cm, minimum height=0.48cm] (lanex) at (-1.98, -1.36)
+  {\textbf{Lateral Lane ($x$)}};
+\node[cardB, minimum width=5.56cm, minimum height=0.48cm] (tensor) at (-3.51, -2.44)
+  {\textbf{2D Lane-Gait Coupling Tensor ($\Lambda_{c,d}$)}};
+
+% Strictly vertical hollow connectors centered inside generous whitespace gaps
+\node[hollowU, minimum height=0.22cm] at (-4.98, 1.70) {};
+\node[hollowU, minimum height=0.22cm] at (-1.98, 1.70) {};
+\node[hollowU, minimum height=0.20cm] at (-4.98, 0.52) {};
+\node[hollowU, minimum height=0.20cm] at (-1.98, 0.50) {};
+\node[hollowU, minimum height=0.24cm] at (-4.98, -0.45) {};
+\node[hollowU, minimum height=0.24cm] at (-1.98, -0.45) {};
+\node[hollowU, minimum height=0.24cm] at (-4.98, -1.91) {};
+\node[hollowU, minimum height=0.24cm] at (-1.98, -1.91) {};
+
+% ======== Right Dashed Container: 5 Equal-Spacing Method -> Problem Rows ========
+\node[cardR, minimum width=3.32cm, minimum height=0.78cm] (pL1) at (2.26, 1.90)
+  {\textbf{6D Consistency Test}\\[-0.5pt]\scriptsize $D_{\text{prior}}^2$ \& posterior $p_{\text{PPC}}$};
+\node[cardR, minimum width=2.84cm, minimum height=0.78cm] (pR1) at (5.98, 1.90)
+  {\textbf{Historical Fit}\\[-0.5pt]\scriptsize Validates prior beliefs};
+\node[hollowR=BrickLine] at (4.24, 1.90) {};
+
+\node[cardR, minimum width=3.32cm, minimum height=0.78cm] (pL2) at (2.26, 0.86)
+  {\raisebox{-1.5pt}{\scalebox{0.68}{\usebox{\iconClock}}}\;\textbf{Surrogate MCMC}\\[-0.5pt]\scriptsize 4-chain Bayesian dating};
+\node[cardR, minimum width=2.84cm, minimum height=0.78cm] (pR2) at (5.98, 0.86)
+  {\textbf{Age \& Reliability}\;\raisebox{-2pt}{\scalebox{0.68}{\usebox{\iconShield}}}\\[-0.5pt]\scriptsize Credible intervals \& $\mathrm{RI}$};
+\node[hollowR=BrickLine] at (4.24, 0.86) {};
+
+\node[cardR, minimum width=3.32cm, minimum height=0.78cm] (pL3) at (2.26, -0.18)
+  {\raisebox{-1.5pt}{\scalebox{0.68}{\usebox{\iconHammer}}}\;\textbf{Boundary-Free PELT}\\[-0.5pt]\scriptsize Strips end-step $\psi_{\text{bound}}(s)$};
+\node[cardR, minimum width=2.84cm, minimum height=0.78cm] (pR3) at (5.98, -0.18)
+  {\textbf{Repair History}\\[-0.5pt]\scriptsize Replace, flip, patch, phased};
+\node[hollowR=BrickLine] at (4.24, -0.18) {};
+
+\node[cardR, minimum width=3.32cm, minimum height=0.78cm] (pL4) at (2.26, -1.22)
+  {\textbf{Quarry BF \& Rings}\\[-0.5pt]\scriptsize Washboard \& log age};
+\node[cardR, minimum width=2.84cm, minimum height=0.78cm] (pR4) at (5.98, -1.22)
+  {\textbf{Source \& Tree Age}\;\raisebox{-2pt}{\scalebox{0.68}{\usebox{\iconTreeRing}}}\\[-0.5pt]\scriptsize Quarry origin \& $A_{\text{tree}}$};
+\node[hollowR=BrickLine] at (4.24, -1.22) {};
+
+\node[cardR, minimum width=3.32cm, minimum height=0.78cm] (pL5) at (2.26, -2.26)
+  {\raisebox{-1.5pt}{\scalebox{0.68}{\usebox{\iconRunner}}}\;\textbf{4D Symmetry Break}\\[-0.5pt]\scriptsize Edge, interval, $R_a$, spread};
+\node[cardR, minimum width=2.84cm, minimum height=0.78cm] (pR5) at (5.98, -2.26)
+  {\textbf{Crowd Regime}\\[-0.5pt]\scriptsize Burst vs.\ sparse crowds};
+\node[hollowR=BrickLine] at (4.24, -2.26) {};
+
+% ======== Bottom Twin Synthesis Banners (Sage Teal) ========
+\node[hollowD] at (-4.00, -3.26) {};
+\node[hollowD] at (4.00, -3.26) {};
+
+\draw[draw=SageLine, fill=white, dashed, line width=0.85pt, rounded corners=3pt]
+  (-7.60, -4.16) rectangle (7.60, -3.48);
+\node at (-6.95, -3.82) {\scalebox{0.82}{\usebox{\iconStairs}}};
+\node at (0.00, -3.82) {\textbf{\small\color{SageLine!90!black}Dual-Track Validation:}\;
+  Synthetic Digital Twin \;$\oplus$\; Heritage Benchmarks (Pisa $\cdot$ Wells $\cdot$ Historic Oak)};
+\node at (6.95, -3.82) {\scalebox{0.82}{\usebox{\iconStairs}}};
+
+\node[hollowD] at (0.00, -4.34) {};
+
+\draw[draw=SageLine, fill=white, dashed, line width=0.85pt, rounded corners=3pt]
+  (-7.60, -5.36) rectangle (7.60, -4.52);
+
+\node[cardS, minimum width=4.05cm, minimum height=0.56cm] (b1) at (-4.82, -4.94)
+  {\textbf{Sensitivity \& Ablation}};
+\node[cardS, minimum width=4.05cm, minimum height=0.56cm] (b2) at (0.00, -4.94)
+  {\textbf{Strengths \& Weaknesses}};
+\node[cardS, minimum width=4.05cm, minimum height=0.56cm] (b3) at (4.82, -4.94)
+  {\textbf{Conclusion \& Field Memo}\;\raisebox{-2pt}{\scalebox{0.72}{\usebox{\iconBulb}}}};
+
+\node[hollowR=SageLine] at (-2.41, -4.94) {};
+\node[hollowR=SageLine] at (2.41, -4.94) {};
+
+\end{tikzpicture}
+\end{document}

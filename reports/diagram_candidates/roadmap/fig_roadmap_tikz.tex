@@ -1,0 +1,151 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext,newtxmath}
+\usepackage{amsmath}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,fit,backgrounds,calc}
+
+\definecolor{FillBlue}{HTML}{E8F1F8}
+\definecolor{EdgeBlue}{HTML}{4A7EB3}
+\definecolor{FillGreen}{HTML}{E9F5EE}
+\definecolor{EdgeGreen}{HTML}{3B8E6C}
+\definecolor{FillOrange}{HTML}{FDF0E6}
+\definecolor{EdgeOrange}{HTML}{D47A3A}
+\definecolor{FillRed}{HTML}{FBEAEA}
+\definecolor{EdgeRed}{HTML}{C24B4B}
+\definecolor{FillPurple}{HTML}{F1ECF7}
+\definecolor{EdgePurple}{HTML}{7A5EA8}
+\definecolor{FillGray}{HTML}{F7F8FA}
+\definecolor{EdgeGray}{HTML}{8D99AE}
+\definecolor{Ink}{HTML}{222222}
+\definecolor{ArrowInk}{HTML}{3B4252}
+
+\begin{document}
+\begin{tikzpicture}[
+  font=\footnotesize\color{Ink},
+  mblue/.style={rectangle, rounded corners=4pt, draw=EdgeBlue, fill=FillBlue, line width=0.9pt, inner sep=5pt, align=center, text=Ink},
+  mgreen/.style={rectangle, rounded corners=4pt, draw=EdgeGreen, fill=FillGreen, line width=0.9pt, inner sep=5pt, align=center, text=Ink},
+  morange/.style={rectangle, rounded corners=4pt, draw=EdgeOrange, fill=FillOrange, line width=0.9pt, inner sep=5pt, align=center, text=Ink},
+  mred/.style={rectangle, rounded corners=4pt, draw=EdgeRed, fill=FillRed, line width=0.9pt, inner sep=5pt, align=center, text=Ink},
+  mpurple/.style={rectangle, rounded corners=4pt, draw=EdgePurple, fill=FillPurple, line width=0.9pt, inner sep=5pt, align=center, text=Ink},
+  zone/.style={rectangle, rounded corners=6pt, draw=EdgeGray, fill=FillGray, dashed, line width=0.8pt},
+  zonetitle/.style={font=\footnotesize\bfseries\color{Ink}, anchor=north west, inner sep=2pt},
+  arr/.style={-{Stealth[length=4.8pt,width=3.6pt]}, line width=0.9pt, color=ArrowInk, rounded corners=3pt},
+  fbarr/.style={-{Stealth[length=4.5pt,width=3.5pt]}, line width=0.85pt, color=EdgeRed, dashed, rounded corners=3pt}
+]
+
+% --- Stage I (Left Top) ---
+\node[mblue, text width=4.35cm] (kit) at (0, 0) {
+  \textbf{Low-Cost Field Kit (\mbox{$<\$350$})}\\[2pt]
+  \scriptsize 6 tools, 2 persons, 45 min/20 steps\\[-0.5pt]
+  SfM, Laser, Contour, Leeb/Shore, $R_a$, Macro
+};
+
+\node[mblue, text width=4.35cm, below=0.25cm of kit] (bench) {
+  \textbf{Literature \& Dual-Track Benchmarks}\\[2pt]
+  \scriptsize Synthetic Ground-Truth ($81\times 41$ SI grid)\\[-0.5pt]
+  Pisa Tower, Wells Cathedral, Historic Oak
+};
+
+% --- Stage II (Center Top) ---
+\node[mgreen, text width=4.45cm] (mod1) at (6.05, -0.85) {
+  \textbf{Module 1: Baseline Stripping}\\[2pt]
+  \scriptsize Unworn margin $\Omega_{\text{margin},s}$ extraction\\[-0.5pt]
+  RANSAC + Huber + $\lambda_\perp(\mathbf{n}_{\text{tread}}\!\cdot\!\mathbf{n}_{\text{riser}})^2$\\[-0.5pt]
+  Net wear $w_{\text{obs},s}(x,y)$ \& volume $V_{\text{obs},s}$
+};
+
+\node[mgreen, text width=4.75cm, right=0.55cm of mod1] (mod2) {
+  \textbf{Module 2: Nonlinear Wear PDE}\\[2pt]
+  \scriptsize Normal projection $\sqrt{1+|\nabla w_s|^2}$\\[-0.5pt]
+  Nosing fillet diffusion $\nu_{\text{edge}}(\kappa)\nabla^2 w_s$\\[-0.5pt]
+  Boltzmann deep-groove drift feedback\\[-0.5pt]
+  2D Lane-Gait Tensor $\Lambda_{c,d}$ (Up vs. Down)
+};
+
+% --- Stage III (Bottom Left-Center) ---
+\node[morange, text width=4.45cm] (sp1) at (0.05, -5.25) {
+  \textbf{SP1 / Module 3: Traffic Inversion}\\[2pt]
+  \scriptsize Cross-step flux conservation ($\mathcal{S}_{\text{intact}}$)\\[-0.5pt]
+  Closed-form moment init + L-BFGS-B\\[-0.5pt]
+  Infer $\hat{N}_{\text{total}}, \hat{\alpha}_{\text{up}}, \hat{m}, \hat{\boldsymbol{\pi}}, \hat{\zeta}$\\[-0.5pt]
+  4-Regime ID ($\mathcal{I}_{\text{counter}}$ vs. 1D failure)
+};
+
+\node[mred, text width=4.85cm] (sp2) at (5.55, -5.25) {
+  \textbf{SP2 / Module 4: Dating \& Renovation}\\[2pt]
+  \scriptsize \textbf{4.1} 6D Prior Consistency ($D_{\text{prior}}^2, p_{\text{PPC}}$)\\[-0.5pt]
+  \textbf{4.2} Fast Surrogate (\mbox{$<0.2\text{ ms}$}) + DE-MCMC ($\text{RI}$)\\[-0.5pt]
+  \textbf{4.3} Subtract $\psi_{\text{bound}}(s)$ + PELT Changepoint\\[-0.5pt]
+  4-Type Renovation Diagnosis ($\mathcal{S}_{\text{rep}}$)
+};
+
+\node[mpurple, text width=4.70cm] (sp3) at (11.15, -5.25) {
+  \textbf{SP3 / Module 5: Provenance \& 4D Decouple}\\[2pt]
+  \scriptsize \textbf{5.1} Stone Quarry $\ln BF$ \& Wood $A_{\text{tree}} \neq T_{\text{stair}}$\\[-0.5pt]
+  Washboard ring micro-relief $\Delta z_{\text{ring}}$\\[-0.5pt]
+  \textbf{5.2} 4D Orthogonal Channels ($g_1$--$g_4$)\\[-0.5pt]
+  Break $N_{\text{daily}}\!\cdot\!T_{\text{stair}}$ hyperbola (4 quads)
+};
+
+\node[rectangle, rounded corners=3pt, draw=EdgeRed, fill=white, dashed, line width=0.8pt, inner sep=3.5pt, text width=9.2cm, align=center] (fb) at (5.55, -7.15) {
+  \scriptsize\textit{Intact-Step Refinement Loop:} Update $\mathcal{S}_{\text{intact}} = \{1,\dots,S\} \setminus \hat{\mathcal{S}}_{\text{rep}}$ for unbiased dating \& provenance
+};
+
+% --- Stage IV (Right Column) ---
+\node[mblue, text width=4.45cm] (play) at (17.25, -0.45) {
+  \textbf{5.3 Archaeologist Field Playbook}\\[2pt]
+  \scriptsize Tier A (\mbox{$<15\%$}), Tier B (\mbox{$15\text{--}30\%$}), Tier C\\[-0.5pt]
+  Indoor/Outdoor $\times$ Wide/Narrow $\times$ Depth
+};
+
+\node[mgreen, text width=4.35cm, below=0.55cm of play] (val) {
+  \textbf{Dual-Track Validation}\\[2pt]
+  \scriptsize Synthetic Truth vs. Pisa / Wells / Oak\\[-0.5pt]
+  6 Sensitivity \& Ablation Experiments
+};
+
+\node[morange, text width=4.35cm, below=0.55cm of val] (qa) {
+  \textbf{Reproducibility \& Gates}\\[2pt]
+  \scriptsize $\text{SEED}=2025$, SI Units, Vector PDFs\\[-0.5pt]
+  Gates $\text{G0}\text{--}\text{G3}$, $\text{G}_{\text{VIS}}$, $\text{G}_{\text{REPRO}}$
+};
+
+% --- Background Containers (non-overlapping with generous header padding) ---
+\begin{scope}[on background layer]
+  \node[zone, fit=(kit)(bench), inner sep=8pt, yshift=6pt] (z1) {};
+  \node[zonetitle] at ($(z1.north west)+(0.12,-0.05)$) {Stage I: Nondestructive Input};
+
+  \node[zone, fit=(mod1)(mod2), inner sep=8pt, yshift=6pt, minimum height=3.4cm] (z2) {};
+  \node[zonetitle] at ($(z2.north west)+(0.12,-0.05)$) {Stage II: Reconstruction \& Nonlinear PDE Core};
+
+  \node[zone, fit=(sp1)(sp2)(sp3)(fb), inner xsep=8pt, inner ysep=10pt, yshift=5pt] (z3) {};
+  \node[zonetitle] at ($(z3.north west)+(0.12,-0.05)$) {Stage III: Coupled Subproblem Inference Modules};
+
+  \node[zone, fit=(play)(val)(qa), inner xsep=8pt, inner ysep=10pt, yshift=6pt] (z4) {};
+  \node[zonetitle] at ($(z4.north west)+(0.12,-0.05)$) {Stage IV: Delivery \& QA};
+\end{scope}
+
+% --- Orthogonal Routing Arrows (Clean Channels) ---
+\draw[arr] (kit.east) -- ++(0.32,0) |- ($(mod1.west)+(0,0.22)$);
+\draw[arr] (bench.east) -- ++(0.32,0) |- ($(mod1.west)+(0,-0.22)$);
+\draw[arr] (mod1.east) -- (mod2.west);
+
+% Bus channel at y = -3.38 (cleanly below z1 & z2, above z3)
+\draw[arr] (mod2.south) -- ++(0,-1.18) -| (sp1.north);
+\draw[arr] (mod2.south) -- ++(0,-1.18) -| (sp2.north);
+\draw[arr] (mod2.south) -- ++(0,-1.18) -| (sp3.north);
+
+% Feedback loop
+\draw[fbarr] (sp2.south) -- (fb.north);
+\draw[fbarr] (fb.west) -| (sp1.south);
+\draw[fbarr] (fb.east) -| (sp3.south);
+
+% Stage III -> Stage IV (routed cleanly in the gap between z3 and z4)
+\draw[arr] (sp3.east) -- ++(0.45,0) |- (play.west);
+\draw[arr] (play.south) -- (val.north);
+\draw[arr] (val.south) -- (qa.north);
+
+\end{tikzpicture}
+\end{document}

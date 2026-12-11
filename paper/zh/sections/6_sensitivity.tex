@@ -1,0 +1,36 @@
+\section[灵敏度分析与机制消融]{灵敏度分析、抗噪鲁棒性与核心机制消融}
+
+为验证模型在物理参数不确定性与测量误差下的稳健性，我们开展三项系统压力测试（图~\ref{fig:sens}）：
+\begin{enumerate}[leftmargin=1.5em]
+  \item \textbf{$\pm 30\%$ 参数扰动龙卷风弹性分析（图~\ref{fig:sens}(a)）：} 方向偏好比 $\hat{\alpha}_{\mathrm{up}}$ 对标量比磨损率 $k_{\mathrm{eff}}$、人体体重 $BW$ 及环境风化率 $r_{\mathrm{env}}$ 的弹性严格为 \textbf{0.0\%}（几何比值抵消统一尺度因子）；累计步数 $N_{\mathrm{total}}$ 遵从精确反比尺度律（$-30\%\to+42.86\%$，$+30\%\to-23.08\%$）。得益于边缘风化时钟锚定，$k_{\mathrm{eff}}$ 扰动 $+10\%$ 时贝叶斯定年 $\hat{T}_{\mathrm{MAP}}$ 归一化弹性仅为 \textbf{$-0.0473$}，深槽漂移系数 $\beta_w$ 扰动 $\pm 30\%$ 仅引起 $<2.3\%$ 波动。
+  \item \textbf{SfM 测绘噪声 $\times$ 沉降倾角 $5\times 4$ 压力网格（图~\ref{fig:sens}(b)）：} 在 $\sigma_z\in[0.1,1.5]\text{ mm}$ 与 $\theta_{\mathrm{tilt}}\in[0^\circ,6^\circ]$ 的 20 组工况下，$\sigma_z=0.5\text{ mm}$ 边界最大倾角误差仅 \textbf{0.0175$^\circ$}（远低于 $0.08^\circ$ 门限），且 4 类流态识别准确率全网格保持 \textbf{100.0\%}。
+  \item \textbf{五方案整体系机制消融（表~\ref{tab:ablation_mech} 与图~\ref{fig:sens}(c--d)）：} 剔除任一核心机制均引发明显性能崩塌：移除 RANSAC 倾角校正使 $N_{\mathrm{total}}$ MAPE 飙升至 \textbf{263.77\%}；退化为一维边缘模型使双向错车准确率跌至 \textbf{0.0\%}；移除 Boltzmann 深槽漂移使 $\alpha_{\mathrm{up}}$ MAE 放大近三倍（$0.0051\to 0.0149$）；退化为单级孤立反演使 $\mathrm{RI}$ 降至 $0.908$、修缮 F1 降至 $0.793$、四维解耦 AUC 降至 $0.849$。
+\end{enumerate}
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=0.98\textwidth]{../../figures/fig8_sensitivity_ablation_dashboard.pdf}
+  \caption{\textbf{全局灵敏度、SfM 抗噪鲁棒性与五方案机制消融总览。} (a) $\pm 30\%$ 龙卷风弹性图展示 $\alpha_{\mathrm{up}}$ 对 $k_{\mathrm{eff}}, BW$ 的精确 $0.0\%$ 不变性。(b) 倾角恢复误差曲线在 $\sigma_z=1.5\text{ mm}$ 内始终远低于 $0.08^\circ$ 门限。(c) 四象限通道容错冗余。(d) 五变体整体系消融对比。}
+  \label{fig:sens}
+\end{figure}
+
+\begin{table}[tbp]
+  \centering
+  \caption{五方案整体系机制消融实验指标汇总表。}
+  \label{tab:ablation_mech}
+  \footnotesize\setlength{\tabcolsep}{4pt}
+  \resizebox{\textwidth}{!}{%
+  \begin{tabular}{@{}lcccccc@{}}
+    \toprule
+    \rowcolor{mcmnavy!8}
+    \textbf{消融变体} & $N_{\mathrm{total}}$ \textbf{MAPE (\%)} & $\alpha_{\mathrm{up}}$ \textbf{MAE} & \textbf{双向错车准确率 (\%)} & \textbf{定年 $\mathrm{RI}$} & \textbf{修缮 F1} & \textbf{四维解耦 AUC} \\
+    \midrule
+    \rowcolor{mcmteal!10}
+    \textbf{完整 CHRONO-WEAR 模型} & \textbf{6.612} & \textbf{0.0051} & \textbf{100.0} & \textbf{0.962} & \textbf{1.000} & \textbf{1.000} \\
+    无 RANSAC 倾角校正 & 263.773 & 0.0585 & 33.33 & 0.963 & 0.800 & 1.000 \\
+    一维边缘分解 ($\zeta=0$) & 6.612 & 0.0051 & \textbf{0.00} & 0.963 & 1.000 & 1.000 \\
+    线性 PDE（无漂移） & 6.804 & \textbf{0.0149} & 100.0 & 0.966 & 1.000 & 1.000 \\
+    单级孤立反演 & 9.484 & 0.0050 & 100.0 & \textbf{0.908} & \textbf{0.793} & \textbf{0.849} \\
+    \bottomrule
+  \end{tabular}}
+\end{table}

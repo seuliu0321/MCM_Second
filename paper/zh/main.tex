@@ -1,0 +1,213 @@
+% !TEX program = xelatex
+\documentclass[fontset=windows, 12pt, a4paper]{ctexart}
+
+% ---------- 页面：A4，均衡学术页边距（与英文主论文对齐） ----------
+\usepackage[a4paper, top=0.82in, bottom=0.80in, left=0.84in, right=0.84in, headheight=25pt, headsep=10pt]{geometry}
+
+% ---------- 数学与宏包 ----------
+\usepackage{amsmath}
+\usepackage{unicode-math}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{float}
+\usepackage{placeins}
+\usepackage{caption}
+\usepackage[table]{xcolor}
+\usepackage[most]{tcolorbox}
+\usepackage{enumitem}
+\usepackage{listings}
+\usepackage{graphicx}
+\usepackage{hyperref}
+
+\setlength{\floatsep}{6pt plus 2pt minus 2pt}
+\setlength{\textfloatsep}{8pt plus 2pt minus 2pt}
+\setlength{\intextsep}{6pt plus 2pt minus 2pt}
+\renewcommand{\topfraction}{0.92}
+\renewcommand{\bottomfraction}{0.85}
+\renewcommand{\textfraction}{0.07}
+\renewcommand{\floatpagefraction}{0.78}
+\setcounter{topnumber}{4}
+\setcounter{bottomnumber}{3}
+\setcounter{totalnumber}{6}
+\setlength{\aboverulesep}{0pt}
+\setlength{\belowrulesep}{0pt}
+\renewcommand{\arraystretch}{1.20}
+\widowpenalty=10000
+\clubpenalty=10000
+\displaywidowpenalty=10000
+
+\definecolor{mcmnavy}{HTML}{1B365D}
+\definecolor{mcmcrimson}{HTML}{C84B31}
+\definecolor{mcmteal}{HTML}{2A9D8F}
+\definecolor{mcmgold}{HTML}{D99216}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=black,
+  citecolor=mcmnavy,
+  urlcolor=mcmnavy!85
+}
+\urlstyle{same}
+\graphicspath{{sections/}}
+
+% ---------- 字体 ----------
+\IfFontExistsTF{Times New Roman}{\setmainfont{Times New Roman}}{}
+\IfFontExistsTF{Arial}{\setsansfont{Arial}}{}
+\IfFontExistsTF{Courier New}{\setmonofont[Scale=MatchLowercase]{Courier New}}{}
+\setmathfont{TeX Gyre Termes Math}[AutoFakeBold=1.15]
+
+% ---------- 正文 ----------
+\linespread{1.12}
+\setlength{\parindent}{1.5em}
+\emergencystretch=1.8em
+\setlist{leftmargin=1.6em, itemsep=2.0pt, topsep=3.0pt, parsep=0pt}
+\captionsetup{font=small,labelfont={bf,color=mcmnavy},margin=8pt,skip=5pt,justification=justified}
+
+% ---------- 标题编号（MCM 风格） ----------
+\ctexset{
+  section/number       = \arabic{section},
+  subsection/number    = \arabic{section}.\arabic{subsection},
+  subsubsection/number = \arabic{section}.\arabic{subsection}.\arabic{subsubsection},
+}
+
+\usepackage[nobottomtitles*]{titlesec}
+\renewcommand{\bottomtitlespace}{0.14\textheight}
+\titleformat{\section}[block]{\fontsize{14pt}{16.5pt}\selectfont\bfseries\color{mcmnavy}}{\arabic{section}.}{0.45em}{}[\vspace{2pt}{\color{mcmnavy!45}\titlerule[0.6pt]}]%
+\titleformat{name=\section,numberless}[block]{\fontsize{14pt}{16.5pt}\selectfont\bfseries\color{mcmnavy}}{}{0pt}{}[\vspace{2pt}{\color{mcmnavy!45}\titlerule[0.6pt]}]%
+\titleformat{\subsection}[block]{\fontsize{12.5pt}{15pt}\selectfont\bfseries\color{mcmnavy!90!black}}{\arabic{section}.\arabic{subsection}}{0.45em}{}
+\titleformat{\subsubsection}[block]{\normalsize\bfseries\sffamily\color{black!88}}{\arabic{section}.\arabic{subsection}.\arabic{subsubsection}}{0.4em}{}
+\titlespacing*{\section}{0pt}{1.10em}{0.45em}
+\titlespacing*{\subsection}{0pt}{0.75em}{0.30em}
+\titlespacing*{\subsubsection}{0pt}{0.50em}{0.20em}
+
+% ---------- 目录 ----------
+\usepackage{tocloft}
+\renewcommand{\cftsecfont}{\bfseries\color{mcmnavy}}
+\renewcommand{\cftsecpagefont}{\bfseries\color{mcmnavy}}
+\renewcommand{\cftsecleader}{\color{black!35}\cftdotfill{\cftdotsep}}
+\renewcommand{\cftsubsecleader}{\color{black!30}\cftdotfill{\cftdotsep}}
+\setlength{\cftbeforesecskip}{5pt}
+\setlength{\cftbeforesubsecskip}{1.5pt}
+
+% ---------- 代码 ----------
+\lstset{
+  basicstyle=\ttfamily\fontsize{6.9pt}{7.8pt}\selectfont,
+  keywordstyle=\color{mcmnavy}\bfseries,
+  commentstyle=\color{black!50}\itshape,
+  stringstyle=\color{mcmcrimson},
+  numberstyle=\tiny\color{black!45},
+  numbers=left,
+  numbersep=6pt,
+  xleftmargin=1.4em,
+  backgroundcolor=\color{mcmnavy!3},
+  frame=topbottom,
+  framerule=0.6pt,
+  framesep=2pt,
+  aboveskip=2pt,
+  belowskip=1pt,
+  rulecolor=\color{mcmnavy!45},
+  breaklines=true,
+  showstringspaces=false,
+  columns=fullflexible,
+  keepspaces=true,
+}
+
+% ---------- 页眉页脚 ----------
+\usepackage{fancyhdr}
+\usepackage{extramarks}
+\renewcommand{\sectionmark}[1]{\markboth{\arabic{section}.\ \ #1}{}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{black!75} Team \#2500001}
+\fancyhead[C]{\footnotesize\sffamily\color{black!55}\nouppercase{\firstleftmark}}
+\fancyhead[R]{\small\sffamily\color{black!75} 第 \thepage\ 页 / 共 \pageref{LastMainPage} 页}
+\renewcommand{\headrulewidth}{0.5pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{mcmnavy!55}\leaders\hrule height \headrulewidth\hfill}}
+
+\begin{document}
+
+% ==================== Summary Sheet ====================
+\thispagestyle{empty}
+\vspace*{-0.15in}
+\begin{center}
+{\setlength{\tabcolsep}{4pt}
+\begin{tabular}{>{\centering\arraybackslash}m{3.1cm} >{\centering\arraybackslash}m{8.6cm} >{\centering\arraybackslash}m{4.1cm}}
+  \textbf{选题} & \textbf{2025 MCM/ICM 摘要页（中文译本）} & \textbf{参赛控制号} \\[0.35em]
+  \textcolor{mcmcrimson}{\textbf{\LARGE A}} & \textbf{\normalsize 刻于石木之上的足迹：基于 CHRONO-WEAR 框架的楼梯非线性磨损动力学、贝叶斯定年与考古溯源研究} & \textcolor{mcmcrimson}{\textbf{\LARGE 2500001}}
+\end{tabular}}
+\end{center}
+\vspace{0.25em}
+{\color{mcmnavy}\hrule height 1.2pt}
+\vspace{1.5pt}
+{\color{mcmnavy!55}\hrule height 0.4pt}
+\vspace{0.50em}
+\begin{center}\textbf{\Large\color{mcmnavy} 摘\quad 要}\end{center}
+\vspace{0.15em}
+
+{\fontsize{11.2pt}{15.0pt}\selectfont
+\setlength{\parskip}{0.42em}
+\noindent\textbf{概述与无损现场方案：} 古建石质与木质楼梯在数百年踩踏下刻画出历史人流与建筑变迁轨迹，却受制于地基沉降倾角、磨损总量--年限乘积退化（$N_{\mathrm{total}}\propto N_{\mathrm{daily}}\cdot T_{\mathrm{stair}}$）及文物无损保护红线。本文构建 \textbf{CHRONO-WEAR} 框架，配套总预算仅 \textbf{\$325} 的六件套便携无损工具包（SfM 摄影测量、激光倾角仪、轮廓规、里氏/邵氏硬度计、粗糙度板、微距色卡），2 人 45 分钟即可完成 20 级踏面采集。在可控数字孪生基准与三大真实历史遗产案例（比萨斜塔、威尔斯大教堂分会堂、欧洲双期古橡木梯）上，基于未磨损边缘带 RANSAC+Huber 回归将结构倾角恢复误差压至 \textbf{0.0052$^\circ$--0.0175$^\circ$}，将比萨斜塔水平基准面的 \textbf{902.06\%} 体积伪影误差降至 \textbf{0.912\%}。
+
+\par\smallskip\noindent\textbf{问题一（非线性磨损 PDE 与二维交通反演）：} 摒弃常数静态积分，提出耦合上下行步态非对称功（$W_{\mathrm{down}}=3.61\text{ J} = 2.76\times W_{\mathrm{up}}$）、法向退缩、鼻端圆角扩散与 Boltzmann 深槽落足漂移的自由边界演化 PDE（ADI 网格加倍偏差 \textbf{0.1208\%}）。借助二维车道--方向联合张量 $\Lambda_{c,d}$ 跨级联立反演，在 28 组合成梯段上取得 $\mathrm{MAPE}(N_{\mathrm{total}})=\mathbf{1.96\%}$、$\mathrm{MAE}(\alpha_{\mathrm{up}})=\mathbf{0.0038}$ 及 \textbf{100.0\%} 四类流态识别率，精准分离一维边缘法彻底失效（\textbf{0.0\%}）的双向同时错车流态。遗产案例反演揭示比萨斜塔为单列潮汐（$4.164\times 10^7$ 步，$\hat{\alpha}_{\mathrm{up}}=0.4993$），威尔斯大教堂下段为双道同时错车（$1.432\times 10^8$ 步，$\hat{\zeta}=0.6539$）。
+
+\par\smallskip\noindent\textbf{问题二（先验一致性、贝叶斯定年与修缮诊断）：} 构建 6 维充分统计量快速代理似然（$<0.2\text{ ms}$），在比萨斜塔验证先验高度自洽（$D_{\mathrm{prior}}^2=0.09, p_{\mathrm{PPC}}=1.00$，而客流/错车冲突样本 $p_{\mathrm{PPC}}<0.001$）。4 链自适应 MCMC（$\hat{R}_{\max}=1.0052$，$\mathrm{ESS}_{\min}=1719.6$）在合成集实现 \textbf{96.0\%} 置信覆盖率，定年比萨斜塔 \textbf{650.72~yr}（$\mathrm{RI}=0.959$）、威尔斯下/上段 \textbf{761.59 / 567.16~yr} 及古橡木梯 \textbf{260.34~yr}。剥离首末级过渡基线 $\psi_{\mathrm{bound}}(s)$ 将首末级假阳性率从 \textbf{50.0\%} 降至 \textbf{0.0\%}（$\mathrm{F1}=\mathbf{1.000}$），并准确命中威尔斯 1275/1460~AD 第 \textbf{19 级}分期变点。
+
+\par\smallskip\noindent\textbf{问题三（材料溯源、四维体制解耦与考古手册）：} 采石场贝叶斯因子实现 100\% 溯源（$\min\ln BF=2.85$；锁定比萨第 12--13 级为外来卡拉拉大理岩，$\ln BF=\mathbf{11.87}$）；木材早晚材年轮搓板微起伏（$R^2=0.9682$）将原木树龄（橡木 $\hat{A}_{\mathrm{tree}}=\mathbf{139.98\text{ yr}}$、赤松修补 $\mathbf{27.99\text{ yr}}$）与楼梯服役年限严格解耦。最后联合边缘时钟、间隔软化、二体/三体粗糙度 $R_a$ 与拥挤展宽四维通道，在室内外宽窄梯全四象限实现 \textbf{AUC = 1.0000} 体制解耦，并凝练为 Tier~A/B/C 现场决策备忘录。
+
+\vspace{0.35em}
+\noindent\textbf{\color{mcmnavy} 关键词：} CHRONO-WEAR；自由边界磨损 PDE；RANSAC 倾角剥离；分层 MCMC 定年；木材搓板起伏；四维解耦
+}
+\newpage
+
+% ==================== 目录 ====================
+\pagestyle{fancy}
+\markboth{目\quad 录}{}
+\begin{center}
+  {\fontsize{15pt}{18pt}\selectfont\bfseries\color{mcmnavy} 目\quad 录}
+\end{center}
+\vspace{0.6em}
+\makeatletter
+\@starttoc{toc}
+\makeatother
+\newpage
+
+% ==================== 正文 ====================
+\input{sections/1_introduction}
+\input{sections/2_assumptions}
+\input{sections/3_problem1}
+\input{sections/4_problem2}
+\input{sections/5_problem3}
+\input{sections/6_sensitivity}
+\input{sections/7_strengths_weaknesses}
+\input{sections/8_conclusions}
+
+% 参考文献
+\clearpage
+\markboth{参考文献与附录}{}
+\addcontentsline{toc}{section}{参考文献}
+{\small\setlength{\itemsep}{0.5pt}\setlength{\parskip}{0pt}\setlength{\parsep}{0pt}
+\begingroup\makeatletter\let\@mkboth\@gobbletwo\makeatother
+\input{references}
+\endgroup
+}
+
+% 附录
+\vspace{0.2em}
+\section*{附录 A \quad 核心算法代码节选}\label{LastMainPage}
+\addcontentsline{toc}{section}{附录 A：核心算法代码节选}
+\input{sections/A_code}
+
+% AI 使用声明（不计入主论文页数）
+\clearpage
+\thispagestyle{empty}
+\section*{生成式人工智能使用声明}
+遵循 COMAP 竞赛人工智能使用规范，本附录说明团队在建模与论文撰写过程中对 AI 工具的使用边界。全部物理方程推导、文献参数提取、数值求解器实现与双轨验证实验均通过可复现 Python 脚本独立运行并核验。
+
+\begin{itemize}
+  \item \textbf{使用工具}：大语言模型（LLM）编程与排版辅助工具，以及用于生成图~1(a) 无标注建筑背景底图的图像生成模型。
+  \item \textbf{使用范围}：协助编写 ADI PDE 求解器、MCMC 采样器、Matplotlib 矢量绘图样式、TikZ 流程图排版与中英双语 LaTeX 文档校对。
+  \item \textbf{人工核验}：全部数学公式、坐标符号、RANSAC/Huber 目标函数、MCMC 收敛诊断（$\hat{R}<1.01, \mathrm{ESS}>1700$）、双轨统计表及正文图表数值均经人工逐项核对脚本日志与公开历史文献档案。
+\end{itemize}
+
+\end{document}

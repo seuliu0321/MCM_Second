@@ -1,0 +1,212 @@
+\documentclass[a4paper,12pt]{article}
+
+% ======== Packages & Typography (mcm_paper_format) ========
+\usepackage[top=0.82in,bottom=0.80in,left=0.84in,right=0.84in,headheight=25pt,headsep=10pt]{geometry}
+\usepackage{amsmath}
+\usepackage{unicode-math}
+\usepackage[nobottomtitles*]{titlesec}
+\usepackage{tocloft}
+\usepackage{needspace}
+\usepackage{enumitem}
+\usepackage[protrusion=true,expansion=false]{microtype}
+\usepackage{fancyhdr}
+\usepackage{extramarks}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{float}
+\usepackage{placeins}
+\usepackage{caption}
+\usepackage{listings}
+\usepackage[table]{xcolor}
+\usepackage[most]{tcolorbox}
+\usepackage{graphicx}
+\usepackage{hyperref}
+
+\setlength{\floatsep}{6pt plus 2pt minus 2pt}
+\setlength{\textfloatsep}{8pt plus 2pt minus 2pt}
+\setlength{\intextsep}{6pt plus 2pt minus 2pt}
+\renewcommand{\topfraction}{0.92}
+\renewcommand{\bottomfraction}{0.85}
+\renewcommand{\textfraction}{0.07}
+\renewcommand{\floatpagefraction}{0.78}
+\setcounter{topnumber}{4}
+\setcounter{bottomnumber}{3}
+\setcounter{totalnumber}{6}
+\setlength{\aboverulesep}{0pt}
+\setlength{\belowrulesep}{0pt}
+\renewcommand{\arraystretch}{1.20}
+\renewcommand{\bottomtitlespace}{0.14\textheight}
+\widowpenalty=10000
+\clubpenalty=10000
+\displaywidowpenalty=10000
+
+\definecolor{mcmnavy}{HTML}{1B365D}
+\definecolor{mcmcrimson}{HTML}{C84B31}
+\definecolor{mcmteal}{HTML}{2A9D8F}
+\definecolor{mcmgold}{HTML}{D99216}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=black,
+  citecolor=mcmnavy,
+  urlcolor=mcmnavy!85
+}
+\urlstyle{same}
+\graphicspath{{sections/}}
+
+% ======== Fonts & Math Weight Matching ========
+\setmainfont{Times New Roman}
+\setsansfont{Arial}
+\setmonofont[Scale=MatchLowercase]{Courier New}
+\setmathfont{TeX Gyre Termes Math}[AutoFakeBold=1.15]
+
+% ======== Variables & Summary Sheet ========
+\newcommand{\MCMYear}{2025}
+\newcommand{\TeamNumber}{2500001}
+\newcommand{\ProblemChosen}{A}
+\newcommand{\PaperTitle}{Footsteps Etched in Stone and Timber: The CHRONO-WEAR Framework for Nonlinear Stair Wear Dynamics, Bayesian Dating, and Archaeological Provenance}
+\newcommand{\SummaryText}{%
+\noindent\textbf{Overview \& Non-Destructive Protocol.} Worn stone and timber staircases encode centuries of human movement, structural renovation, and material history, yet extracting that record is obstructed by foundation settlement tilt, linear volume--duration degeneracy ($N_{\mathrm{total}}\propto N_{\mathrm{daily}}\cdot T_{\mathrm{stair}}$), and strict heritage conservation constraints. We present \textbf{CHRONO-WEAR}, anchored by a \textbf{\$325} six-tool non-destructive field kit (SfM photogrammetry, laser clinometer, contour gauge, Leeb/Shore hardness, roughness plates, and macro lens) operable by two investigators in 45 minutes per 20-step flight. Across both a controlled \textit{Synthetic Ground-Truth} digital twin and three \textit{Heritage Literature Benchmarks} (Leaning Tower of Pisa, Wells Cathedral Chapter House, and a dual-phase European oak staircase), we eliminate structural tilt artifacts down to \textbf{0.0052$^\circ$--0.0175$^\circ$} via unworn-margin RANSAC+Huber regression—reducing Pisa's naive level-datum volume error from \textbf{902.06\%} to \textbf{0.912\%}.
+
+\par\smallskip\noindent\textbf{Subproblem 1 (Nonlinear Wear PDE \& 2D Traffic Inversion).} Replacing static linear wear integrals, we derive a free-boundary morphological evolution PDE coupling asymmetric gait frictional work ($W_{\mathrm{down}}=3.61\text{ J} = 2.76\times W_{\mathrm{up}}$), normal surface projection, nosing fillet diffusion, and Boltzmann deep-groove footing drift (ADI grid doubling deviation \textbf{0.1208\%}). Parameterizing a 2D lane-gait tensor $\Lambda_{c,d}$ across intact steps yields $\mathrm{MAPE}(N_{\mathrm{total}})=\mathbf{1.96\%}$, $\mathrm{MAE}(\alpha_{\mathrm{up}})=\mathbf{0.0038}$, and \textbf{100.0\%} four-regime accuracy—explicitly resolving simultaneous bidirectional counterflow where 1D marginal separation collapses to \textbf{0.0\%} accuracy. On heritage benchmarks, Pisa reflects single-file tidal traffic ($4.164\times 10^7$ passes, $\hat{\alpha}_{\mathrm{up}}=0.4993$) while Wells Cathedral lower steps record dual-lane counterflow ($1.432\times 10^8$ passes, $\hat{\zeta}=0.6539$).
+
+\par\smallskip\noindent\textbf{Subproblem 2 (Prior Consistency, Bayesian Dating \& Repair Diagnostics).} Projecting treads onto a 6D sufficient-statistic surrogate ($<0.2\text{ ms}$) enables Mahalanobis prior consistency checks ($D_{\mathrm{prior}}^2=0.09, p_{\mathrm{PPC}}=1.00$ on Pisa vs.\ $p_{\mathrm{PPC}}<0.001$ on surge/counterflow conflicts) and 4-chain adaptive MCMC dating ($\hat{R}_{\max}=1.0052$, $\mathrm{ESS}_{\min}=1719.6$, \textbf{96.0\%} synthetic 95\% CI coverage). We date Pisa at \textbf{650.72~yr} ($\mathrm{RI}=0.959$), Wells lower/upper flights at \textbf{761.59 / 567.16~yr}, and historic oak at \textbf{260.34~yr}. Stripping end-step gait transition envelopes $\psi_{\mathrm{bound}}(s)$ lowers intact end-step repair false positives from \textbf{50.0\%} to \textbf{0.0\%} ($\mathrm{F1}=\mathbf{1.000}$) and locates Wells Cathedral's 1275/1460~AD PELT changepoint exactly at \textbf{Step~19}.
+
+\par\smallskip\noindent\textbf{Subproblem 3 (Material Origins, 4D Regime Decoupling \& Field Playbook).} Quarry Bayes factors achieve 100\% attribution ($\min\ln BF=2.85$; Pisa steps~12--13 match foreign Carrara marble, $\ln BF=\mathbf{11.87}$), while orthotropic wood washboard relief ($R^2=0.9682$) decouples felled-log tree age ($\hat{A}_{\mathrm{tree}}=\mathbf{139.98\text{ yr}}$ oak vs.\ $\mathbf{27.99\text{ yr}}$ pine repairs) from service age $T_{\mathrm{stair}}$. Finally, four orthogonal channels—generalized edge/patina clocks, interval film softening, 2-body/3-body roughness $R_a$, and crowd spread—break the $N_{\mathrm{daily}}\cdot T_{\mathrm{stair}}$ hyperbola with \textbf{AUC = 1.0000} across all four outdoor/indoor $\times$ wide/narrow quadrants, translated into a Tier~A/B/C Field Guidance Memorandum.}
+\newcommand{\KeywordsText}{CHRONO-WEAR; Free-Boundary Wear PDE; RANSAC Tilt Stripping; Hierarchical MCMC Dating; Wood Washboard; 4D Regime Decoupling}
+
+% ======== Running Header ========
+\renewcommand{\sectionmark}[1]{\markboth{\thesection\ \ #1}{}}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{black!75} Team \#\TeamNumber}
+\fancyhead[C]{\footnotesize\sffamily\color{black!55}\nouppercase{\firstleftmark}}
+\fancyhead[R]{\small\sffamily\color{black!75} Page \thepage\ of \pageref{LastMainPage}}
+\renewcommand{\headrulewidth}{0.5pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{mcmnavy!55}\leaders\hrule height \headrulewidth\hfill}}
+\cfoot{}
+\pagestyle{fancy}
+
+% ======== Heading Formats & TOC ========
+\titleformat{\section}[block]{\fontsize{14pt}{16.5pt}\selectfont\bfseries\color{mcmnavy}}{\thesection\ }{0.4em}{}[\vspace{2pt}{\color{mcmnavy!45}\titlerule[0.6pt]}]%
+\titleformat{name=\section,numberless}[block]{\fontsize{14pt}{16.5pt}\selectfont\bfseries\color{mcmnavy}}{}{0pt}{}[\vspace{2pt}{\color{mcmnavy!45}\titlerule[0.6pt]}]%
+\titleformat{\subsection}[block]{\fontsize{12.5pt}{15pt}\selectfont\bfseries\color{mcmnavy!90!black}}{\thesubsection\ }{0.4em}{}
+\titleformat{\subsubsection}[block]{\normalsize\bfseries\itshape\color{black!88}}{\thesubsubsection\ }{0.35em}{}
+\titlespacing*{\section}{0pt}{1.10em}{0.45em}
+\titlespacing*{\subsection}{0pt}{0.75em}{0.30em}
+\titlespacing*{\subsubsection}{0pt}{0.50em}{0.20em}
+
+\renewcommand{\cftsecfont}{\bfseries\color{mcmnavy}}
+\renewcommand{\cftsecpagefont}{\bfseries\color{mcmnavy}}
+\renewcommand{\cftsecleader}{\color{black!35}\cftdotfill{\cftdotsep}}
+\renewcommand{\cftsubsecleader}{\color{black!30}\cftdotfill{\cftdotsep}}
+\setlength{\cftbeforesecskip}{5pt}
+\setlength{\cftbeforesubsecskip}{1.5pt}
+
+\setlist{leftmargin=1.6em, itemsep=2.0pt, topsep=3.0pt, parsep=0pt}
+\captionsetup{font=small,labelfont={bf,color=mcmnavy},margin=8pt,skip=5pt,justification=justified}
+\setlength{\parindent}{1.5em}
+\linespread{1.10}
+\emergencystretch=1.8em
+
+% ======== Code Block ========
+\lstset{
+  frame=topbottom,
+  framerule=0.6pt,
+  framesep=2pt,
+  aboveskip=2pt,
+  belowskip=1pt,
+  basicstyle=\ttfamily\fontsize{6.9pt}{7.8pt}\selectfont,
+  keywordstyle=\color{mcmnavy}\bfseries,
+  commentstyle=\color{black!50}\itshape,
+  stringstyle=\color{mcmcrimson},
+  numberstyle=\tiny\color{black!45},
+  numbers=left,
+  numbersep=6pt,
+  xleftmargin=1.4em,
+  backgroundcolor=\color{mcmnavy!3},
+  rulecolor=\color{mcmnavy!45},
+  showstringspaces=false,
+  breaklines=true,
+  columns=fullflexible,
+  keepspaces=true,
+}
+
+% ======== Document ========
+\begin{document}
+
+% ---- Page 1: Summary Sheet ----
+\thispagestyle{empty}
+\vspace*{-0.8em}
+\begin{center}
+  {\setlength{\tabcolsep}{4pt}
+  \begin{tabular}{>{\centering\arraybackslash}p{3.1cm} >{\centering\arraybackslash}p{8.6cm} >{\centering\arraybackslash}p{4.1cm}}
+    \textbf{Problem Chosen} & \textbf{\MCMYear\ MCM/ICM Summary Sheet} & \textbf{Team Control Number} \\[0.25em]
+    \textcolor{mcmcrimson}{\textbf{\LARGE\ProblemChosen}} & \textbf{\normalsize\PaperTitle} & \textcolor{mcmcrimson}{\textbf{\LARGE\TeamNumber}}
+  \end{tabular}}
+\end{center}
+\vspace{0.2em}
+{\color{mcmnavy}\hrule height 1.2pt}
+\vspace{1.5pt}
+{\color{mcmnavy!55}\hrule height 0.4pt}
+\vspace{0.45em}
+\begin{center}\textbf{\Large\color{mcmnavy} Summary}\end{center}
+\vspace{0.15em}
+{\fontsize{11.0pt}{13.8pt}\selectfont
+\setlength{\parskip}{0.40em}
+\noindent\SummaryText
+\vspace{0.35em}
+\par\noindent\textbf{\color{mcmnavy} Keywords:} \KeywordsText
+}
+\newpage
+
+% ---- Page 2: Contents ----
+\pagestyle{fancy}
+\markboth{Contents}{}
+\begin{center}
+  {\fontsize{15pt}{18pt}\selectfont\bfseries\color{mcmnavy} Contents}
+\end{center}
+\vspace{0.5em}
+\makeatletter
+\@starttoc{toc}
+\makeatother
+\newpage
+
+% ---- Main Content ----
+\input{sections/1_introduction}
+\input{sections/2_assumptions}
+\input{sections/3_problem1}
+\input{sections/4_problem2}
+\input{sections/5_problem3}
+\input{sections/6_sensitivity}
+\input{sections/7_strengths_weaknesses}
+\input{sections/8_conclusions}
+
+% ---- References & Appendices ----
+\clearpage
+\markboth{References \& Appendix}{}
+\addcontentsline{toc}{section}{References}
+{\small\setlength{\itemsep}{0.5pt}\setlength{\parskip}{0pt}
+\begingroup\makeatletter\let\@mkboth\@gobbletwo\makeatother
+\input{references}
+\endgroup
+}
+
+\vspace{0.2em}
+\section*{Appendix A \quad Selected Core Algorithms}\label{LastMainPage}
+\addcontentsline{toc}{section}{Appendix A: Selected Core Algorithms}
+\input{sections/A_code}
+
+% ---- AI Use Report (Excluded from 25-page limit per COMAP policy) ----
+\clearpage
+\thispagestyle{empty}
+\section*{Report on Use of AI}
+In accordance with the COMAP Generative AI Policy, this appendix documents our team's use of AI tools during modeling and manuscript preparation. All physical equations, tribological constants, biomechanical parameters, numerical solvers, and validation benchmarks were derived from peer-reviewed literature and executed deterministically via self-contained Python scripts.
+
+\begin{itemize}
+  \item \textbf{Tool Used}: Large Language Model (LLM) coding and scientific editing assistant, plus an architectural illustration generator for the non-annotated background image in Figure~1(a).
+  \item \textbf{Purpose and Scope}: Assisting with modular Python boilerplate for the ADI PDE solver, MCMC sampler, Matplotlib visualization styling, TikZ diagram assembly, and LaTeX typesetting polish.
+  \item \textbf{Human Verification}: All mathematical equations, coordinate signs, RANSAC/Huber objective formulations, MCMC convergence diagnostics ($\hat{R}<1.01$, $\mathrm{ESS}>1700$), dual-track tables, and figure values were independently cross-checked against script execution logs and peer-reviewed heritage records.
+\end{itemize}
+
+\end{document}

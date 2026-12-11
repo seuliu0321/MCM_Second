@@ -1,0 +1,167 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext,newtxmath}
+\usepackage{amsmath}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,fit,backgrounds,calc}
+
+\definecolor{FillBlue}{HTML}{E8F1F8}
+\definecolor{EdgeBlue}{HTML}{4A7EB3}
+\definecolor{FillGreen}{HTML}{E9F5EE}
+\definecolor{EdgeGreen}{HTML}{3B8E6C}
+\definecolor{FillOrange}{HTML}{FDF0E6}
+\definecolor{EdgeOrange}{HTML}{D47A3A}
+\definecolor{FillRed}{HTML}{FBEAEA}
+\definecolor{EdgeRed}{HTML}{C24B4B}
+\definecolor{FillPurple}{HTML}{F1ECF7}
+\definecolor{EdgePurple}{HTML}{7A5EA8}
+\definecolor{FillGray}{HTML}{F7F8FA}
+\definecolor{EdgeGray}{HTML}{8D99AE}
+\definecolor{Ink}{HTML}{222222}
+\definecolor{ArrowInk}{HTML}{3B4252}
+
+\begin{document}
+\begin{tikzpicture}[
+  font=\footnotesize\color{Ink},
+  mblue/.style={rectangle, rounded corners=4pt, draw=EdgeBlue, fill=FillBlue, line width=0.9pt, inner sep=4.5pt, align=center, text=Ink},
+  mgreen/.style={rectangle, rounded corners=4pt, draw=EdgeGreen, fill=FillGreen, line width=0.9pt, inner sep=4.5pt, align=center, text=Ink},
+  morange/.style={rectangle, rounded corners=4pt, draw=EdgeOrange, fill=FillOrange, line width=0.9pt, inner sep=4.5pt, align=center, text=Ink},
+  mred/.style={rectangle, rounded corners=4pt, draw=EdgeRed, fill=FillRed, line width=0.9pt, inner sep=4.5pt, align=center, text=Ink},
+  mpurple/.style={rectangle, rounded corners=4pt, draw=EdgePurple, fill=FillPurple, line width=0.9pt, inner sep=4.5pt, align=center, text=Ink},
+  zone/.style={rectangle, rounded corners=5pt, draw=EdgeGray, fill=FillGray, dashed, line width=0.8pt},
+  zonetitle/.style={font=\footnotesize\bfseries\color{Ink}, anchor=north west, inner sep=2pt},
+  arr/.style={-{Stealth[length=4.8pt,width=3.6pt]}, line width=0.9pt, color=ArrowInk, rounded corners=3pt},
+  fbarr/.style={-{Stealth[length=4.5pt,width=3.5pt]}, line width=0.85pt, color=EdgeRed, dashed, rounded corners=3pt}
+]
+
+% === Block A: Forward PDE Operator (Top Left) ===
+\node[mgreen, text width=8.8cm] (pde) at (0, 0) {
+  \textbf{Governing Free-Boundary Evolution PDE ($81\times 41$ ADI Semi-Implicit)}\\[2pt]
+  \scriptsize $\displaystyle \frac{\partial w_s}{\partial t} = \sqrt{1+|\nabla w_s|^2}\,k_{\text{eff}}\!\sum_{c,d} 365\,\lambda\,\Lambda_{c,d}\,\mathcal{K}_{c,d}(x,y\mid w_s) + \nu_{\text{edge}}(\kappa_s)\nabla^2 w_s + r_{\text{env}}$
+};
+
+\node[mblue, text width=4.15cm, below left=0.32cm and -4.4cm of pde] (nos) {
+  \textbf{Nosing Fillet \& Gait}\\[1.5pt]
+  \scriptsize Up: $1.15\,BW, 1.31\text{ N}\!\cdot\!\text{m}$ ($0.53D$)\\[-0.5pt]
+  Down: $1.45\,BW, 3.61\text{ N}\!\cdot\!\text{m}$ ($0.77D$)\\[-0.5pt]
+  $\Phi_{\text{nosing}}(y) + \nu_{\text{edge}}(\kappa_s)\nabla^2 w_s$
+};
+
+\node[mblue, text width=4.15cm, right=0.25cm of nos] (bolt) {
+  \textbf{Boltzmann Deep-Groove Drift}\\[1.5pt]
+  \scriptsize $\exp\!\big(-\beta_w(w/w_{\text{crit}})^2 - \beta_g|\nabla w|^2\big)$\\[-0.5pt]
+  $w_{\text{crit}}=0.025\text{ m},\; \beta_w=0.65,\; \beta_g=1.2$\\[-0.5pt]
+  Flat-bottom widening in deep grooves
+};
+
+\node[morange, text width=8.8cm, below=1.88cm of pde] (tens) {
+  \textbf{2D Joint Lane-Gait Coupling Tensor $\Lambda_{c,d}$}\\[1.5pt]
+  \scriptsize Single Tidal ($m\!=\!1$) \,|\, Parallel Same-Dir ($\text{rank}\!=\!1, \mathcal{I}_{\text{cnt}}\!=\!0$) \,|\, Counterflow ($\zeta\!>\!0, |\bar{y}_R\!-\!\bar{y}_L|\!>\!0$) \,|\, Crowd ($m\!=\!3$)
+};
+
+% === Block B: 6D Stats & Surrogate (Top Right) ===
+\node[mblue, text width=8.8cm] (stat) at (10.15, 0.12) {
+  \textbf{6D Orthogonal Sufficient Statistics $\mathbf{S}(w_s) \in \mathbb{R}^6$}\\[2pt]
+  \scriptsize $\mathbf{S}(w_s) = \big(V_s,\; \bar{y}_{w,s},\; \kappa_{\text{nosing},s},\; \sigma_{x,s},\; \text{Kurt}_{x,s},\; \mathcal{I}_{\text{counter},s}\big)^\top$
+};
+
+\node[mgreen, text width=8.8cm, below=0.42cm of stat] (sur) {
+  \textbf{Calibrated Semi-Analytical Surrogate $\widetilde{\mathcal{F}}_S(\boldsymbol{\vartheta})$}\\[2pt]
+  \scriptsize Exact volume integral + Chebyshev response surface for nonlinear widening/nosing\\[-0.5pt]
+  Evaluation runtime $<0.2\text{ ms}$ \,|\, Relative error $<0.3\%$ vs. full ADI PDE
+};
+
+\node[morange, text width=8.8cm, below=0.42cm of sur] (ppc) {
+  \textbf{4.1 Prior Predictive Consistency Gate}\\[2pt]
+  \scriptsize $M=2000$ MC draws $\to$ Mahalanobis $D_{\text{prior}}^2$ \& $p_{\text{PPC}}$\\[-0.5pt]
+  $p_{\text{PPC}}\ge 0.05$: Consistent \,|\, $p_{\text{PPC}}<0.05$: Z-score diagnoses Surge / Counterflow
+};
+
+% === Block C: Cross-Step Bayesian Inverse & Renovation Filter (Bottom Left) ===
+\node[mpurple, text width=8.8cm] (mcmc) at (0, -6.55) {
+  \textbf{Two-Stage DE + 4-Chain Adaptive MCMC Dating}\\[2pt]
+  \scriptsize 1. Differential Evolution MAP + numerical Hessian $\boldsymbol{\Sigma}_{\text{prop}} = \frac{2.38^2}{d}(-\mathbf{H}_{\text{MAP}})^{-1}$\\[-0.5pt]
+  2. 4 chains ($15\text{k}$ steps, $5\text{k}$ burn-in) $\to$ $\hat{R}<1.05$, $\text{ESS}>1000$, Reliability $\text{RI}\in[0,1]$
+};
+
+\node[mred, text width=8.8cm, below=0.38cm of mcmc] (psi) {
+  \textbf{End-Step Gait Transition Envelope $\psi_{\text{bound}}(s)$}\\[2pt]
+  \scriptsize $\psi_{\text{bound}}(s) = 1 + \eta_{\text{bot}}e^{-(s-1)/\tau_{\text{step}}} + \eta_{\text{top}}e^{-(S-s)/\tau_{\text{step}}}$\\[-0.5pt]
+  Normalized $\tilde{V}_s = V_{\text{obs},s}/\psi_{\text{bound}}(s)$ cuts end-step FPR from $>35\%$ to $<5\%$
+};
+
+\node[mred, text width=8.8cm, below=0.38cm of psi] (pelt) {
+  \textbf{PELT Changepoint \& 4-Type Renovation Classifier}\\[2pt]
+  \scriptsize \textbf{I:} Replace ($Z_V\!<\!-2.5$) \,|\, \textbf{II:} $180^\circ$ Flip ($\gamma_y$ sign) \,|\, \textbf{III:} Patch ($L_{\max}, \Delta H_L\!>\!45$) \,|\, \textbf{IV:} Phased (Wells 19)
+};
+
+% === Block D: 4D Symmetry-Breaking Decoupling (Bottom Right) ===
+\node[rectangle, rounded corners=4pt, draw=EdgeGray, fill=white, dashed, line width=0.8pt, inner sep=4pt, text width=8.8cm, align=center] (hyper) at (10.15, -6.38) {
+  \textbf{Degenerate Hyperbola $\mathcal{M}_{\text{deg}}$: $N_{\text{daily}}\cdot T_{\text{stair}} = N_{\text{total}}/(365\,\nu_{\text{trip}})$}\\[1pt]
+  \scriptsize Burst ($50\text{ yr}\times 2000/\text{day}$) vs. Sparse ($500\text{ yr}\times 200/\text{day}$) give identical $N_{\text{total}}$
+};
+
+\node[mblue, text width=4.15cm, below left=0.32cm and -4.4cm of hyper] (g1) {
+  \textbf{$g_1$: Generalized Edge Clock}\\[1.5pt]
+  \scriptsize Outdoor: $w_{\text{edge}} = r_{\text{weath}} T^{\alpha_w}$\\[-0.5pt]
+  Indoor: $\Delta E_{\text{patina}}(T)$ / $H_{\text{edge}}/H_0$
+};
+
+\node[mgreen, text width=4.15cm, right=0.25cm of g1] (g2) {
+  \textbf{$g_2$: Interval Softening}\\[1.5pt]
+  \scriptsize $\Delta t = 1/\lambda_{\text{daily}}$ modulates $k_{\text{eff}}(\Delta t)$\\[-0.5pt]
+  $1+\eta_{\text{soft}}(1-e^{-1/(\lambda\tau_c)})$
+};
+
+\node[morange, text width=4.15cm, below=0.28cm of g1] (g3) {
+  \textbf{$g_3$: 2-Body / 3-Body $R_a$}\\[1.5pt]
+  \scriptsize Polish ($0.4\text{--}1.0\,\mu\text{m}$) vs. Grit ($2.2\text{--}5.5$)\\[-0.5pt]
+  Active even in Indoor Narrow!
+};
+
+\node[mpurple, text width=4.15cm, below=0.28cm of g2] (g4) {
+  \textbf{$g_4$: Lateral Dispersion}\\[1.5pt]
+  \scriptsize Crowd widens $\sigma_x^2(q,W)$,\\[-0.5pt]
+  raises $\pi_2$, flattens $\text{Kurt}_x$ ($W\!>\!0.9\text{ m}$)
+};
+
+\node[mgreen, text width=8.8cm, below=0.32cm of $(g3.south)!0.5!(g4.south)$] (out4d) {
+  \textbf{Joint 4D Likelihood $\to (\hat{T}_{\text{stair}}, \hat{N}_{\text{daily}})$ \& $\text{LPO}_{\text{burst/sparse}}$}\\[1pt]
+  \scriptsize Breaks hyperbola: $\text{AUC}>0.85$ (Indoor Narrow) to $>0.98$ (Outdoor Wide)
+};
+
+% === Background Stage Boxes (clean vertical & horizontal corridors) ===
+\begin{scope}[on background layer]
+  \node[zone, fit=(pde)(nos)(bolt)(tens), inner xsep=8pt, inner ysep=10pt, yshift=6pt] (zA) {};
+  \node[zonetitle] at ($(zA.north west)+(0.12,-0.04)$) {A. Nonlinear Free-Boundary Forward PDE Operator $\mathcal{F}_{\text{PDE}}$};
+
+  \node[zone, fit=(stat)(sur)(ppc), inner xsep=8pt, inner ysep=10pt, yshift=6pt, minimum height=4.55cm] (zB) {};
+  \node[zonetitle] at ($(zB.north west)+(0.12,-0.04)$) {B. 6D Sufficient Statistics \& Calibrated Fast Surrogate};
+
+  \node[zone, fit=(mcmc)(psi)(pelt), inner xsep=8pt, inner ysep=10pt, yshift=6pt, minimum height=4.75cm] (zC) {};
+  \node[zonetitle] at ($(zC.north west)+(0.12,-0.04)$) {C. Cross-Step Bayesian Inverse \& $\psi_{\text{bound}}(s)$ Renovation Filter};
+
+  \node[zone, fit=(hyper)(g1)(g2)(g3)(g4)(out4d), inner xsep=8pt, inner ysep=10pt, yshift=6pt, minimum height=4.75cm] (zD) {};
+  \node[zonetitle] at ($(zD.north west)+(0.12,-0.04)$) {D. 4D Symmetry-Breaking Decoupling ($N_{\text{daily}}\cdot T_{\text{stair}} = \text{const}$)};
+\end{scope}
+
+% === Clean Orthogonal Routing ===
+\draw[arr] (pde.east) -- (stat.west);
+\draw[arr] (stat.south) -- (sur.north);
+\draw[arr] (sur.south) -- (ppc.north);
+
+% Route B -> C safely in the middle gap between zB and zD
+\draw[arr] (ppc.south) -- ++(0,-0.62) -| ($(mcmc.north)+(2.5,0)$);
+
+% Renovation loop inside C
+\draw[arr] (psi.south) -- (pelt.north);
+\draw[fbarr] (pelt.west) -- ++(-0.28,0) |- node[pos=0.25, left, font=\scriptsize, text=EdgeRed] {$\mathcal{S}_{\text{intact}}$} (mcmc.west);
+
+% C -> D
+\draw[arr] (mcmc.east) -- ++(0.45,0) |- (hyper.west);
+\draw[arr] (g3.south) -- ($(out4d.north)+(-2.2,0)$);
+\draw[arr] (g4.south) -- ($(out4d.north)+(2.2,0)$);
+
+\end{tikzpicture}
+\end{document}

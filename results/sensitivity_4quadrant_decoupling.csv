@@ -1,0 +1,5 @@
+quadrant,auc_4d,auc_no_roughness,auc_no_edge,auc_no_lateral
+outdoor_wide,1.0,1.0,1.0,1.0
+indoor_wide,1.0,1.0,1.0,1.0
+outdoor_narrow,1.0,1.0,1.0,1.0
+indoor_narrow,1.0,1.0,1.0,1.0

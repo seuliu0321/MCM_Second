@@ -1,0 +1,126 @@
+\section[Subproblem 1: Surface, PDE \& Traffic]{Subproblem 1: Surface Reconstruction, Nonlinear Wear PDE, and Traffic Inversion}
+
+\subsection{Module 1: Unworn-Margin RANSAC+Huber Tilt Stripping}
+Before wear patterns can be inverted, rigid foundation settlement and mason drainage slopes must be separated from true material abrasion. In the Leaning Tower of Pisa, a $4.5^\circ$ structural tilt across a $0.95\text{ m}$ marble tread creates a $74.8\text{ mm}$ elevation drop—more than double the $35.7\text{ mm}$ maximum wear groove. Evaluating wear relative to a horizontal level plane therefore corrupts volume estimates by hundreds of percent.
+
+We define the unworn margin mask on step $s$ using lateral clearance $\delta_x = \min(0.06\text{ m}, 0.07W)$ and riser-root depth $\delta_y = 0.03\text{ m}$:
+\begin{equation}
+  \Omega_{\mathrm{margin},s} = \Big\{(x,y)\in[0,W]\times[0,D] \;\Big|\; x \in [0,\delta_x]\cup[W-\delta_x,W] \;\text{or}\; y\in[0,\delta_y]\Big\}.
+  \label{eq:margin_mask}
+\end{equation}
+We first run RANSAC plane fitting over $\Omega_{\mathrm{margin},s}$ to reject localized edge chipping, then refine the initial datum $z_{0,s}(x,y)=a_{0,s}+a_{x,s}x+a_{y,s}y$ via L-BFGS-B minimization of a Huber loss coupled with riser-tread orthogonality:
+\begin{equation}
+  \min_{a_0,a_x,a_y} \sum_{(x_i,y_i)\in\Omega_{\mathrm{margin}}^{\mathrm{inlier}}} \rho_{\mathrm{Huber}}\!\big(z_{\mathrm{raw},s}(x_i,y_i) - (a_0+a_x x_i+a_y y_i)\big) + \lambda_\perp\big(\mathbf{n}_{\mathrm{tread}}(a_x,a_y)\cdot\mathbf{n}_{\mathrm{riser},s}\big)^2,
+  \label{eq:ransac_huber}
+\end{equation}
+where $\mathbf{n}_{\mathrm{tread}} = (-a_x,-a_y,1)^\top/\sqrt{1+a_x^2+a_y^2}$. Net wear depth and integrated step volume follow as $w_{\mathrm{obs},s}(x,y) = \max\{0, z_{0,s}(x,y)-z_{\mathrm{raw},s}(x,y)\}$ and $V_{\mathrm{obs},s} = \iint_\Omega w_{\mathrm{obs},s}\,dx\,dy$.
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=0.98\textwidth]{../../figures/fig1_surface_reconstruction_tilt.pdf}
+  \caption{\textbf{Tilt-plane removal and net wear reconstruction.} (a) Pisa raw SfM elevation under $4.5^\circ$ tilt with unworn margin mask $\Omega_{\mathrm{margin}}$ (dashed). (b) Reconstructed net wear field $w_{\mathrm{obs}}$ ($w_{\max}=35.7\text{ mm}$, estimated tilt $4.50^\circ$). (c) Cross-section at $y=0.65D$ comparing true net wear, RANSAC+Huber, and naive level-datum distortion. (d) Log-scale volume errors across Synthetic Ground-Truth and Heritage Literature Benchmarks.}
+  \label{fig:tilt}
+\end{figure}
+
+As demonstrated in Figure~\ref{fig:tilt} and Table~\ref{tab:tilt}, RANSAC+Huber reduces Pisa's volume error from \textbf{902.06\%} (naive horizontal datum) to \textbf{0.912\%}, and achieves $0.0052^\circ$ tilt recovery error under $\sigma_z = 0.25\text{ mm}$ SfM noise ($0.0138^\circ$ at $\sigma_z = 0.50\text{ mm}$), well below the $0.08^\circ$ benchmark threshold.
+
+\begin{table}[tbp]
+  \centering
+  \caption{Representative tilt-removal and net volume recovery performance across both validation tracks.}
+  \label{tab:tilt}
+  \footnotesize\setlength{\tabcolsep}{4pt}
+  \resizebox{\textwidth}{!}{%
+  \begin{tabular}{@{}llccccc@{}}
+    \toprule
+    \rowcolor{mcmnavy!8}
+    \textbf{Validation Track} & \textbf{Case ID} & \textbf{True Tilt ($^\circ$)} & \textbf{Tilt Err. ($^\circ$)} & \textbf{Margin MAD (mm)} & \textbf{RANSAC Err. (\%)} & \textbf{Level Err. (\%)} \\
+    \midrule
+    Synthetic Ground-Truth & $\theta=4.5^\circ, \sigma_z=0.25\text{ mm}$ & 4.500 & \textbf{0.0052} & 0.1762 & \textbf{0.617} & 533.705 \\
+    Synthetic Ground-Truth & $\theta=4.5^\circ, \sigma_z=0.50\text{ mm}$ & 4.500 & \textbf{0.0138} & 0.3267 & \textbf{1.085} & 536.608 \\
+    Synthetic Ground-Truth & Counterflow ($\theta=0.8^\circ$) & 0.800 & 0.0038 & 0.1719 & 0.616 & 233.294 \\
+    \rowcolor{mcmteal!10}
+    Heritage Benchmark & Leaning Tower of Pisa & 4.500 & \textbf{0.0023} & 0.1730 & \textbf{0.912} & \textbf{902.060} \\
+    Heritage Benchmark & Wells Cathedral Lower & 0.400 & 0.0076 & 0.1815 & 0.066 & 26.658 \\
+    \bottomrule
+  \end{tabular}}
+\end{table}
+
+\subsection{Module 2: Nonlinear Free-Boundary Morphological Wear PDE}
+A constant-coefficient integral $w(x,y,T)=T\cdot g(x,y)$ fails to capture nosing rounding or the flat-bottomed bowls observed on centuries-old treads. We formulate a genuine nonlinear free-boundary morphological evolution PDE on $\Omega=[0,W]\times[0,D]$:
+\begin{equation}
+\begin{aligned}
+  \frac{\partial w_s(x,y,t)}{\partial t} &= \sqrt{1+|\nabla w_s|^2}\, k_{\mathrm{eff}}(x,y,w_s,t) \sum_{c=1}^{m}\sum_{d\in\{\mathrm{up},\mathrm{down}\}} 365\,\lambda_{\mathrm{daily}}(t)\,\Lambda_{c,d}\,\mathcal{K}_{c,d}(x,y\mid w_s) \\
+  &\quad + \nu_{\mathrm{edge}}(\kappa_s)\nabla^2 w_s + r_{\mathrm{env}}(x,y,t),
+\end{aligned}
+  \label{eq:wear_pde}
+\end{equation}
+with $w_s(x,y,0)=0$, zero-flux lateral walls $\partial_x w_s|_{x=0,W}=0$, edge clock $w_s(x,0,t)=w_{\mathrm{env}}(t)$, and nosing fillet curvature evolution at $y=D$. Equation~(\ref{eq:wear_pde}) embeds three physical feedback mechanisms:
+\begin{enumerate}[leftmargin=1.5em]
+  \item \textbf{Asymmetric Gait Work Kernels $\mathcal{K}_{c,d}$:} From stair force-plate data~\cite{riener2002,christina2002}, ascending pedestrians load mid-tread ($0.53D$) with $0.95\,BW$ and $2.0\text{ mm}$ micro-slip ($W_{\mathrm{up}}=1.305\text{ N}\cdot\text{m}$), whereas descending pedestrians impact near the nosing ($0.77D$) with $1.25\,BW$, $4.2\text{ mm}$ micro-slip, and a $1.65\times$ nosing-scuff amplification ($W_{\mathrm{down}}=3.605\text{ N}\cdot\text{m}$, \textbf{2.76$\times$} ascending work).
+  \item \textbf{Boltzmann Deep-Groove Footing Drift:} When groove depth exceeds ankle-comfort threshold $w_{\mathrm{crit}}=25\text{ mm}$ or slope $|\nabla w_s|$ steepens, pedestrians shift footfalls laterally toward groove rims:
+  \begin{equation}
+  \begin{aligned}
+    f_{X,Y}^{(c,d)}(x,y\mid w_s) &= \frac{1}{Z_{c,d}(w_s)}\,f_{X,0}^{(c)}(x)\,f_{Y,0}^{(d)}(y) \\
+    &\quad \times \exp\!\left(-\beta_w\left(\frac{w_s}{w_{\mathrm{crit}}}\right)^2 - \beta_g|\nabla w_s|^2\right), \quad (\beta_w=0.65,\ \beta_g=1.20).
+  \end{aligned}
+    \label{eq:boltzmann_drift}
+  \end{equation}
+  \item \textbf{Nosing Curvature Rounding \& Normal Projection:} The factor $\sqrt{1+|\nabla w_s|^2}$ projects surface-normal Archard recession onto vertical depth, while $\nu_{\mathrm{edge}}(\kappa_s)=\nu_0(1+\gamma_\kappa|\nabla^2 z_s|)\mathbb{I}(y\ge 0.85D)$ diffuses sharp $90^\circ$ nosing corners into smooth fillets.
+\end{enumerate}
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=0.98\textwidth]{../../figures/fig2_nonlinear_pde_morphology.pdf}
+  \caption{\textbf{Nonlinear morphological PDE mechanics and discretization convergence.} (a) Asymmetric ascent vs.\ descent frictional work density ($2.76\times$ work ratio). (b) Carved stone step cross-section comparing the nonlinear flat-bottomed rounded nosing against the sharp linear V-gouge ablation ($\beta_w=0, \nu_{\mathrm{edge}}=0$). (c) Shallow-linear convergence transitioning to deep divergence over 650~yr alongside nosing curvature $\kappa_{\mathrm{nosing}}$. (d) Grid convergence: the $81\times 41, N_t=100$ production mesh achieves \textbf{0.1208\%} $L^2$ deviation against the $161\times 81, N_t=200$ finest benchmark.}
+  \label{fig:pde}
+\end{figure}
+
+Figure~\ref{fig:pde} confirms that the semi-implicit Alternating Direction Implicit (ADI) solver collapses onto the static linear limit in shallow wear ($t\le 150\text{ yr}$) while preventing unphysical V-gouges in deep wear ($46.4\text{ mm}$ vs.\ $57.8\text{ mm}$ linear ablation). Doubling the spatial mesh from $81\times 41$ to $161\times 81$ yields an $L^2$ core-field deviation of only \textbf{0.1208\%} ($<0.5\%$).
+
+\subsection{Module 3: 2D Lane-Gait Coupling Tensor and Whole-Flight Inversion}
+Separating spatial wear into independent 1D marginals $w_x(x)w_y(y)$ fails to distinguish \textit{co-directional side-by-side walking} from \textit{simultaneous bidirectional counterflow} (where right-keep behavior places ascent in one lane and descent in the other). We parameterize the $2\times 2$ lane-direction probability matrix $\boldsymbol{\Lambda}=[\Lambda_{c,d}]$ via counterflow separation $\zeta\in[0,1]$:
+\begin{equation}
+  \boldsymbol{\Lambda} = (1-\zeta)\begin{pmatrix}\pi_1\alpha_{\mathrm{up}} & \pi_1(1-\alpha_{\mathrm{up}})\\ \pi_2\alpha_{\mathrm{up}} & \pi_2(1-\alpha_{\mathrm{up}})\end{pmatrix} + \zeta\begin{pmatrix}0 & 1-\alpha_{\mathrm{up}}\\ \alpha_{\mathrm{up}} & 0\end{pmatrix},
+  \label{eq:lambda_tensor}
+\end{equation}
+classifying four distinct traffic regimes: \textbf{Regime~I} (Single-File Tidal, $m=1$), \textbf{Regime~II} (Dual Same-Direction Parallel, $m=2,\zeta=0$), \textbf{Regime~III} (2D Bidirectional Counterflow, $m=2,\zeta>0$), and \textbf{Regime~IV} (Wide Multi-Lane Crowd, $m\ge 3$). Figure~\ref{fig:3d_depressions} pairs the PDE-solved wear contours with three-step 3D stone renderings directly illustrating how directional asymmetry sculpts distinct physical depressions.
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=0.98\textwidth]{../../figures/fig_3d_stair_depressions.pdf}
+  \caption{\textbf{3D physical staircase depressions sculpted by 2D traffic regimes.} Top row (a--c): PDE wear contours for single-file U-trough ($m=1$), dual parallel W-trough ($m=2, \zeta=0$), and 2D counterflow ($m=2, \zeta>0, \mathcal{I}_{\mathrm{cnt}}=-0.21$). Bottom row (d--f): Direct 3D stacked stone step renderings driven by the PDE elevation fields, highlighting staggered left-nosing descent grooves (red $\downarrow$) versus right mid-tread ascent dishes (teal $\uparrow$).}
+  \label{fig:3d_depressions}
+\end{figure}
+
+Along a continuous flight, entry and exit gait transitions elevate end-step loads according to the boundary envelope $\psi_{\mathrm{bound}}(s) = 1 + \eta_{\mathrm{bot}}e^{-(s-1)/\tau_{\mathrm{step}}} + \eta_{\mathrm{top}}e^{-(S-s)/\tau_{\mathrm{step}}}$ ($\tau_{\mathrm{step}}\approx 1.2$). Inverting $\boldsymbol{\Theta}_1=(N_{\mathrm{total}},\alpha_{\mathrm{up}},m,\boldsymbol{\pi},\zeta)$ jointly across intact steps $s\in\mathcal{S}_{\mathrm{intact}}$ via closed-form moment initialization and L-BFGS-B minimization yields:
+\begin{itemize}[leftmargin=1.5em]
+  \item \textbf{Synthetic Ground-Truth (28 Flights):} $\mathrm{MAPE}(N_{\mathrm{total}}) = \mathbf{1.9616\%}$ ($<8\%$), $\mathrm{MAE}(\alpha_{\mathrm{up}}) = \mathbf{0.0038}$ ($<0.05$), and \textbf{100.0\%} 4-regime classification accuracy (Figure~\ref{fig:traffic}(f)).
+  \item \textbf{2D vs.\ 1D Ablation (Table~\ref{tab:ablation2d1d} \& Figure~\ref{fig:traffic}(e)):} On equal-marginal counterflow tests where 1D $y$-marginal differences are only $0.0053\text{--}0.0164$, the 1D marginal model fails completely (\textbf{0.0\%} counterflow accuracy), whereas the 2D coupled tensor separates counterflow cleanly via $|\mathcal{I}_{\mathrm{counter}}|\in[0.111,0.239]$ and $\Delta\kappa_{\mathrm{L-R}}\in[1.15,2.49]\text{ m}^{-1}$ (\textbf{100.0\%} accuracy).
+  \item \textbf{Heritage Inferences:} Pisa marble stairs yield $\hat{N}_{\mathrm{total}} = \mathbf{4.164\times 10^7}$ passes, $\hat{\alpha}_{\mathrm{up}} = \mathbf{0.4993}$, $m=1$; Wells Cathedral lower flight yields $\hat{N}_{\mathrm{total}} = \mathbf{1.432\times 10^8}$ passes, $\hat{\alpha}_{\mathrm{up}} = \mathbf{0.4766}$, $m=2$, and simultaneous counterflow $\hat{\zeta}=0.6539$ ($\mathcal{I}_{\mathrm{counter}}=-0.1195$).
+\end{itemize}
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=0.98\textwidth]{../../figures/fig3_2d_traffic_regimes_inversion.pdf}
+  \caption{\textbf{Four 2D traffic regimes, 2D-vs-1D separation, and whole-flight inversion accuracy.} (a--d) Reconstructed wear contours across Regimes~I--IV with lane dividers and directional arrows. (e) Joint phase plane $(|\mathcal{I}_{\mathrm{counter}}|, \Delta\kappa_{\mathrm{L-R}})$ resolving counterflow (100\% 2D vs.\ 0\% 1D accuracy). (f) Synthetic ground-truth recovery across 28 flights ($\mathrm{MAPE}=1.96\%$, $\mathrm{MAE}(\alpha_{\mathrm{up}})=0.004$).}
+  \label{fig:traffic}
+\end{figure}
+
+\begin{table}[tbp]
+  \centering
+  \caption{Ablation proving 1D marginal failure vs.\ 2D coupled tensor identification on counterflow scenarios.}
+  \label{tab:ablation2d1d}
+  \footnotesize\setlength{\tabcolsep}{4pt}
+  \resizebox{\textwidth}{!}{%
+  \begin{tabular}{@{}lcccccc@{}}
+    \toprule
+    \rowcolor{mcmnavy!8}
+    \textbf{Scenario ID} & \textbf{True Regime} & \textbf{1D $Y$-Marg. $L_1$} & $|\mathcal{I}_{\mathrm{counter}}|$ & $\Delta\kappa_{\mathrm{L-R}}$ ($\mathrm{m}^{-1}$) & \textbf{1D Acc. (\%)} & \textbf{2D Acc. (\%)} \\
+    \midrule
+    \texttt{eq\_marg\_A\_parallel\_asym} & Dual Parallel ($\zeta=0$) & 0.00000 & 0.0022 & 1.4238 & 100.0 & 100.0 \\
+    \texttt{eq\_marg\_B\_counterflow\_zeta100} & Counterflow ($\zeta=1.0$) & 0.01638 & \textbf{0.2394} & \textbf{2.1293} & \textbf{0.0} & \textbf{100.0} \\
+    \texttt{eq\_marg\_D\_counterflow\_zeta055} & Counterflow ($\zeta=0.55$) & 0.00530 & \textbf{0.1113} & \textbf{1.1515} & \textbf{0.0} & \textbf{100.0} \\
+    \texttt{syn\_regime3\_counterflow\_2d} & Counterflow ($\zeta=0.80$) & 0.01506 & \textbf{0.2140} & \textbf{2.4856} & \textbf{0.0} & \textbf{100.0} \\
+    \bottomrule
+  \end{tabular}}
+\end{table}

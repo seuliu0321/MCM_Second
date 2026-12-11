@@ -1,0 +1,6 @@
+ablation_variant,N_total_mape_pct,alpha_up_mae,counterflow_acc_pct,dating_ri,renovation_f1,decoupling_auc
+full_model,6.612,0.00507,100.0,0.962,1.0,1.0
+no_ransac_tilt,263.773,0.05853,33.33,0.9632,0.8,1.0
+1d_marginal_no_zeta,6.612,0.00507,0.0,0.9625,1.0,1.0
+linear_pde_no_drift,6.804,0.01485,100.0,0.9657,1.0,1.0
+single_step_no_joint,9.484,0.00501,100.0,0.9077,0.793,0.8486

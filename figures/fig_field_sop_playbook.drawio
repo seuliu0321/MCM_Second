@@ -1,0 +1,129 @@
+<mxfile host="app.diagrams.net" modified="2026-12-10T12:45:00.000Z" agent="Worker4" version="24.7.17" type="device">
+  <diagram id="field_sop_playbook" name="Field SOP, Reconstruction and Archaeologist Playbook">
+    <mxGraphModel dx="1420" dy="860" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1360" pageHeight="820" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+
+        <!-- Stage 1: Field Kit -->
+        <mxCell id="z_kit" value="Phase 1: Low-Cost Nondestructive Field Acquisition (2 Persons | ~45 min / 20 Steps | Total $325 &lt; $350)" style="rounded=1;whiteSpace=wrap;html=1;dashed=1;dashPattern=6 4;fillColor=#F7F8FA;strokeColor=#8D99AE;strokeWidth=1.5;verticalAlign=top;align=left;spacingLeft=10;spacingTop=6;fontFamily=Times New Roman;fontSize=12;fontStyle=1;fontColor=#222222;" vertex="1" parent="1">
+          <mxGeometry x="20" y="20" width="1320" height="175" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="t1" value="&lt;b&gt;1. SfM Camera + Scale&lt;/b&gt;&lt;br/&gt;$50 | +/-0.25 mm&lt;br/&gt;Point cloud z_raw(x,y)&lt;br/&gt;Dimensions (W, D, R)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E8F1F8;strokeColor=#4A7EB3;strokeWidth=1.4;fontFamily=Times New Roman;fontSize=10.5;fontColor=#222222;" vertex="1" parent="1">
+          <mxGeometry x="35" y="60" width="200" height="110" as="geometry"/>
+        </mxCell>
+        <mxCell id="t2" value="&lt;b&gt;2. Laser Level + Clinometer&lt;/b&gt;&lt;br/&gt;$45 | +/-0.05 deg&lt;br/&gt;Macro tilt theta_macro&lt;br/&gt;Riser normal n_riser" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E8F1F8;strokeColor=#4A7EB3;strokeWidth=1.4;fontFamily=Times New Roman;fontSize=10.5;fontColor=#222222;" vertex="1" parent="1">
+          <mxGeometry x="252" y="60" width="200" height="110" as="geometry"/>
+        </mxCell>
+        <mxCell id="t3" value="&lt;b&gt;3. Contour Gauge + Caliper&lt;/b&gt;&lt;br/&gt;$35 | +/-0.05 mm&lt;br/&gt;Nosing curvature kappa&lt;br/&gt;Max depth w_max check" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E8F1F8;strokeColor=#4A7EB3;strokeWidth=1.4;fontFamily=Times New Roman;fontSize=10.5;fontColor=#222222;" vertex="1" parent="1">
+          <mxGeometry x="469" y="60" width="200" height="110" as="geometry"/>
+        </mxCell>
+        <mxCell id="t4" value="&lt;b&gt;4. Leeb D / Shore D Tester&lt;/b&gt;&lt;br/&gt;$120 | +/-6 HLD&lt;br/&gt;Surface hardness H_L&lt;br/&gt;Wood edge ratio H_edge" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E8F1F8;strokeColor=#4A7EB3;strokeWidth=1.4;fontFamily=Times New Roman;fontSize=10.5;fontColor=#222222;" vertex="1" parent="1">
+          <mxGeometry x="686" y="60" width="200" height="110" as="geometry"/>
+        </mxCell>
+        <mxCell id="t5" value="&lt;b&gt;5. Roughness / Glossmeter&lt;/b&gt;&lt;br/&gt;$45 | +/-0.2 um&lt;br/&gt;Center vs. edge R_a&lt;br/&gt;Anisotropy Delta_aniso" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E8F1F8;strokeColor=#4A7EB3;strokeWidth=1.4;fontFamily=Times New Roman;fontSize=10.5;fontColor=#222222;" vertex="1" parent="1">
+          <mxGeometry x="903" y="60" width="200" height="110" as="geometry"/>
+        </mxCell>
+        <mxCell id="t6" value="&lt;b&gt;6. Macro Lens + Color Card&lt;/b&gt;&lt;br/&gt;$30 | +/-0.03 mm&lt;br/&gt;Ring width d_ring, phi_LW&lt;br/&gt;Patina shift Delta E" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E8F1F8;strokeColor=#4A7EB3;strokeWidth=1.4;fontFamily=Times New Roman;fontSize=10.5;fontColor=#222222;" vertex="1" parent="1">
+          <mxGeometry x="1120" y="60" width="200" height="110" as="geometry"/>
+        </mxCell>
+
+        <!-- Stage 2: Reconstruction Pipeline -->
+        <mxCell id="z_rec" value="Phase 2: Unworn-Margin Tilt Stripping &amp; Observable Extraction" style="rounded=1;whiteSpace=wrap;html=1;dashed=1;dashPattern=6 4;fillColor=#F7F8FA;strokeColor=#8D99AE;strokeWidth=1.5;verticalAlign=top;align=left;spacingLeft=10;spacingTop=6;fontFamily=Times New Roman;fontSize=12;fontStyle=1;fontColor=#222222;" vertex="1" parent="1">
+          <mxGeometry x="20" y="220" width="1320" height="150" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="r1" value="&lt;b&gt;Step 2.1: Margin Extraction&lt;/b&gt;&lt;br/&gt;Omega_margin: x in [0,dx] U [W-dx,W]&lt;br/&gt;or y in [0,dy] (wall/riser safe zone)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E9F5EE;strokeColor=#3B8E6C;strokeWidth=1.4;fontFamily=Times New Roman;fontSize=10.5;fontColor=#222222;" vertex="1" parent="1">
+          <mxGeometry x="45" y="260" width="280" height="90" as="geometry"/>
+        </mxCell>
+        <mxCell id="r2" value="&lt;b&gt;Step 2.2: RANSAC + Huber Fit&lt;/b&gt;&lt;br/&gt;300+ RANSAC iters + riser penalty&lt;br/&gt;lambda_perp * (n_tread . n_riser)^2" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E9F5EE;strokeColor=#3B8E6C;strokeWidth=1.4;fontFamily=Times New Roman;fontSize=10.5;fontColor=#222222;" vertex="1" parent="1">
+          <mxGeometry x="375" y="260" width="290" height="90" as="geometry"/>
+        </mxCell>
+        <mxCell id="r3" value="&lt;b&gt;Step 2.3: Net Wear &amp; 6D Stats&lt;/b&gt;&lt;br/&gt;w_obs = max(0, z_0 - z_raw)&lt;br/&gt;S = (V, y_bar, kappa, sigma_x, Kurt_x, I_cnt)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E9F5EE;strokeColor=#3B8E6C;strokeWidth=1.4;fontFamily=Times New Roman;fontSize=10.5;fontColor=#222222;" vertex="1" parent="1">
+          <mxGeometry x="715" y="260" width="290" height="90" as="geometry"/>
+        </mxCell>
+        <mxCell id="r4" value="&lt;b&gt;Step 2.4: Boundary &amp; Material Vector&lt;/b&gt;&lt;br/&gt;Subtract psi_bound(s) end-step effect&lt;br/&gt;Assemble y_mat = (H_L, R_a, w_edge, d_ring)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E9F5EE;strokeColor=#3B8E6C;strokeWidth=1.4;fontFamily=Times New Roman;fontSize=10.5;fontColor=#222222;" vertex="1" parent="1">
+          <mxGeometry x="1055" y="260" width="265" height="90" as="geometry"/>
+        </mxCell>
+
+        <!-- Stage 3: Decision Tree & Reliability Matrix -->
+        <mxCell id="z_dec" value="Phase 3: Archaeologist Decision Tree &amp; Tier A/B/C Reliability Grading Matrix" style="rounded=1;whiteSpace=wrap;html=1;dashed=1;dashPattern=6 4;fillColor=#F7F8FA;strokeColor=#8D99AE;strokeWidth=1.5;verticalAlign=top;align=left;spacingLeft=10;spacingTop=6;fontFamily=Times New Roman;fontSize=12;fontStyle=1;fontColor=#222222;" vertex="1" parent="1">
+          <mxGeometry x="20" y="395" width="1320" height="400" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="d_q1" value="&lt;b&gt;Check 1: Wear Depth&lt;/b&gt;&lt;br/&gt;w_max &gt;= 3 mm?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FDF0E6;strokeColor=#D47A3A;strokeWidth=1.5;fontFamily=Times New Roman;fontSize=11;fontColor=#222222;" vertex="1" parent="1">
+          <mxGeometry x="45" y="455" width="190" height="100" as="geometry"/>
+        </mxCell>
+        <mxCell id="d_q2" value="&lt;b&gt;Check 2: Geometry&lt;/b&gt;&lt;br/&gt;Width W &gt;= 0.90 m?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FDF0E6;strokeColor=#D47A3A;strokeWidth=1.5;fontFamily=Times New Roman;fontSize=11;fontColor=#222222;" vertex="1" parent="1">
+          <mxGeometry x="300" y="455" width="190" height="100" as="geometry"/>
+        </mxCell>
+        <mxCell id="d_q3" value="&lt;b&gt;Check 3: Exposure &amp; Prior&lt;/b&gt;&lt;br/&gt;Outdoor/Patina + Moderate Prior?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FDF0E6;strokeColor=#D47A3A;strokeWidth=1.5;fontFamily=Times New Roman;fontSize=11;fontColor=#222222;" vertex="1" parent="1">
+          <mxGeometry x="555" y="455" width="210" height="100" as="geometry"/>
+        </mxCell>
+
+        <!-- Tier Cards -->
+        <mxCell id="tier_a" value="&lt;b&gt;Tier A: High-Confidence Quantitative (Rel. Err. &lt; 15%)&lt;/b&gt;&lt;br/&gt;Conditions: w_max &gt;= 3 mm; W &gt;= 0.90 m (or single-file clear signal)&lt;br/&gt;Identifiable: alpha_up, 4-Regime label (m, pi, I_counter), 4-Type renovations,&lt;br/&gt;Quarry/Species BF (ln BF &gt; 2.3), Outdoor-Wide Burst vs Sparse (AUC &gt; 0.98)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E9F5EE;strokeColor=#3B8E6C;strokeWidth=1.6;align=left;spacingLeft=10;fontFamily=Times New Roman;fontSize=10.5;fontColor=#222222;" vertex="1" parent="1">
+          <mxGeometry x="830" y="435" width="485" height="95" as="geometry"/>
+        </mxCell>
+        <mxCell id="tier_b" value="&lt;b&gt;Tier B: Moderate-Confidence Interval (Uncertainty 15-30%)&lt;/b&gt;&lt;br/&gt;Conditions: Indoor/Narrow (W &lt; 0.90 m) or moderate prior/edge calibration&lt;br/&gt;Identifiable: N_total (H_L-calibrated k_eff), Wood A_tree via macro d_ring,&lt;br/&gt;T_stair [T_0.025, T_0.975] (RI in [0.45, 0.75]), Burst/Sparse via R_a + patina (AUC &gt; 0.85)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FDF0E6;strokeColor=#D47A3A;strokeWidth=1.6;align=left;spacingLeft=10;fontFamily=Times New Roman;fontSize=10.5;fontColor=#222222;" vertex="1" parent="1">
+          <mxGeometry x="830" y="550" width="485" height="95" as="geometry"/>
+        </mxCell>
+        <mxCell id="tier_c" value="&lt;b&gt;Tier C: Strong-Prior Dependent (RI &lt; 0.45 Warning)&lt;/b&gt;&lt;br/&gt;Conditions: Indoor narrow hard granite, shallow wear w_max &lt; 1 mm, weak prior&lt;br/&gt;Guidance: Exact construction year &amp; daily headcount under-identified;&lt;br/&gt;Report wide Bayesian CI, flag low RI, require archival anchor or quarry sample" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FBEAEA;strokeColor=#C24B4B;strokeWidth=1.6;align=left;spacingLeft=10;fontFamily=Times New Roman;fontSize=10.5;fontColor=#222222;" vertex="1" parent="1">
+          <mxGeometry x="830" y="665" width="485" height="95" as="geometry"/>
+        </mxCell>
+
+        <!-- Summary Matrix Table Box -->
+        <mxCell id="mat_box" value="&lt;b&gt;4-Quadrant Observability Channels (Fixed N_total)&lt;/b&gt;&lt;br/&gt;- Outdoor Wide: g1(w_edge) + g2(Delta t) + g3(R_a) + g4(sigma_x, pi_2) [Tier A]&lt;br/&gt;- Indoor Wide: g1(Delta E/H_edge) + g2(Delta t) + g3(R_a) + g4(sigma_x) [Tier A/B]&lt;br/&gt;- Outdoor Narrow: g1(w_edge) + g2(Delta t) + g3(R_a) [Tier B]&lt;br/&gt;- Indoor Narrow: g1(Delta E/H_edge) + g3(R_a polish vs grit) [Tier B/C]" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F1ECF7;strokeColor=#7A5EA8;strokeWidth=1.4;align=left;spacingLeft=10;fontFamily=Times New Roman;fontSize=10.5;fontColor=#222222;" vertex="1" parent="1">
+          <mxGeometry x="45" y="615" width="720" height="145" as="geometry"/>
+        </mxCell>
+
+        <!-- Arrows -->
+        <mxCell id="a1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#3B4252;strokeWidth=1.5;" edge="1" parent="1" source="z_kit" target="z_rec">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="a2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#3B4252;strokeWidth=1.5;" edge="1" parent="1" source="r1" target="r2">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="a3" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#3B4252;strokeWidth=1.5;" edge="1" parent="1" source="r2" target="r3">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="a4" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#3B4252;strokeWidth=1.5;" edge="1" parent="1" source="r3" target="r4">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="a5" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#3B4252;strokeWidth=1.5;" edge="1" parent="1" source="z_rec" target="d_q1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="140" y="380"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="a6" value="Yes" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#3B8E6C;strokeWidth=1.5;fontFamily=Times New Roman;fontSize=10;" edge="1" parent="1" source="d_q1" target="d_q2">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="a7" value="Yes" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#3B8E6C;strokeWidth=1.5;fontFamily=Times New Roman;fontSize=10;" edge="1" parent="1" source="d_q2" target="d_q3">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="a8" value="Strong" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#3B8E6C;strokeWidth=1.5;fontFamily=Times New Roman;fontSize=10;" edge="1" parent="1" source="d_q3" target="tier_a">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="a9" value="Indoor / Narrow" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#D47A3A;strokeWidth=1.5;fontFamily=Times New Roman;fontSize=10;" edge="1" parent="1" source="d_q2" target="tier_b">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="395" y="598"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="a10" value="w_max &lt; 1 mm" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#C24B4B;strokeWidth=1.5;fontFamily=Times New Roman;fontSize=10;" edge="1" parent="1" source="d_q1" target="tier_c">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="140" y="585"/>
+              <mxPoint x="795" y="585"/>
+              <mxPoint x="795" y="712"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

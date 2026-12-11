@@ -1,0 +1,130 @@
+% Reusable Pure-TikZ Vector Icon Kit for 2025 MCM Problem A Diagrams
+% Usage: \input{stair_icons.tex} inside preamble, then \initStairIcons inside \begin{document}
+
+\newsavebox{\iconStairs}
+\newsavebox{\iconFootUp}
+\newsavebox{\iconFootDown}
+\newsavebox{\iconClock}
+\newsavebox{\iconRunner}
+\newsavebox{\iconHammer}
+\newsavebox{\iconCamera}
+\newsavebox{\iconLaser}
+\newsavebox{\iconGauge}
+\newsavebox{\iconHardness}
+\newsavebox{\iconRoughness}
+\newsavebox{\iconTreeRing}
+\newsavebox{\iconRock}
+\newsavebox{\iconShield}
+\newsavebox{\iconBulb}
+
+\newcommand{\initStairIcons}{%
+% 1. Stairs + small ascending figure
+\savebox{\iconStairs}{\begin{tikzpicture}[scale=0.34]
+  \fill[EdgeBlue!20] (0,0) -- (1.45,0) -- (1.45,1.05) -- (1.05,1.05) -- (1.05,0.70) -- (0.65,0.70) -- (0.65,0.35) -- (0.25,0.35) -- (0.25,0) -- cycle;
+  \draw[EdgeBlue!90!black, line width=0.8pt, line join=round] (0,0) -- (0.25,0) -- (0.25,0.35) -- (0.65,0.35) -- (0.65,0.70) -- (1.05,0.70) -- (1.05,1.05) -- (1.45,1.05);
+  \fill[EdgeOrange] (0.58,1.28) circle (0.14);
+  \draw[EdgeBlue!85!black, line width=0.9pt, line cap=round] (0.58,1.14) -- (0.58,0.82);
+  \draw[EdgeBlue!85!black, line width=0.8pt, line cap=round] (0.58,0.82) -- (0.42,0.52);
+  \draw[EdgeBlue!85!black, line width=0.8pt, line cap=round] (0.58,0.82) -- (0.82,0.72) -- (0.86,0.90);
+\end{tikzpicture}}%
+% 2. Ascent foot / upward arrow
+\savebox{\iconFootUp}{\begin{tikzpicture}[scale=0.30]
+  \fill[EdgeGreen!22] (0,0) circle (0.62);
+  \draw[EdgeGreen, line width=0.8pt] (0,0) circle (0.62);
+  \draw[-{Stealth[length=4pt,width=3.2pt]}, EdgeGreen!85!black, line width=1.1pt] (0,-0.34) -- (0,0.38);
+\end{tikzpicture}}%
+% 3. Descent foot / downward arrow
+\savebox{\iconFootDown}{\begin{tikzpicture}[scale=0.30]
+  \fill[EdgeRed!20] (0,0) circle (0.62);
+  \draw[EdgeRed, line width=0.8pt] (0,0) circle (0.62);
+  \draw[-{Stealth[length=4pt,width=3.2pt]}, EdgeRed!85!black, line width=1.1pt] (0,0.38) -- (0,-0.34);
+\end{tikzpicture}}%
+% 4. Clock icon (Age / Time)
+\savebox{\iconClock}{\begin{tikzpicture}[scale=0.32]
+  \fill[FillBlue] (0,0) circle (0.60);
+  \draw[EdgeBlue!90!black, line width=0.85pt] (0,0) circle (0.60);
+  \draw[EdgeBlue!90!black, line width=0.85pt, line cap=round] (0,0) -- (0,0.36);
+  \draw[EdgeOrange, line width=0.85pt, line cap=round] (0,0) -- (0.28,-0.16);
+  \fill[EdgeBlue!90!black] (0,0) circle (0.06);
+\end{tikzpicture}}%
+% 5. Pedestrian runner icon (Traffic / Daily Users)
+\savebox{\iconRunner}{\begin{tikzpicture}[scale=0.32]
+  \fill[EdgeOrange] (0.12,0.52) circle (0.15);
+  \draw[EdgeBlue!90!black, line width=1.0pt, line cap=round, line join=round]
+    (0.08,0.34) -- (-0.04,-0.02) -- (0.18,-0.34)
+    (-0.04,-0.02) -- (-0.28,-0.28)
+    (0.06,0.26) -- (0.30,0.16)
+    (0.06,0.26) -- (-0.20,0.20);
+\end{tikzpicture}}%
+% 6. Repair hammer / chisel icon
+\savebox{\iconHammer}{\begin{tikzpicture}[scale=0.32]
+  \draw[EdgeOrange!80!black, line width=1.35pt, line cap=round] (-0.36,-0.38) -- (0.22,0.20);
+  \fill[EdgeGray!70!black, rounded corners=0.8pt] (0.02,0.38) -- (0.44,-0.04) -- (0.56,0.08) -- (0.14,0.50) -- cycle;
+  \draw[Ink, line width=0.55pt] (0.02,0.38) -- (0.44,-0.04) -- (0.56,0.08) -- (0.14,0.50) -- cycle;
+\end{tikzpicture}}%
+% 7. SfM Camera icon
+\savebox{\iconCamera}{\begin{tikzpicture}[scale=0.34]
+  \fill[FillBlue, rounded corners=1.5pt] (-0.55,-0.36) rectangle (0.55,0.32);
+  \draw[EdgeBlue!90!black, line width=0.8pt, rounded corners=1.5pt] (-0.55,-0.36) rectangle (0.55,0.32);
+  \fill[FillBlue] (-0.22,0.32) -- (-0.14,0.48) -- (0.14,0.48) -- (0.22,0.32) -- cycle;
+  \draw[EdgeBlue!90!black, line width=0.7pt] (-0.22,0.32) -- (-0.14,0.48) -- (0.14,0.48) -- (0.22,0.32);
+  \fill[EdgeBlue!85!black] (0,-0.02) circle (0.20);
+  \fill[white] (0,-0.02) circle (0.09);
+\end{tikzpicture}}%
+% 8. Laser clinometer icon
+\savebox{\iconLaser}{\begin{tikzpicture}[scale=0.34]
+  \fill[FillGreen, rounded corners=1pt] (-0.52,-0.25) rectangle (0.25,0.25);
+  \draw[EdgeGreen!90!black, line width=0.8pt, rounded corners=1pt] (-0.52,-0.25) rectangle (0.25,0.25);
+  \draw[EdgeRed, line width=1.1pt, dashed] (0.25,0) -- (0.68,0);
+  \fill[EdgeRed] (0.68,0) circle (0.07);
+\end{tikzpicture}}%
+% 9. Contour gauge icon
+\savebox{\iconGauge}{\begin{tikzpicture}[scale=0.34]
+  \fill[FillOrange] (-0.52,0.12) rectangle (0.52,0.32);
+  \draw[EdgeOrange!90!black, line width=0.8pt] (-0.52,0.12) rectangle (0.52,0.32);
+  \foreach \xp/\yp in {-0.40/-0.12, -0.24/-0.22, -0.08/-0.32, 0.08/-0.32, 0.24/-0.22, 0.40/-0.12} {
+    \draw[EdgeBlue!85!black, line width=0.85pt, line cap=round] (\xp,0.12) -- (\xp,\yp);
+  }
+\end{tikzpicture}}%
+% 10. Leeb/Shore hardness tester icon
+\savebox{\iconHardness}{\begin{tikzpicture}[scale=0.34]
+  \fill[FillPurple, rounded corners=1pt] (-0.18,-0.22) rectangle (0.18,0.48);
+  \draw[EdgePurple!90!black, line width=0.8pt, rounded corners=1pt] (-0.18,-0.22) rectangle (0.18,0.48);
+  \draw[Ink, line width=0.9pt] (0,-0.22) -- (0,-0.44);
+  \fill[EdgeRed] (0,-0.46) circle (0.07);
+\end{tikzpicture}}%
+% 11. Surface roughness / stylus icon
+\savebox{\iconRoughness}{\begin{tikzpicture}[scale=0.34]
+  \draw[EdgeBlue!85!black, line width=0.85pt, line join=round] (-0.55,-0.25) -- (-0.35,-0.02) -- (-0.15,-0.28) -- (0.05,0.02) -- (0.25,-0.25) -- (0.45,-0.05) -- (0.58,-0.22);
+  \draw[EdgeRed, line width=0.8pt] (0,0.45) -- (0,0.05);
+\end{tikzpicture}}%
+% 12. Tree-ring cross section icon
+\savebox{\iconTreeRing}{\begin{tikzpicture}[scale=0.32]
+  \fill[FillOrange!95!yellow] (0,0) circle (0.58);
+  \draw[EdgeOrange!85!black, line width=0.8pt] (0,0) circle (0.58);
+  \draw[EdgeOrange!85!black, line width=0.55pt] (0,0) circle (0.39);
+  \draw[EdgeOrange!85!black, line width=0.55pt] (0,0) circle (0.20);
+  \fill[EdgeOrange!85!black] (0,0) circle (0.05);
+\end{tikzpicture}}%
+% 13. Stone rock / quarry icon
+\savebox{\iconRock}{\begin{tikzpicture}[scale=0.32]
+  \fill[EdgeGray!35] (-0.52,-0.32) -- (-0.36,0.28) -- (0.10,0.46) -- (0.54,0.12) -- (0.42,-0.36) -- cycle;
+  \draw[EdgeGray!90!black, line width=0.8pt, line join=round] (-0.52,-0.32) -- (-0.36,0.28) -- (0.10,0.46) -- (0.54,0.12) -- (0.42,-0.36) -- cycle;
+  \draw[EdgeGray!75!black, line width=0.55pt] (-0.36,0.28) -- (0.02,0.02) -- (0.42,-0.36);
+\end{tikzpicture}}%
+% 14. Reliability shield icon
+\savebox{\iconShield}{\begin{tikzpicture}[scale=0.32]
+  \fill[FillGreen] (-0.42,0.42) -- (0.42,0.42) -- (0.42,-0.02) .. controls (0.42,-0.34) and (0,-0.48) .. (0,-0.52) .. controls (0,-0.48) and (-0.42,-0.34) .. (-0.42,-0.02) -- cycle;
+  \draw[EdgeGreen!90!black, line width=0.8pt, line join=round] (-0.42,0.42) -- (0.42,0.42) -- (0.42,-0.02) .. controls (0.42,-0.34) and (0,-0.48) .. (0,-0.52) .. controls (0,-0.48) and (-0.42,-0.34) .. (-0.42,-0.02) -- cycle;
+  \draw[EdgeGreen!90!black, line width=1.0pt, line cap=round, line join=round] (-0.20,-0.02) -- (-0.04,-0.18) -- (0.24,0.16);
+\end{tikzpicture}}%
+% 15. Highlight lightbulb icon
+\savebox{\iconBulb}{\begin{tikzpicture}[scale=0.30]
+  \foreach \ang in {40, 90, 140} {
+    \draw[EdgeOrange, line width=0.75pt, line cap=round] ({0.62*cos(\ang)}, {0.62*sin(\ang)+0.25}) -- ({0.88*cos(\ang)}, {0.88*sin(\ang)+0.25});
+  }
+  \fill[yellow!75!orange] (-0.25,-0.08) .. controls (-0.46,0.18) and (-0.46,0.70) .. (0,0.76) .. controls (0.46,0.70) and (0.46,0.18) .. (0.25,-0.08) -- cycle;
+  \draw[EdgeOrange!85!black, line width=0.75pt] (-0.25,-0.08) .. controls (-0.46,0.18) and (-0.46,0.70) .. (0,0.76) .. controls (0.46,0.70) and (0.46,0.18) .. (0.25,-0.08) -- cycle;
+  \fill[EdgeGray] (-0.18,-0.28) rectangle (0.18,-0.08);
+\end{tikzpicture}}%
+}

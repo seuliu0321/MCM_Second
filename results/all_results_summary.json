@@ -1,0 +1,141 @@
+{
+  "metadata": {
+    "seed": 2025,
+    "python_version": "3.13.5",
+    "script_execution_order": [
+      "code/preprocess_benchmarks.py",
+      "code/problem1_forward_inverse.py",
+      "code/problem2_dating_renovation.py",
+      "code/problem3_provenance_regime.py",
+      "code/sensitivity_analysis.py"
+    ],
+    "dual_track_policy": "Synthetic Ground-Truth strictly separated from Heritage Literature Benchmark"
+  },
+  "problem1": {
+    "pde_grid_convergence_max_dev_pct": 0.1208,
+    "tilt_error_sigma_025mm_deg": 0.0052,
+    "level_baseline_error_pisa_pct": 902.06,
+    "ransac_error_pisa_pct": 0.912,
+    "synthetic_N_total_mape_pct": 1.9616,
+    "synthetic_alpha_up_mae": 0.0038,
+    "regime_4class_accuracy_pct": 100.0,
+    "ablation_1d_counterflow_acc_pct": 0.0,
+    "ablation_2d_counterflow_acc_pct": 100.0,
+    "pisa_heritage_inferred": {
+      "N_total": 41640943.0,
+      "alpha_up": 0.4993,
+      "m": 1
+    },
+    "wells_heritage_inferred": {
+      "N_total_lower": 143187867.3,
+      "alpha_up": 0.4766,
+      "m": 2
+    }
+  },
+  "problem2": {
+    "pisa_prior_D2": 0.0919,
+    "pisa_p_ppc": 1.0,
+    "pisa_T_map_yr": 650.72,
+    "pisa_T_ci95_yr": [
+      603.57,
+      701.78
+    ],
+    "pisa_RI": 0.9593,
+    "mcmc_max_r_hat": 1.00516,
+    "mcmc_min_ess": 1719.56,
+    "synthetic_95ci_picp_pct": 96.0,
+    "wells_changepoint_step": 19,
+    "wells_lower_T_est_yr": 761.59,
+    "wells_upper_T_est_yr": 567.16,
+    "renovation_f1_with_psi_bound": 1.0,
+    "endstep_fpr_with_psi_bound_pct": 0.0,
+    "endstep_fpr_without_psi_bound_pct": 50.0
+  },
+  "problem3": {
+    "stone_true_quarry_min_ln_bf": 2.8469,
+    "pisa_carrara_repair_ln_bf": 11.8749,
+    "wood_species_ln_bf": 988.8568,
+    "wood_oak_A_tree_est_yr": 139.98,
+    "wood_pine_A_tree_est_yr": 27.99,
+    "wood_washboard_R2": 0.9682,
+    "decoupling_auc_outdoor_wide": 1.0,
+    "decoupling_auc_indoor_wide": 1.0,
+    "decoupling_auc_outdoor_narrow": 1.0,
+    "decoupling_auc_indoor_narrow": 1.0
+  },
+  "sensitivity": {
+    "max_tilt_err_at_sigma_05mm_deg": 0.0175,
+    "regime_acc_at_sigma_05mm_pct": 100.0,
+    "alpha_up_elasticity_to_k_eff": 0.0,
+    "T_map_elasticity_to_k_eff": -0.0473
+  },
+  "acceptance_gates": {
+    "all_gates_passed": true,
+    "gates": {
+      "G0_DATA": {
+        "passed": true,
+        "kit_cost_usd": 325.0,
+        "archard_K_in_range": true,
+        "wear_nonnegative": true
+      },
+      "G1_GRID": {
+        "passed": true,
+        "value_pct": 0.1208,
+        "threshold_pct": 0.5
+      },
+      "G1_TILT": {
+        "passed": true,
+        "tilt_err_sigma025_deg": 0.0052,
+        "max_tilt_err_sigma05_deg": 0.0175,
+        "regime_acc_sigma05_pct": 100.0
+      },
+      "G1_TRAFFIC": {
+        "passed": true,
+        "regime_4class_acc_pct": 100.0,
+        "ablation_1d_counterflow_acc_pct": 0.0,
+        "ablation_2d_counterflow_acc_pct": 100.0
+      },
+      "G1_INV": {
+        "passed": true,
+        "N_total_mape_pct": 1.9616,
+        "alpha_up_mae": 0.0038
+      },
+      "G2_MCMC": {
+        "passed": true,
+        "max_r_hat": 1.00516,
+        "min_ess": 1719.56,
+        "picp_pct": 96.0
+      },
+      "G2_RENO": {
+        "passed": true,
+        "endstep_fpr_with_psi_pct": 0.0,
+        "endstep_fpr_without_psi_pct": 50.0,
+        "f1_with_psi_bound": 1.0,
+        "wells_changepoint_step": 19
+      },
+      "G3_MAT": {
+        "passed": true,
+        "min_stone_ln_bf": 2.8469,
+        "min_wood_ln_bf": 988.8568,
+        "A_tree_strictly_decoupled_from_T_stair": true
+      },
+      "G3_4D": {
+        "passed": true,
+        "auc_outdoor_wide": 1.0,
+        "auc_indoor_narrow": 1.0
+      },
+      "G_VIS": {
+        "passed": true,
+        "primary_pdf_count": 11,
+        "notes": [
+          "11/11 primary vector PDFs verified (zero Type 3 fonts)."
+        ]
+      },
+      "G_REPRO": {
+        "passed": true,
+        "seed": 2025,
+        "csv_count": 17
+      }
+    }
+  }
+}

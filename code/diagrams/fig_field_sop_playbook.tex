@@ -1,0 +1,166 @@
+\documentclass[border=5pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext,newtxmath}
+\usepackage{amsmath}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,fit,backgrounds,calc,shapes.arrows}
+
+% Core 3-color semantic palette + Amber Tier B + Slate frame
+\definecolor{SteelLine}{HTML}{3D6D99}
+\definecolor{SteelTint}{HTML}{EDF4FA}
+\definecolor{SageLine}{HTML}{368268}
+\definecolor{SageTint}{HTML}{EDF7F2}
+\definecolor{AmberLine}{HTML}{C47B2B}
+\definecolor{AmberTint}{HTML}{FDF3E7}
+\definecolor{BrickLine}{HTML}{A64B4B}
+\definecolor{BrickTint}{HTML}{FBF0F0}
+\definecolor{SlateLine}{HTML}{5C677D}
+
+% Icon palette compatibility definitions for stair_icons.tex
+\definecolor{FillBlue}{HTML}{EDF4FA}
+\definecolor{EdgeBlue}{HTML}{3D6D99}
+\definecolor{FillGreen}{HTML}{EDF7F2}
+\definecolor{EdgeGreen}{HTML}{368268}
+\definecolor{FillOrange}{HTML}{FDF3E7}
+\definecolor{EdgeOrange}{HTML}{C47B2B}
+\definecolor{FillRed}{HTML}{FBF0F0}
+\definecolor{EdgeRed}{HTML}{A64B4B}
+\definecolor{FillPurple}{HTML}{F2EEF8}
+\definecolor{EdgePurple}{HTML}{6E5A99}
+\definecolor{FillGray}{HTML}{F7F8FA}
+\definecolor{EdgeGray}{HTML}{8D99AE}
+\definecolor{Navy}{HTML}{1B365D}
+\definecolor{Ink}{HTML}{222222}
+\definecolor{ArrowInk}{HTML}{3B4252}
+
+\input{stair_icons.tex}
+
+% Saveboxes for Stage 2 mini-schematics (avoids nested-tikzpicture option inheritance)
+\newsavebox{\miniTilt}
+\newsavebox{\miniNet}
+\newsavebox{\miniSixD}
+
+\begin{document}
+\initStairIcons
+
+\savebox{\miniTilt}{%
+\begin{tikzpicture}[scale=0.45]
+  \draw[BrickLine, dashed, line width=0.8pt] (0,0.40) -- (3.0,0.92);
+  \draw[SteelLine, line width=1.15pt] (0,0.40) -- (0.70,0.52) .. controls (1.30,0.28) and (1.90,0.38) .. (2.40,0.82) -- (3.0,0.92);
+  \node[font=\tiny\bfseries, color=BrickLine] at (2.45,0.28) {$\theta$};
+\end{tikzpicture}}
+
+\savebox{\miniNet}{%
+\begin{tikzpicture}[scale=0.45]
+  \draw[SlateLine, dashed, line width=0.75pt] (0,0.72) -- (3.0,0.72);
+  \fill[SageTint] (0.55,0.72) .. controls (1.10,0.16) and (1.90,0.16) .. (2.45,0.72) -- cycle;
+  \draw[SageLine, line width=1.15pt] (0,0.72) -- (0.55,0.72) .. controls (1.10,0.16) and (1.90,0.16) .. (2.45,0.72) -- (3.0,0.72);
+  \node[font=\tiny\bfseries, color=SteelLine!90!black] at (1.50,0.98) {$w_{\text{obs}}$};
+\end{tikzpicture}}
+
+\savebox{\miniSixD}{%
+\begin{tikzpicture}[scale=0.45]
+  \draw[SteelLine, line width=0.9pt] (0,0.10) -- (0,0.92) (0,0.10) -- (3.0,0.10);
+  \foreach \bx/\bh in {0.35/0.78, 0.85/0.54, 1.35/0.70, 1.85/0.42, 2.35/0.62, 2.75/0.56} {
+    \fill[SageLine!80!white] (\bx-0.14,0.10) rectangle (\bx+0.14,\bh);
+  }
+\end{tikzpicture}}
+
+\begin{tikzpicture}[
+  font=\footnotesize\color{Ink},
+  tool/.style={rectangle, rounded corners=2pt, draw=SteelLine, fill=white, line width=0.75pt, inner sep=3pt, align=center, minimum width=2.20cm, minimum height=1.42cm},
+  stepcard/.style={rectangle, rounded corners=2pt, draw=SageLine, fill=white, line width=0.75pt, inner sep=3pt, align=center, minimum width=4.30cm, minimum height=1.56cm},
+  matleft/.style={rectangle, rounded corners=2pt, draw=#1, fill=white, line width=0.75pt, inner sep=3.5pt, align=center, minimum height=0.88cm, text width=3.58cm},
+  matmid/.style={rectangle, rounded corners=2pt, draw=#1, fill=white, line width=0.75pt, inner sep=3.5pt, align=center, minimum height=0.88cm, text width=3.98cm},
+  tiercell/.style={rectangle, rounded corners=2pt, draw=#1, fill=#1!10, line width=0.85pt, inner xsep=5pt, inner ysep=3.5pt, align=left, minimum height=0.88cm, text width=5.12cm},
+  hollowR/.style={single arrow, draw=#1, fill=#1!12, line width=0.65pt, minimum height=0.42cm, minimum width=0.28cm, single arrow head extend=1.7pt, inner sep=0.5pt},
+  hollowD/.style={single arrow, shape border rotate=270, draw=#1, fill=#1!12, line width=0.65pt, minimum height=0.34cm, minimum width=0.28cm, single arrow head extend=1.7pt, inner sep=0.5pt}
+]
+
+% ======== Band 1: Portable Non-Destructive Field Kit ========
+\draw[draw=SteelLine, fill=white, dashed, line width=0.85pt, rounded corners=3pt]
+  (-7.60, 3.12) rectangle (7.60, 5.26);
+\node[anchor=north west, inner sep=2pt] at (-7.42, 5.14)
+  {\textbf{\small\color{SteelLine!90!black}Stage 1: Portable Non-Destructive Field Kit (\$325 $\cdot$ 2 Persons $\cdot$ 45 min / 20 Steps)}};
+
+\node[tool] (t1) at (-6.25, 3.96) {\scalebox{0.82}{\usebox{\iconCamera}}\\[3pt]\textbf{SfM Camera}\\[-0.5pt]\scriptsize \$50 $\cdot$ 3D Cloud};
+\node[tool] (t2) at (-3.75, 3.96) {\scalebox{0.82}{\usebox{\iconLaser}}\\[3pt]\textbf{Laser Level}\\[-0.5pt]\scriptsize \$45 $\cdot$ Tilt \& Riser};
+\node[tool] (t3) at (-1.25, 3.96) {\scalebox{0.82}{\usebox{\iconGauge}}\\[3pt]\textbf{Contour Gauge}\\[-0.5pt]\scriptsize \$35 $\cdot$ Nosing};
+\node[tool] (t4) at (1.25, 3.96)  {\scalebox{0.82}{\usebox{\iconHardness}}\\[3pt]\textbf{Hardness Meter}\\[-0.5pt]\scriptsize \$120 $\cdot$ $H_L$};
+\node[tool] (t5) at (3.75, 3.96)  {\scalebox{0.82}{\usebox{\iconRoughness}}\\[3pt]\textbf{Roughness Card}\\[-0.5pt]\scriptsize \$45 $\cdot$ Finish $R_a$};
+\node[tool] (t6) at (6.25, 3.96)  {\scalebox{0.82}{\usebox{\iconTreeRing}}\\[3pt]\textbf{Macro + Color}\\[-0.5pt]\scriptsize \$30 $\cdot$ Rings};
+
+% Band 1 -> Band 2 centered vertical connector
+\node[hollowD=SteelLine] at (0.00, 2.88) {};
+
+% ======== Band 2: Surface Reconstruction & Fingerprinting ========
+\draw[draw=SageLine, fill=white, dashed, line width=0.85pt, rounded corners=3pt]
+  (-7.60, 0.24) rectangle (7.60, 2.64);
+\node[anchor=north west, inner sep=2pt] at (-7.42, 2.52)
+  {\textbf{\small\color{SageLine!90!black}Stage 2: Non-Destructive Surface Reconstruction Pipeline}};
+
+\node[stepcard] (s1) at (-5.20, 1.18) {
+  \usebox{\miniTilt}\\[2pt]
+  \textbf{Raw Tilted Scan}\\[-0.5pt]\scriptsize Extract unworn margin
+};
+
+\node[stepcard] (s2) at (0.00, 1.18) {
+  \usebox{\miniNet}\\[2pt]
+  \textbf{RANSAC Net Wear}\\[-0.5pt]\scriptsize Strip tilt \& end-step bias
+};
+
+\node[stepcard] (s3) at (5.20, 1.18) {
+  \usebox{\miniSixD}\\[2pt]
+  \textbf{6D Wear Fingerprint}\\[-0.5pt]\scriptsize Volume, symmetry \& nosing
+};
+
+\node[hollowR=SageLine] at (-2.60, 1.18) {};
+\node[hollowR=SageLine] at (2.60, 1.18) {};
+
+% Band 2 -> Band 3 centered vertical connector
+\node[hollowD=SageLine] at (0.00, 0.00) {};
+
+% ======== Band 3: Clean 3-Row x 3-Col Diagnostic Matrix ========
+\draw[draw=SlateLine, fill=white, dashed, line width=0.85pt, rounded corners=3pt]
+  (-7.60, -4.42) rectangle (7.60, -0.24);
+\node[anchor=north west, inner sep=2pt] at (-7.42, -0.36)
+  {\textbf{\small\color{Ink}Stage 3: Site-Condition Diagnostic Matrix \& Confidence Tiers}};
+
+% Column Headers
+\node[font=\scriptsize\bfseries\color{SlateLine}] at (-5.45, -0.92) {Site Condition};
+\node[font=\scriptsize\bfseries\color{SlateLine}] at (-0.80, -0.92) {Active Channels (Breaks $N_{\text{daily}}\cdot T$)};
+\node[font=\scriptsize\bfseries\color{SlateLine}] at (4.65, -0.92) {Reporting Tier \& Field Action};
+
+% Row 1: Tier A (Sage Green)
+\node[matleft=SageLine] (r1c1) at (-5.45, -1.66)
+  {\textbf{Deep Wear ($w_{\max}\ge 3\text{ mm}$)}\\[-0.5pt]\scriptsize Wide or outdoor stairs};
+\node[matmid=SageLine] (r1c2) at (-0.80, -1.66)
+  {\textbf{All 4 Orthogonal Channels}\\[-0.5pt]\scriptsize Edge + interval + $R_a$ + spread};
+\node[tiercell=SageLine] (r1c3) at (4.65, -1.66)
+  {\textbf{\color{SageLine!90!black}Tier A $\cdot$ High Confidence ($<15\%$)}\\[-0.5pt]\scriptsize Point est.\ (direction, regimes, repairs, quarry)};
+\node[hollowR=SageLine] at (-3.225, -1.66) {};
+\node[hollowR=SageLine] at (1.625, -1.66) {};
+
+% Row 2: Tier B (Warm Amber)
+\node[matleft=AmberLine] (r2c1) at (-5.45, -2.74)
+  {\textbf{Moderate Wear ($1\text{--}3\text{ mm}$)}\\[-0.5pt]\scriptsize Indoor or narrow stairs};
+\node[matmid=AmberLine] (r2c2) at (-0.80, -2.74)
+  {\textbf{Indoor Micro-Channels}\\[-0.5pt]\scriptsize Patina / ring clock + roughness $R_a$};
+\node[tiercell=AmberLine] (r2c3) at (4.65, -2.74)
+  {\textbf{\color{AmberLine!90!black}Tier B $\cdot$ Credible Interval ($15\text{--}30\%$)}\\[-0.5pt]\scriptsize Calibrated CI (age, tree age, burst vs.\ sparse)};
+\node[hollowR=AmberLine] at (-3.225, -2.74) {};
+\node[hollowR=AmberLine] at (1.625, -2.74) {};
+
+% Row 3: Tier C (Brick Red)
+\node[matleft=BrickLine] (r3c1) at (-5.45, -3.82)
+  {\textbf{Shallow Wear ($w_{\max}\!<\!1\text{ mm}$)}\\[-0.5pt]\scriptsize Hard stone near SfM noise floor};
+\node[matmid=BrickLine] (r3c2) at (-0.80, -3.82)
+  {\textbf{Low-Signal Caution ($\mathrm{RI}<0.45$)}\\[-0.5pt]\scriptsize Geometry below resolution limit};
+\node[tiercell=BrickLine] (r3c3) at (4.65, -3.82)
+  {\textbf{\color{BrickLine!90!black}Tier C $\cdot$ Strong-Prior Only}\\[-0.5pt]\scriptsize Wide Bayesian CI; seek archival / quarry anchors};
+\node[hollowR=BrickLine] at (-3.225, -3.82) {};
+\node[hollowR=BrickLine] at (1.625, -3.82) {};
+
+\end{tikzpicture}
+\end{document}

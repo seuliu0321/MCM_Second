@@ -1,0 +1,66 @@
+\section[Assumptions, Notations \& Field Kit]{Assumptions, Notations, and Non-Destructive Field Kit}
+
+\subsection{Model Assumptions and Justifications}
+\begin{enumerate}[leftmargin=1.5em]
+  \item \textbf{Existence of Unworn Margin Strips ($\Omega_{\mathrm{margin}}$):} Anthropometric shoulder clearance ($\approx 0.50\text{ m}$) and wall-avoidance posture leave narrow lateral strips ($x \in [0,\delta_x]\cup[W-\delta_x,W]$) and the riser-root corner ($y \in [0,\delta_y]$) free of mechanical footfall. \textit{Justification:} Enables rigid tilt-plane recovery without destructive coring (Section~3.1).
+  \item \textbf{Piecewise-Rigid Substrate Tilting:} Differential foundation settlement or mason drainage slopes act as a rigid plane transformation $z_{0,s}(x,y)=a_{0,s}+a_{x,s}x+a_{y,s}y$ orthogonal to the riser face before localized plastic/abrasive wear accumulates. \textit{Justification:} Separates geometric settlement (up to $6^\circ$) from true material volume loss.
+  \item \textbf{Time-Averaged Stationary Gait Biomechanics:} Across historical cohorts, mean adult body mass ($m_p \approx 70\text{ kg}$, $BW = 686.7\text{ N}$) and the kinematic asymmetry between ascent push-off and descent braking remain physically invariant~\cite{riener2002,christina2002}. \textit{Justification:} Grounds the $2.76\times$ descent-to-ascent frictional work ratio used across Sections~3--5.
+  \item \textbf{Whole-Flight Flux Conservation Across Intact Steps:} Along a continuous flight without intermediate landings or exits, intact original steps ($s \in \mathcal{S}_{\mathrm{intact}}$) carry equal cumulative pedestrian passes $N_{\mathrm{total}}$ modulated solely by entry/exit gait transition dynamics $\psi_{\mathrm{bound}}(s)$. \textit{Justification:} Reduces single-step measurement variance by $1/\sqrt{|\mathcal{S}_{\mathrm{intact}}|}$ and eliminates end-step false positives (Sections~3.3 and 4.3).
+  \item \textbf{Orthotropic Wood Ring Continuity:} On seasoned timber treads laid longitudinally along the grain, earlywood (EW) and latewood (LW) bands wear to a steady-state differential washboard amplitude governed by sole elastic bridging~\cite{ross2021}, while biological tree age $A_{\mathrm{tree}}$ fixes ring spacing $d_{\mathrm{ring}}$ at felling independently of stair service age $T_{\mathrm{stair}}$. \textit{Justification:} Decouples timber maturity from construction age (Section~5.1).
+  \item \textbf{Ergodic Ambient Exposure Within Micro-Environments:} Unworn margins experience homogeneous weathering (outdoor stone dissolution~\cite{meierding1993,inkpen2000}) or oxidation/patina aging (indoor stone/wood) at rate $r_{\mathrm{env}}$, providing an independent time clock orthogonal to footfall count (Section~5.2).
+\end{enumerate}
+
+\subsection{Unified Notations}
+Table~\ref{tab:notations} summarizes the primary SI physical and statistical symbols used throughout the model. Crucially, we distinguish stair service age $T_{\mathrm{stair}}$ (years since construction) from biological tree age at felling $A_{\mathrm{tree}}$ (tree maturity governing annual ring density).
+
+\begin{table}[tbp]
+  \centering
+  \caption{Summary of key mathematical notations in SI units.}
+  \label{tab:notations}
+  \footnotesize\setlength{\tabcolsep}{4pt}
+  \resizebox{\textwidth}{!}{%
+  \begin{tabular}{@{}clp{2.3cm}@{}}
+    \toprule
+    \rowcolor{mcmnavy!8}
+    \textbf{Symbol} & \textbf{Physical or Statistical Definition} & \textbf{Unit} \\
+    \midrule
+    $(x, y)$ & Local tread coordinates: lateral $x\in[0,W]$ and longitudinal $y\in[0,D]$ ($y=D$ nosing) & m \\
+    $s \in \{1,\dots,S\}$ & Step index within a continuous flight ($s=1$ bottom, $s=S$ top) & -- \\
+    $z_{\mathrm{raw},s},\, z_{0,s}$ & Raw SfM tread elevation and RANSAC+Huber reconstructed initial datum & m (mm) \\
+    $w_{\mathrm{obs},s},\, V_s$ & Net wear depth $z_{0,s}-z_{\mathrm{raw},s}$ and integrated single-step wear volume & m, $\mathrm{m}^3$ ($\mathrm{cm}^3$) \\
+    $T_{\mathrm{stair}},\, A_{\mathrm{tree}}$ & Stair service age since construction vs.\ felled-log biological tree age & yr \\
+    $\lambda_{\mathrm{daily}},\, N_{\mathrm{daily}}$ & Daily step passage rate and typical daily unique users ($N_{\mathrm{total}}=365\,T_{\mathrm{stair}}\lambda_{\mathrm{daily}}$) & steps/d, users/d \\
+    $\alpha_{\mathrm{up}},\, \Lambda_{c,d}$ & Ascending traffic fraction $N_{\mathrm{up}}/N_{\mathrm{total}}$ and 2D lane-direction coupling tensor & -- \\
+    $k_{\mathrm{eff}},\, H_L,\, R_a$ & Effective specific wear rate ($K/H$), Leeb D hardness, and surface roughness & $\mathrm{m^3/(N\cdot m)}$, HLD, $\mu\mathrm{m}$ \\
+    $\kappa_{\mathrm{nosing}},\, \gamma_y$ & Nosing fillet curvature and longitudinal wear depth skewness & $\mathrm{m}^{-1}$, -- \\
+    $\mathcal{I}_{\mathrm{counter}}$ & Left--right half-tread centroid offset $(\bar{y}_R-\bar{y}_L)/D$ (counterflow indicator) & -- \\
+    $d_{\mathrm{ring}},\, \phi_{\mathrm{LW}},\, \Delta z_{\mathrm{ring}}$ & Wood mean annual ring width, latewood fraction, and washboard relief amplitude & mm, --, mm \\
+    $D_{\mathrm{prior}}^2,\, p_{\mathrm{PPC}},\, \mathrm{RI}$ & 6D prior consistency Mahalanobis statistic, posterior predictive $p$-value, and dating reliability & -- \\
+    $BF_{j0}$ & Marginal likelihood ratio (Bayes factor) comparing material source $Q_j$ to baseline $Q_0$ & -- \\
+    \bottomrule
+  \end{tabular}}
+\end{table}
+
+\subsection{Low-Cost Non-Destructive Field Measurement Protocol}
+To satisfy the problem's strict non-destructive, minimal-tool, small-team requirements, we design a six-instrument portable field kit totaling \textbf{\$325} (well under a \$350 budget). Two investigators can survey a standard 20-step flight in \textbf{45 minutes} with zero physical sampling or surface scratching. Every instrument in Table~\ref{tab:fieldkit} maps directly to downstream model observables.
+
+\begin{table}[tbp]
+  \centering
+  \caption{Non-destructive, low-cost field measurement toolkit (total cost \$325, 2 persons, 45~min / 20 steps).}
+  \label{tab:fieldkit}
+  \footnotesize\setlength{\tabcolsep}{4pt}
+  \resizebox{\textwidth}{!}{%
+  \begin{tabular}{@{}lccccl@{}}
+    \toprule
+    \rowcolor{mcmnavy!8}
+    \textbf{Instrument} & \textbf{Cost (\$)} & \textbf{Precision} & \textbf{Time (min)} & \textbf{Observables} & \textbf{Non-Destructive Method} \\
+    \midrule
+    SfM Camera + Scale & 50 & $\pm 0.25\text{ mm}$ & 12 & $z_{\mathrm{raw}}(x,y), W, D, R$ & Multi-view photogrammetry~\cite{westoby2012} \\
+    Laser Level + Clinometer & 45 & $\pm 0.05^\circ$ & 5 & $\theta_{\mathrm{macro}}, \mathbf{n}_{\mathrm{riser}}$ & Optical laser datum reference \\
+    Contour Gauge + Caliper & 35 & $\pm 0.05\text{ mm}$ & 8 & $\kappa_{\mathrm{nosing}}, w_{\max}, w_{\mathrm{edge}}$ & Soft polymer pin contact \\
+    Leeb D / Shore D Tester & 120 & $\pm 6\text{ HLD}$ & 8 & $H_L, H_D, \Delta H_L$ & Buffered micro-rebound~\cite{aoki2007} \\
+    Roughness / Gloss Plates & 45 & $\pm 0.2\,\mu\mathrm{m}$ & 6 & $R_{a,\mathrm{ctr}}, R_{a,\mathrm{edge}}, \Delta_{\mathrm{aniso}}$ & Optical reflectance comparison \\
+    Macro Lens + Color Card & 30 & $\pm 0.03\text{ mm}$ & 6 & $d_{\mathrm{ring}}, \phi_{\mathrm{LW}}, \Delta E_{\mathrm{patina}}$ & Close-range optical imaging \\
+    \bottomrule
+  \end{tabular}}
+\end{table}

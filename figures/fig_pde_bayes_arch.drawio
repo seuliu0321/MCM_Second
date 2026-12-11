@@ -1,0 +1,122 @@
+<mxfile host="app.diagrams.net" modified="2026-12-10T12:45:00.000Z" agent="Worker4" version="24.7.17" type="device">
+  <diagram id="pde_bayes_arch" name="Nonlinear PDE, Cross-Step Bayes Inverse and 4D Symmetry-Breaking">
+    <mxGraphModel dx="1420" dy="860" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1360" pageHeight="820" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+
+        <!-- Block A: Forward PDE -->
+        <mxCell id="z_pde" value="A. Nonlinear Free-Boundary Forward PDE Operator F_PDE" style="rounded=1;whiteSpace=wrap;html=1;dashed=1;dashPattern=6 4;fillColor=#F7F8FA;strokeColor=#8D99AE;strokeWidth=1.5;verticalAlign=top;align=left;spacingLeft=10;spacingTop=6;fontFamily=Times New Roman;fontSize=12;fontStyle=1;fontColor=#222222;" vertex="1" parent="1">
+          <mxGeometry x="20" y="20" width="640" height="350" as="geometry"/>
+        </mxCell>
+        <mxCell id="p_eq" value="&lt;b&gt;Governing Evolution PDE (SI Grid 81 x 41)&lt;/b&gt;&lt;br/&gt;dw_s/dt = sqrt(1 + |grad w_s|^2) * k_eff * sum_{c,d} 365 * lambda * Lambda_{c,d} * K_{c,d}(x,y | w_s)&lt;br/&gt;+ nu_edge(kappa_s) * laplacian(w_s) + r_env(x,y,t)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E9F5EE;strokeColor=#3B8E6C;strokeWidth=1.5;fontFamily=Times New Roman;fontSize=11;fontColor=#222222;" vertex="1" parent="1">
+          <mxGeometry x="40" y="60" width="600" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="p_nosing" value="&lt;b&gt;Nosing Fillet &amp; Gait&lt;/b&gt;&lt;br/&gt;Up: 1.15 BW, W=1.305 Nm (0.53D)&lt;br/&gt;Down: 1.45 BW, W=3.605 Nm (0.77D)&lt;br/&gt;Phi_nosing + nu_edge(kappa) lap(w)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E8F1F8;strokeColor=#4A7EB3;strokeWidth=1.4;fontFamily=Times New Roman;fontSize=10.5;fontColor=#222222;" vertex="1" parent="1">
+          <mxGeometry x="40" y="160" width="285" height="90" as="geometry"/>
+        </mxCell>
+        <mxCell id="p_drift" value="&lt;b&gt;Boltzmann Deep-Groove Drift&lt;/b&gt;&lt;br/&gt;f_{X,Y} ~ exp(-beta_w*(w/w_crit)^2 - beta_g*|grad w|^2)&lt;br/&gt;w_crit = 0.025 m, beta_w=0.65, beta_g=1.2&lt;br/&gt;Flattens deep worn stone treads" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E8F1F8;strokeColor=#4A7EB3;strokeWidth=1.4;fontFamily=Times New Roman;fontSize=10.5;fontColor=#222222;" vertex="1" parent="1">
+          <mxGeometry x="355" y="160" width="285" height="90" as="geometry"/>
+        </mxCell>
+        <mxCell id="p_tensor" value="&lt;b&gt;2D Joint Lane-Gait Coupling Tensor Lambda_{c,d}&lt;/b&gt;&lt;br/&gt;Single Tidal (m=1) | Parallel Same-Dir (rank=1, I_cnt=0) | Counterflow (zeta &gt; 0, |y_R - y_L| &gt; 0) | Wide Crowd (m=3)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FDF0E6;strokeColor=#D47A3A;strokeWidth=1.4;fontFamily=Times New Roman;fontSize=10.5;fontColor=#222222;" vertex="1" parent="1">
+          <mxGeometry x="40" y="270" width="600" height="80" as="geometry"/>
+        </mxCell>
+
+        <!-- Block B: Sufficient Stats & Surrogate -->
+        <mxCell id="z_sur" value="B. 6D Sufficient Statistics &amp; Fast Calibrated Surrogate" style="rounded=1;whiteSpace=wrap;html=1;dashed=1;dashPattern=6 4;fillColor=#F7F8FA;strokeColor=#8D99AE;strokeWidth=1.5;verticalAlign=top;align=left;spacingLeft=10;spacingTop=6;fontFamily=Times New Roman;fontSize=12;fontStyle=1;fontColor=#222222;" vertex="1" parent="1">
+          <mxGeometry x="700" y="20" width="640" height="350" as="geometry"/>
+        </mxCell>
+        <mxCell id="s_vec" value="&lt;b&gt;6D Orthogonal Sufficient Statistics S(w_s)&lt;/b&gt;&lt;br/&gt;S = [ V_s (volume), y_bar (direction), kappa_nosing (fillet),&lt;br/&gt;sigma_x (width), Kurt_x (modality), I_counter (counterflow) ]^T" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E8F1F8;strokeColor=#4A7EB3;strokeWidth=1.5;fontFamily=Times New Roman;fontSize=11;fontColor=#222222;" vertex="1" parent="1">
+          <mxGeometry x="720" y="60" width="600" height="85" as="geometry"/>
+        </mxCell>
+        <mxCell id="s_sur" value="&lt;b&gt;Calibrated Semi-Analytical Surrogate F_tilde_S(theta)&lt;/b&gt;&lt;br/&gt;Exact integral volume + Chebyshev response surface for nonlinear widening/nosing&lt;br/&gt;Runtime: &lt; 0.2 ms / eval | Calibration error &lt; 0.3% vs. full ADI PDE" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E9F5EE;strokeColor=#3B8E6C;strokeWidth=1.5;fontFamily=Times New Roman;fontSize=11;fontColor=#222222;" vertex="1" parent="1">
+          <mxGeometry x="720" y="170" width="600" height="85" as="geometry"/>
+        </mxCell>
+        <mxCell id="s_ppc" value="&lt;b&gt;4.1 Prior Predictive Consistency Gate&lt;/b&gt;&lt;br/&gt;M = 2000 MC draws -&gt; Mahalanobis D^2_prior &amp; p_PPC&lt;br/&gt;p_PPC &gt;= 0.05: Consistent | p_PPC &lt; 0.05: Z-score flags Surge / Counterflow conflict" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FDF0E6;strokeColor=#D47A3A;strokeWidth=1.5;fontFamily=Times New Roman;fontSize=10.5;fontColor=#222222;" vertex="1" parent="1">
+          <mxGeometry x="720" y="275" width="600" height="75" as="geometry"/>
+        </mxCell>
+
+        <!-- Block C: Bayesian Inverse & Renovation Filter -->
+        <mxCell id="z_inv" value="C. Cross-Step Bayesian Inverse &amp; psi_bound(s) Renovation Filter" style="rounded=1;whiteSpace=wrap;html=1;dashed=1;dashPattern=6 4;fillColor=#F7F8FA;strokeColor=#8D99AE;strokeWidth=1.5;verticalAlign=top;align=left;spacingLeft=10;spacingTop=6;fontFamily=Times New Roman;fontSize=12;fontStyle=1;fontColor=#222222;" vertex="1" parent="1">
+          <mxGeometry x="20" y="405" width="640" height="385" as="geometry"/>
+        </mxCell>
+        <mxCell id="i_mcmc" value="&lt;b&gt;Two-Stage DE-MCMC Hierarchical Dating&lt;/b&gt;&lt;br/&gt;1. Differential Evolution MAP + numerical Hessian (-H_MAP)^-1&lt;br/&gt;2. 4-Chain Adaptive Metropolis-Hastings (15k steps, 5k burn-in)&lt;br/&gt;Checks: R_hat &lt; 1.05, ESS &gt; 1000, Reliability Index RI in [0,1]" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F1ECF7;strokeColor=#7A5EA8;strokeWidth=1.5;fontFamily=Times New Roman;fontSize=11;fontColor=#222222;" vertex="1" parent="1">
+          <mxGeometry x="40" y="450" width="600" height="105" as="geometry"/>
+        </mxCell>
+        <mxCell id="i_psi" value="&lt;b&gt;End-Step Gait Transition Envelope psi_bound(s)&lt;/b&gt;&lt;br/&gt;psi_bound(s) = 1 + eta_bot*exp(-(s-1)/tau) + eta_top*exp(-(S-s)/tau)&lt;br/&gt;Normalized volume V_norm,s = V_obs,s / psi_bound(s) (cuts end-step FPR &lt; 5%)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FBEAEA;strokeColor=#C24B4B;strokeWidth=1.5;fontFamily=Times New Roman;fontSize=10.5;fontColor=#222222;" vertex="1" parent="1">
+          <mxGeometry x="40" y="575" width="600" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="i_pelt" value="&lt;b&gt;PELT Changepoint &amp; 4-Type Renovation Classifier&lt;/b&gt;&lt;br/&gt;Type I: Step Replacement (Z_V &lt; -2.5) | Type II: 180-deg Flip (gamma_y reversal)&lt;br/&gt;Type III: Patch/Inlay (L_max &amp; Delta H_L &gt; 45 HLD) | Type IV: Phased Expansion (Wells step 19)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FBEAEA;strokeColor=#C24B4B;strokeWidth=1.5;fontFamily=Times New Roman;fontSize=10.5;fontColor=#222222;" vertex="1" parent="1">
+          <mxGeometry x="40" y="675" width="600" height="90" as="geometry"/>
+        </mxCell>
+
+        <!-- Block D: 4D Symmetry Breaking -->
+        <mxCell id="z_4d" value="D. 4D Symmetry-Breaking Decoupling (N_daily * T_stair = const)" style="rounded=1;whiteSpace=wrap;html=1;dashed=1;dashPattern=6 4;fillColor=#F7F8FA;strokeColor=#8D99AE;strokeWidth=1.5;verticalAlign=top;align=left;spacingLeft=10;spacingTop=6;fontFamily=Times New Roman;fontSize=12;fontStyle=1;fontColor=#222222;" vertex="1" parent="1">
+          <mxGeometry x="700" y="405" width="640" height="385" as="geometry"/>
+        </mxCell>
+        <mxCell id="d_man" value="&lt;b&gt;Degenerate Hyperbola M_deg: N_daily * T_stair = N_total / (365 * nu_trip)&lt;/b&gt;&lt;br/&gt;Burst (50 yr x 2000/day) vs. Sparse (500 yr x 200/day) yield identical N_total" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#8D99AE;strokeWidth=1.4;dashed=1;fontFamily=Times New Roman;fontSize=10.5;fontColor=#222222;" vertex="1" parent="1">
+          <mxGeometry x="720" y="445" width="600" height="55" as="geometry"/>
+        </mxCell>
+        <mxCell id="d_g1" value="&lt;b&gt;Channel g1: Generalized Edge Clock&lt;/b&gt;&lt;br/&gt;Outdoor: w_edge(T) = r_weath * T^alpha&lt;br/&gt;Indoor: Patina Delta E(T) / Wood H_edge/H_0" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E8F1F8;strokeColor=#4A7EB3;strokeWidth=1.4;fontFamily=Times New Roman;fontSize=10.5;fontColor=#222222;" vertex="1" parent="1">
+          <mxGeometry x="720" y="515" width="290" height="85" as="geometry"/>
+        </mxCell>
+        <mxCell id="d_g2" value="&lt;b&gt;Channel g2: Interval Softening Coupling&lt;/b&gt;&lt;br/&gt;Delta t = 1/lambda_daily alters k_eff(Delta t)&lt;br/&gt;1 + eta_soft*(1 - exp(-1/(lambda*tau_c)))" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E9F5EE;strokeColor=#3B8E6C;strokeWidth=1.4;fontFamily=Times New Roman;fontSize=10.5;fontColor=#222222;" vertex="1" parent="1">
+          <mxGeometry x="1030" y="515" width="290" height="85" as="geometry"/>
+        </mxCell>
+        <mxCell id="d_g3" value="&lt;b&gt;Channel g3: 2-Body vs 3-Body R_a&lt;/b&gt;&lt;br/&gt;Sparse polish (0.4-1.0 um) vs Burst grit (2.2-5.5 um)&lt;br/&gt;Active even in Indoor Narrow stairs!" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FDF0E6;strokeColor=#D47A3A;strokeWidth=1.4;fontFamily=Times New Roman;fontSize=10.5;fontColor=#222222;" vertex="1" parent="1">
+          <mxGeometry x="720" y="615" width="290" height="85" as="geometry"/>
+        </mxCell>
+        <mxCell id="d_g4" value="&lt;b&gt;Channel g4: Lateral Dispersion (W &gt; 0.9 m)&lt;/b&gt;&lt;br/&gt;Congestion widens sigma_x^2(q,W),&lt;br/&gt;raises pi_2(q,W) &amp; flattens Kurt_x" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F1ECF7;strokeColor=#7A5EA8;strokeWidth=1.4;fontFamily=Times New Roman;fontSize=10.5;fontColor=#222222;" vertex="1" parent="1">
+          <mxGeometry x="1030" y="615" width="290" height="85" as="geometry"/>
+        </mxCell>
+        <mxCell id="d_out" value="&lt;b&gt;Joint 4D Likelihood -&gt; (T_stair, N_daily) &amp; LPO_burst/sparse&lt;/b&gt; (AUC &gt; 0.85 Indoor-Narrow to &gt; 0.98 Outdoor-Wide)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E9F5EE;strokeColor=#3B8E6C;strokeWidth=1.5;fontFamily=Times New Roman;fontSize=10.5;fontColor=#222222;" vertex="1" parent="1">
+          <mxGeometry x="720" y="715" width="600" height="55" as="geometry"/>
+        </mxCell>
+
+        <!-- Coupling Arrows -->
+        <mxCell id="c1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#3B4252;strokeWidth=1.6;" edge="1" parent="1" source="p_eq" target="s_vec">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="c2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#3B4252;strokeWidth=1.5;" edge="1" parent="1" source="s_vec" target="s_sur">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="c3" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#3B4252;strokeWidth=1.5;" edge="1" parent="1" source="s_sur" target="s_ppc">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="c4" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#7A5EA8;strokeWidth=1.5;" edge="1" parent="1" source="s_ppc" target="i_mcmc">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1020" y="388"/>
+              <mxPoint x="340" y="388"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c5" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#C24B4B;strokeWidth=1.5;" edge="1" parent="1" source="i_psi" target="i_pelt">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="c6" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#C24B4B;strokeWidth=1.4;dashed=1;" edge="1" parent="1" source="i_pelt" target="i_mcmc">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="25" y="720"/>
+              <mxPoint x="25" y="502"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c7" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#3B4252;strokeWidth=1.6;" edge="1" parent="1" source="i_mcmc" target="d_man">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="680" y="502"/>
+              <mxPoint x="680" y="472"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c8" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#3B4252;strokeWidth=1.4;" edge="1" parent="1" source="d_g3" target="d_out">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="c9" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#3B4252;strokeWidth=1.4;" edge="1" parent="1" source="d_g4" target="d_out">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

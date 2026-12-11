@@ -1,0 +1,7 @@
+tool_id,tool_name,cost_usd,measured_quantities,physical_symbols,typical_precision,precision_unit,nondestructive_method,time_min_per_20steps,target_modules
+KIT_01_SFM,Smartphone/DSLR Camera + Checkerboard Calibration Scale (SfM),50.0,"3D tread elevation point cloud & dimensions (W, D, R)","z_raw(x,y), W, D, R",0.25,mm,Multi-view optical photogrammetry (non-contact),12.0,"Module 1, 3, 4, 5"
+KIT_02_LEVEL,Laser Line Level + Digital Inclinometer,45.0,Macro flight settlement tilt and riser-tread datum,"theta_macro, n_riser",0.05,deg,Optical laser projection & surface inclinometry,5.0,Module 1
+KIT_03_GAUGE,Flexible Contour Profile Gauge + Digital Caliper,35.0,Nosing rounding curvature and max groove depth validation,"kappa_nosing, w_max, w_edge",0.05,mm,Soft polymer pin contact (zero scratching),8.0,"Module 1, 3, 5.2"
+KIT_04_LEEB,Portable Leeb D Rebound Tester (Soft Cap) / Shore D Durometer,120.0,Stone rebound hardness & wood indentation hardness proxy,"H_L, H_D, Delta_H_L",6.0,HLD,Low-energy buffered micro-rebound (Aoki & Matsukura 2007),8.0,"Module 4.3, 5.1, 5.2"
+KIT_05_ROUGH,Surface Roughness Comparator Plates & Optical Glossmeter,45.0,Center vs. margin micro-roughness (2-body vs 3-body) & anisotropy,"R_a_center, R_a_edge, Delta_aniso",0.2,um,Visual/optical reflectance comparison,6.0,"Module 5.1, 5.2"
+KIT_06_MACRO,Clip-On Macro Lens + Color/Grayscale Reference Card,30.0,"Wood ring width, latewood fraction, patina color shift","d_ring, phi_LW, delta_E_patina",0.03,mm,Close-range optical macro photography,6.0,"Module 5.1, 5.2"

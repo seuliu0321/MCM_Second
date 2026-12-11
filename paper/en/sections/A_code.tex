@@ -1,0 +1,28 @@
+\begin{lstlisting}[language=Python,caption={Selected Core Algorithms: Nonlinear Free-Boundary Wear PDE \& RANSAC+Huber Tilt Stripping}]
+def reconstruct_step_surface(X: np.ndarray, Y: np.ndarray, z_raw: np.ndarray,
+                             geom: StairGeometry, n_riser: np.ndarray | None = None):
+    """Strip rigid structural tilt via RANSAC on unworn margins + Huber orthogonality."""
+    margin = compute_unworn_margin_mask(X, Y, geom)
+    xm, ym, zm = X[margin], Y[margin], z_raw[margin]
+    a0, ax, ay = ransac_plane_fit(xm, ym, zm, n_iter=350, thresh=0.0006)
+    def huber_obj(p):
+        r = zm - (p[0] + p[1] * xm + p[2] * ym)
+        loss = np.sum(np.where(np.abs(r) <= 5e-4, 0.5 * r**2, 5e-4 * (np.abs(r) - 2.5e-4)))
+        if n_riser is not None:
+            nt = np.array([-p[1], -p[2], 1.0]) / np.sqrt(1.0 + p[1]**2 + p[2]**2)
+            loss += 1e-3 * float(np.dot(nt, n_riser) ** 2)
+        return loss
+    opt = minimize(huber_obj, x0=[a0, ax, ay], method="L-BFGS-B").x
+    z0 = opt[0] + opt[1] * X + opt[2] * Y
+    w_obs = np.maximum(0.0, z0 - z_raw)
+    return w_obs, float(np.trapezoid(np.trapezoid(w_obs, X[0, :], axis=1), Y[:, 0], axis=0))
+
+def step_nonlinear_wear_pde(w: np.ndarray, X: np.ndarray, Y: np.ndarray, dt: float,
+                            k_eff: float, work_rate: np.ndarray, nu_edge: np.ndarray):
+    """Semi-implicit ADI step with normal projection, Boltzmann drift, and nosing diffusion."""
+    wy, wx = np.gradient(w, Y[:, 0], X[0, :], edge_order=2)
+    grad2 = wx**2 + wy**2
+    drift = np.exp(-0.65 * (w / 0.025) ** 2 - 1.20 * grad2)
+    source = np.sqrt(1.0 + grad2) * k_eff * work_rate * drift
+    return adi_crank_nicolson_step(w + dt * source, nu_edge, dt, X, Y)
+\end{lstlisting}

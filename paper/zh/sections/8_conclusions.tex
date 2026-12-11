@@ -1,0 +1,64 @@
+\section[结论与考古现场指南]{结论与考古现场作业备忘录}
+
+\subsection{核心研究结论}
+本文建立了连接 \$325 低成本无损实测与古建筑定量历史的 \textbf{CHRONO-WEAR} 物理--统计联合框架。在可控数字孪生基准及比萨斜塔、威尔斯大教堂分会堂、欧洲古建橡木梯三大真实历史文献算例上，该框架将沉降倾角剥离误差控制在 $0.0175^\circ$ 以内，累计通行步数反演 $\mathrm{MAPE}=1.96\%$，四类二维流态准确率 $100\%$，分层贝叶斯定年 95\% 区间覆盖率达 $96.0\%$，去边界修缮诊断 $\mathrm{F1}=1.000$（精准命中威尔斯 1275/1460~AD 第 19 级扩建变点），采石场与原木树龄 $A_{\mathrm{tree}}$ 溯源 $\ln BF \ge 2.85$（搓板拟合 $R^2=0.9682$），并在全部四类室内外宽窄梯象限中以 $\mathrm{AUC}=1.0000$ 破解短时暴增与长时稀疏客流退化。
+
+表~\ref{tab:zh_final_summary} 汇总了全模型在双轨验证下的核心定量结果与可靠性边界，为后续现场勘察备忘录（第~8.2 节）提供直接定量依据。
+
+\begin{table}[H]
+\centering
+\caption{CHRONO-WEAR 全链条核心定量验证结果与精度边界总览}
+\label{tab:zh_final_summary}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}p{2.3cm}p{4.3cm}p{4.8cm}p{4.2cm}@{}}
+\toprule
+\textbf{研究模块} & \textbf{关键评价指标} & \textbf{双轨验证实测结果} & \textbf{参考对照 / 达标状态} \\
+\midrule
+现场无损测量 & 工具包总成本与勘察效率 & \$325（6 件便携工具），45 min / 20 级 & 零钻芯、零化学试剂 \\
+表面重构（P1） & 倾角剥离误差（$\sigma_z \le 0.50\text{ mm}$） & $0.0052^\circ$（0.25 mm）/ $0.0175^\circ$（0.50 mm） & 比萨偏差 $902.06\% \to 0.912\%$ \\
+PDE 与流态（P1） & 网格偏差 / $N_{\mathrm{total}}$ MAPE / 准确率 & $0.1208\%$ / $1.9616\%$ / $100.0\%$ & 优于一维双向错车（$0.0\%$） \\
+MCMC 定年（P2） & $\hat{R}_{\max}$ / $\mathrm{ESS}_{\min}$ / 95\% CI 覆盖 & $1.0052$ / $1719.6$ / $96.0\%$ & 比萨 $650.72\text{ yr}$（$\mathrm{RI}=0.959$） \\
+修缮诊断（P2） & 去边界首末级 FPR / 综合 F1 & $0.0\%$ / $1.000$（威尔斯第 19 级命中） & 未去边界 FPR $50.0\%$ \\
+材料溯源（P3） & 采石场与树种 $\ln BF$ / 搓板 $R^2$ & $\ge 2.85$（卡拉拉 $11.87$）/ $0.9682$ & 古建橡木 $A_{\mathrm{tree}}=139.98\text{ yr}$ \\
+体制解耦（P3） & 四象限高低频体制解耦 AUC & 全部 $1.0000$（$N_{\mathrm{total}}=1.5\times 10^7$） & 室内窄梯 Tier A/B 稳健识别 \\
+鲁棒消融（S6） & $\pm 30\%$ 力学漂移 $\alpha_{\mathrm{up}}$ / $T_{\mathrm{MAP}}$ 弹性 & $0.000$ / $-0.0473$（$< 5\%$） & 去除任一核心模块即退化 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\clearpage
+\subsection[考古现场作业备忘录]{执行备忘录：考古队无损现场勘察与决策指南}
+
+\begin{tcolorbox}[
+  colback=mcmnavy!3,
+  colframe=mcmnavy,
+  boxrule=1.0pt,
+  arc=3pt,
+  left=7pt, right=7pt, top=4pt, bottom=4pt,
+  title={\textbf{\small 现场作业备忘录 \quad|\quad CHRONO-WEAR 古建楼梯无损勘察规程与可靠性边界}},
+  coltitle=white,
+  fonttitle=\sffamily
+]
+\footnotesize
+\noindent\textbf{致：} 古建筑保护与考古发掘团队 \hfill \textbf{工具预算：} \$325（6 件便携工具，45 分钟 / 20 级）\\
+\textbf{主题：} 非破坏性阶梯测量标准作业程序（SOP）与结论可信度分级指导
+
+\vspace{0.2em}
+\begin{enumerate}[leftmargin=1.35em, itemsep=1.2pt, topsep=1.5pt]
+  \item \textbf{严禁以现代水平面充当原始零基准：} 务必拍摄覆盖墙边未磨损边缘带（$\Omega_{\mathrm{margin}}$）与踢面立面的多视角 SfM 影像，先经 RANSAC+Huber 剥离沉降倾角，杜绝 $500\%$--$900\%$ 级别虚假体积偏差。
+  \item \textbf{宽梯必须检验二维车道--方向耦合：} 对宽度 $>0.90\text{ m}$ 的梯段，应计算左右半幅纵向重心错位（$\mathcal{I}_{\mathrm{counter}}$）与鼻端曲率差，避免一维边缘平均将“同时双向错车”误判为“同向并排”。
+  \item \textbf{诊断修缮前先扣除首末步态过渡基线：} 用 $\psi_{\mathrm{bound}}(s)$ 归一化跨级磨损体积，防止入梯/出梯天然高磨损被误报为翻修，再联合 $Z_V, \Delta\gamma_y, \Delta H_L$ 与拉普拉斯梯度区分换新、$180^\circ$ 翻转、补丁与分期扩建。
+  \item \textbf{室内与窄梯必须联测粗糙度 $R_a$ 与边缘时钟：} 光学粗糙度比对板可敏感分辨三体砂砾磨削（短时大客流）与二体抛光包浆（长时小客流），在缺乏雨水风化与横向展宽时仍保持高精度解耦。
+  \item \textbf{严格遵循 Tier A/B/C 分级汇报：} Tier~A 输出高精度点估计（$<15\%$），Tier~B 报告置信区间（15--30\%），遇到浅磨微损花岗岩（$w_{\max}<1\text{ mm}$）须标记为 Tier~C 并补充档案或采石场锚点。
+\end{enumerate}
+\end{tcolorbox}
+
+图~\ref{fig:playbook} 将上述便携测量包、基准面重构流水线与三色置信分级决策矩阵集成为现场标准作业图谱。
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.82\textwidth]{../../figures/fig_field_sop_playbook.pdf}
+  \caption{\textbf{低成本无损现场作业流程与 Tier A/B/C 考古决策手册。} 顶部：\$325 六工具便携测量包；中部：RANSAC+Huber 基准恢复与 6 维形态指纹提取流水线；底部：现场工况诊断矩阵、三色置信分级与四象限有效解耦通道。}
+  \label{fig:playbook}
+\end{figure}

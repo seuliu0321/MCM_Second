@@ -1,0 +1,36 @@
+\section{Introduction}
+
+\subsection{Problem Background}
+Carved stone and seasoned timber are among the most enduring structural materials in monumental architecture, yet centuries of repetitive pedestrian loading carve unmistakable geometric records into ancient staircases. In medieval cathedrals, bell towers, and civic halls, originally flat horizontal treads gradually deform into bowed troughs with rounded front nosings and smooth polished centers, while narrow strips adjacent to walls or balustrades remain largely untouched. For archaeologists, a worn stairwell is therefore a high-resolution physical archive encoding human traffic density, directional movement, group formation, material selection, repair history, and service age.
+
+Unlocking that archive poses three coupled scientific and practical challenges. First, heritage conservation strictly forbids destructive core drilling, chemical dissolution, or costly heavy equipment: any viable field protocol must be non-destructive, inexpensive, and executable by a small team with minimal portable tools. Second, ancient structures routinely experience differential foundation settlement (tilting the reference datum by several degrees), staged expansions, single-step replacements, or even $180^\circ$ tread flipping, all of which distort naive geometric estimates. Third, under classical linear wear laws, cumulative material loss scales solely with the product of daily traffic and service duration ($N_{\text{total}} \propto N_{\text{daily}} \cdot T_{\text{stair}}$), creating a fundamental identifiability degeneracy between intense short-term crowds and sparse long-term passage.
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=0.98\textwidth]{../../figures/fig0_heritage_wear_hero.pdf}
+  \caption{\textbf{Physical motivation and step coordinate system.} (a) Editorial architectural illustration of medieval limestone stair wear showing unworn wall margins ($\Omega_{\mathrm{margin}}$), central concave troughs $w(x,y)$, and rounded front nosings ($y=D$). (b) Local 3D tread coordinate frame $(x,y,z)$ illustrating biomechanical ascent ($1.15\,BW$, $1.30\text{ J}$, mid-tread $0.53D$) versus descent braking ($1.45\,BW$, $3.61\text{ J}=2.76\times$, nosing $0.77D$).}
+  \label{fig:hero}
+\end{figure}
+
+\subsection{Restatement and Dual-Track Validation Policy}
+As illustrated in Figure~\ref{fig:hero}, our objective is to construct a unified physics-based inverse framework that translates low-cost, non-destructive measurements on a staircase flight ($s=1,\dots,S$) into quantitative archaeological guidance across two tiers of inquiry:
+\begin{enumerate}[leftmargin=1.5em]
+  \item \textbf{Field Measurement \& Fundamental Traffic Predictions:} Specify an inexpensive non-destructive measurement toolkit and reconstruct net wear depth fields to predict (i) cumulative usage frequency, (ii) directional preference (ascending vs.\ descending, and simultaneous counterflow vs.\ tidal single-direction use), and (iii) simultaneous occupancy (single file vs.\ side-by-side lanes).
+  \item \textbf{Historical Inference, Material Provenance \& Regime Decoupling:} Given preliminary historical estimates, evaluate (iv) consistency between observed wear and prior beliefs, (v) stairwell age and quantitative reliability, (vi) repair, replacement, flipping, patching, and staged-expansion history, (vii) stone quarry consistency or wood species and felled-log biological tree age ($A_{\text{tree}}$), and (viii) typical daily traffic plus discrimination between large crowds over a short era and small groups over a long era.
+\end{enumerate}
+
+Because the problem statement provides no external empirical dataset, we enforce a strict \textbf{Dual-Track Validation Policy} throughout this manuscript:
+\begin{itemize}[leftmargin=1.5em]
+  \item \textbf{Track 1 — Synthetic Ground-Truth Digital Twin:} Controlled multi-flight simulations built from peer-reviewed tribological and gait parameters with known ground truth, injected measurement noise, settlement tilt, and repairs to evaluate exact error rates, coverage probabilities, and classification accuracy.
+  \item \textbf{Track 2 — Heritage Literature Benchmarks:} Three documented monumental cases grounded in published archaeological and geotechnical records: the \textit{Leaning Tower of Pisa} internal spiral marble steps ($4.5^\circ$ tilt, San Giuliano origin, Carrara replacements)~\cite{burland2009}, \textit{Wells Cathedral Chapter House \& Chain Gate} Doulting limestone stairs (1275~AD main flight and 1460~AD bridge extension)~\cite{rodwell2001}, and a dual-phase \textit{Historic European Oak Staircase} (1765~AD aged oak treads with 1925~AD Scots pine replacements)~\cite{ross2021}. All tables and figures explicitly separate synthetic and heritage tracks.
+\end{itemize}
+
+\subsection{Our Work: The CHRONO-WEAR Framework}
+We introduce \textbf{CHRONO-WEAR} (\textit{Contact-Hydrodynamic Reconstruction, Orthogonal Non-destructive Optimization, and Wear-Evolution Archaeological Inference}), summarized in Figure~\ref{fig:roadmap}. First, unworn wall margins recover rigid settlement tilt via RANSAC+Huber regression (Section~3.1). Next, a nonlinear free-boundary morphological PDE couples asymmetric ascent/descent gait work with Boltzmann deep-groove drift, nosing curvature rounding, and a 2D lane-gait tensor $\Lambda_{c,d}$ to invert whole-flight traffic regimes (Sections~3.2--3.3). A PDE-calibrated 6D surrogate enables prior consistency testing, 4-chain adaptive MCMC dating, and boundary-adjusted PELT repair diagnosis (Section~4). Finally, Bayesian quarry provenance, orthotropic wood-ring washboard physics, and four orthogonal symmetry-breaking channels resolve material origins and daily crowd regimes even on indoor narrow stairs (Section~5), culminating in an actionable Field Guidance Memorandum (Section~8).
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=0.98\textwidth]{../../figures/fig_roadmap.pdf}
+  \caption{\textbf{Overview of the CHRONO-WEAR modeling architecture.} Stage~I links a $<\$350$ non-destructive field kit to RANSAC+Huber tilt stripping, the nonlinear free-boundary wear PDE, and 2D traffic inversion. Stage~II executes 6D consistency tests, fast surrogate MCMC dating, boundary-adjusted PELT repair diagnostics, material/tree-age provenance, and 4D hyperbola decoupling under dual-track validation.}
+  \label{fig:roadmap}
+\end{figure}

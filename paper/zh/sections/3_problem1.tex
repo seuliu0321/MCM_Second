@@ -1,0 +1,126 @@
+\section[子问题一：基准重构、非线性 PDE 与交通反演]{子问题一：无损表面重构、非线性磨损 PDE 与交通特征反演}
+
+\subsection{模块 1：未磨损边缘带 RANSAC+Huber 倾角剥离}
+在比萨斜塔等古建筑中，地基沉降引起的刚体倾角是表面重建的最大干扰源。比萨斜塔 $4.5^\circ$ 的倾斜在 $0.95\text{ m}$ 宽大理石踏面上形成高达 $74.8\text{ mm}$ 的高差，超过 $35.7\text{ mm}$ 真实最大磨槽的两倍。因此直接以水平面作为零参考面将引入数百倍的虚假体积误差。
+
+我们利用紧贴墙边（$\delta_x=\min(0.06\text{ m}, 0.07W)$）与踢面根部（$\delta_y=0.03\text{ m}$）的未磨损参考域：
+\begin{equation}
+  \Omega_{\mathrm{margin},s} = \Big\{(x,y)\in[0,W]\times[0,D] \;\Big|\; x \in [0,\delta_x]\cup[W-\delta_x,W] \;\text{或}\; y\in[0,\delta_y]\Big\}.
+  \label{eq:margin_mask}
+\end{equation}
+首先在 $\Omega_{\mathrm{margin},s}$ 上采用 RANSAC 剔除局部崩角离群点，随后联合立面正交约束通过 L-BFGS-B 最小化 Huber 损失，恢复原始基准平面 $z_{0,s}(x,y)=a_{0,s}+a_{x,s}x+a_{y,s}y$：
+\begin{equation}
+  \min_{a_0,a_x,a_y} \sum_{(x_i,y_i)\in\Omega_{\mathrm{margin}}^{\mathrm{inlier}}} \rho_{\mathrm{Huber}}\!\big(z_{\mathrm{raw},s}(x_i,y_i) - (a_0+a_x x_i+a_y y_i)\big) + \lambda_\perp\big(\mathbf{n}_{\mathrm{tread}}(a_x,a_y)\cdot\mathbf{n}_{\mathrm{riser},s}\big)^2,
+  \label{eq:ransac_huber}
+\end{equation}
+其中 $\mathbf{n}_{\mathrm{tread}}=(-a_x,-a_y,1)^\top/\sqrt{1+a_x^2+a_y^2}$。由此求得净磨损场 $w_{\mathrm{obs},s}=\max\{0, z_{0,s}-z_{\mathrm{raw},s}\}$ 与净体积 $V_{\mathrm{obs},s}=\iint_\Omega w_{\mathrm{obs},s}\,dx\,dy$。
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=0.98\textwidth]{../../figures/fig1_surface_reconstruction_tilt.pdf}
+  \caption{\textbf{刚体倾角剥离与净磨损场重构。} (a) 比萨斜塔 $4.5^\circ$ 倾角原始 SfM 表面及未磨损边缘掩膜 $\Omega_{\mathrm{margin}}$（红虚线框）。(b) RANSAC+Huber 提取的净磨损场（$w_{\max}=35.7\text{ mm}$，恢复倾角 $4.50^\circ$）。(c) $y=0.65D$ 剖面对比真实净磨损、RANSAC+Huber 恢复值与水平基线畸变。(d) 双轨基准下体积相对误差对数柱状图。}
+  \label{fig:tilt}
+\end{figure}
+
+如图~\ref{fig:tilt} 与表~\ref{tab:tilt} 所示，RANSAC+Huber 将比萨斜塔的体积误差从朴素水平基准面的 \textbf{902.06\%} 降至 \textbf{0.912\%}，且在 $\sigma_z = 0.25\text{ mm}$ 与 $0.50\text{ mm}$ SfM 噪声下的倾角恢复误差分别为 \textbf{0.0052$^\circ$} 与 \textbf{0.0138$^\circ$}（远优于 $0.08^\circ$ 验收标准）。
+
+\begin{table}[tbp]
+  \centering
+  \caption{双轨验证基准下的倾角恢复精度与净体积重构误差对比。}
+  \label{tab:tilt}
+  \footnotesize\setlength{\tabcolsep}{4pt}
+  \resizebox{\textwidth}{!}{%
+  \begin{tabular}{@{}llccccc@{}}
+    \toprule
+    \rowcolor{mcmnavy!8}
+    \textbf{验证轨道} & \textbf{案例编号} & \textbf{真实倾角 ($^\circ$)} & \textbf{倾角误差 ($^\circ$)} & \textbf{边缘 MAD (mm)} & \textbf{RANSAC 误差 (\%)} & \textbf{水平基线误差 (\%)} \\
+    \midrule
+    数字孪生真值 & $\theta=4.5^\circ, \sigma_z=0.25\text{ mm}$ & 4.500 & \textbf{0.0052} & 0.1762 & \textbf{0.617} & 533.705 \\
+    数字孪生真值 & $\theta=4.5^\circ, \sigma_z=0.50\text{ mm}$ & 4.500 & \textbf{0.0138} & 0.3267 & \textbf{1.085} & 536.608 \\
+    数字孪生真值 & 双向错车 ($\theta=0.8^\circ$) & 0.800 & 0.0038 & 0.1719 & 0.616 & 233.294 \\
+    \rowcolor{mcmteal!10}
+    历史遗产基准 & 比萨斜塔内部螺旋梯 & 4.500 & \textbf{0.0023} & 0.1730 & \textbf{0.912} & \textbf{902.060} \\
+    历史遗产基准 & 威尔斯大教堂下段 & 0.400 & 0.0076 & 0.1815 & 0.066 & 26.658 \\
+    \bottomrule
+  \end{tabular}}
+\end{table}
+
+\subsection{模块 2：非线性自由边界形貌演化偏微分方程}
+常数系数静态积分 $w(x,y,T)=T\cdot g(x,y)$ 无法刻画直角鼻端随服役年限逐渐磨圆及深槽平底宽化的真实几何演化。我们在 $\Omega=[0,W]\times[0,D]$ 上建立包含法向退缩、鼻端曲率耗散与深槽落足漂移的非线性自由边界 PDE：
+\begin{equation}
+\begin{aligned}
+  \frac{\partial w_s(x,y,t)}{\partial t} &= \sqrt{1+|\nabla w_s|^2}\, k_{\mathrm{eff}}(x,y,w_s,t) \sum_{c=1}^{m}\sum_{d\in\{\mathrm{up},\mathrm{down}\}} 365\,\lambda_{\mathrm{daily}}(t)\,\Lambda_{c,d}\,\mathcal{K}_{c,d}(x,y\mid w_s) \\
+  &\quad + \nu_{\mathrm{edge}}(\kappa_s)\nabla^2 w_s + r_{\mathrm{env}}(x,y,t),
+\end{aligned}
+  \label{eq:wear_pde}
+\end{equation}
+初始与边界条件为 $w_s(x,y,0)=0$、$\partial_x w_s|_{x=0,W}=0$ 及 $w_s(x,0,t)=w_{\mathrm{env}}(t)$。方程包含三项核心物理机制：
+\begin{enumerate}[leftmargin=1.5em]
+  \item \textbf{上下行生物力学非对称摩擦核 $\mathcal{K}_{c,d}$：} 基于楼梯测力台实验~\cite{riener2002,christina2002}，上行加载位于踏面中部（$0.53D$，$0.95\,BW$，$2.0\text{ mm}$ 滑移，$W_{\mathrm{up}}=1.305\text{ N}\cdot\text{m}$）；下行伴随鼻端前缘制动冲击（$0.77D$，$1.25\,BW$，$4.2\text{ mm}$ 滑移及 $1.65\times$ 鼻端刮擦增强，$W_{\mathrm{down}}=3.605\text{ N}\cdot\text{m}$，高达上行的 \textbf{2.76$\times$}）。
+  \item \textbf{Boltzmann 深槽舒适度落足漂移：} 当槽深超过踝关节舒适阈值 $w_{\mathrm{crit}}=25\text{ mm}$ 或坡度 $|\nabla w_s|$ 变陡时，行人本能向凹槽两侧微移落足点：
+  \begin{equation}
+  \begin{aligned}
+    f_{X,Y}^{(c,d)}(x,y\mid w_s) &= \frac{1}{Z_{c,d}(w_s)}\,f_{X,0}^{(c)}(x)\,f_{Y,0}^{(d)}(y) \\
+    &\quad \times \exp\!\left(-\beta_w\left(\frac{w_s}{w_{\mathrm{crit}}}\right)^2 - \beta_g|\nabla w_s|^2\right), \quad (\beta_w=0.65,\ \beta_g=1.20).
+  \end{aligned}
+    \label{eq:boltzmann_drift}
+  \end{equation}
+  \item \textbf{鼻端应力集中圆角钝化与法向投影：} $\sqrt{1+|\nabla w_s|^2}$ 实现斜坡法向磨损向竖直深度的投影，而 $\nu_{\mathrm{edge}}(\kappa_s)=\nu_0(1+\gamma_\kappa|\nabla^2 z_s|)\mathbb{I}(y\ge 0.85D)$ 将初始直角鼻端平滑钝化为圆弧轮廓。
+\end{enumerate}
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=0.98\textwidth]{../../figures/fig2_nonlinear_pde_morphology.pdf}
+  \caption{\textbf{非线性形貌 PDE 机制与数值收敛性检验。} (a) 上下行摩擦功密度分布（2.76 倍非对称功比）。(b) 向下切削的石阶纵剖面对比：非线性 PDE 刻画出平底宽槽与圆润鼻端，而线性消融（$\beta_w=0, \nu_{\mathrm{edge}}=0$）产生过深 V 型尖槽。(c) 650 年演化过程中由浅层线性渐进向深槽分岔及鼻端曲率 $\kappa_{\mathrm{nosing}}$ 演进。(d) $81\times 41, N_t=100$ 基准网格相对最密网格（$161\times 81, N_t=200$）核心场偏差仅 \textbf{0.1208\%}。}
+  \label{fig:pde}
+\end{figure}
+
+图~\ref{fig:pde} 验证了半隐式交替方向隐式（ADI）求解器在浅磨损极限（$t\le 150\text{ yr}$）平滑退化为线性响应，在深槽期有效抑制 V 型尖峰（$46.4\text{ mm}$ vs.\ $57.8\text{ mm}$），且网格加密一倍的核心场 $L^2$ 偏差仅为 \textbf{0.1208\%}（$<0.5\%$）。
+
+\subsection{模块 3：二维车道--步态耦合张量与整梯段联合反演}
+传统一维边缘独立分解 $w_x(x)w_y(y)$ 无法区分\textit{双人同向并排}与\textit{同时上下双向错车}。为此我们构造由对流分离度 $\zeta\in[0,1]$ 参数化的 $2\times 2$ 车道--方向联合概率张量 $\boldsymbol{\Lambda}=[\Lambda_{c,d}]$：
+\begin{equation}
+  \boldsymbol{\Lambda} = (1-\zeta)\begin{pmatrix}\pi_1\alpha_{\mathrm{up}} & \pi_1(1-\alpha_{\mathrm{up}})\\ \pi_2\alpha_{\mathrm{up}} & \pi_2(1-\alpha_{\mathrm{up}})\end{pmatrix} + \zeta\begin{pmatrix}0 & 1-\alpha_{\mathrm{up}}\\ \alpha_{\mathrm{up}} & 0\end{pmatrix},
+  \label{eq:lambda_tensor}
+\end{equation}
+统一识别 4 类流态：\textbf{流态~I}（单列潮汐，$m=1$）、\textbf{流态~II}（双人同向并排，$m=2,\zeta=0$）、\textbf{流态~III}（同时双向错车对流，$m=2,\zeta>0$）与\textbf{流态~IV}（宽梯多列拥挤流，$m\ge 3$）。图~\ref{fig:3d_depressions} 直接利用 PDE 求解高程场渲染出 3 级叠层三维真实石阶凹陷雕塑，直观展现不同流态刻画的物理形貌差异。
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=0.98\textwidth]{../../figures/fig_3d_stair_depressions.pdf}
+  \caption{\textbf{二维交通流态雕塑的三维真实感石阶凹陷展示。} 上排 (a--c)：单列 U 型槽（$m=1$）、双人并排 W 型槽（$m=2, \zeta=0$）与二维双向错车（$m=2, \zeta>0, \mathcal{I}_{\mathrm{cnt}}=-0.21$）PDE 等高线。下排 (d--f)：由对应 PDE 高程场直接驱动生成的 3 级叠层三维石阶雕塑渲染，清晰呈现双向错车下左侧鼻端深槽（红 $\downarrow$ 下行）与右侧中部浅槽（青 $\uparrow$ 上行）的斜对角错位。}
+  \label{fig:3d_depressions}
+\end{figure}
+
+扣除首末级平台步态过渡包络 $\psi_{\mathrm{bound}}(s) = 1 + \eta_{\mathrm{bot}}e^{-(s-1)/\tau_{\mathrm{step}}} + \eta_{\mathrm{top}}e^{-(S-s)/\tau_{\mathrm{step}}}$ 后，对完好踏面 $s\in\mathcal{S}_{\mathrm{intact}}$ 实施闭式矩初值 + L-BFGS-B 跨级联合反演：
+\begin{itemize}[leftmargin=1.5em]
+  \item \textbf{数字孪生真值基准（28 组梯段）：} 累计步数 $\mathrm{MAPE}(N_{\mathrm{total}}) = \mathbf{1.9616\%}$、方向比 $\mathrm{MAE}(\alpha_{\mathrm{up}}) = \mathbf{0.0038}$，且 4 类流态识别准确率达 \textbf{100.0\%}（图~\ref{fig:traffic}(f)）。
+  \item \textbf{二维耦合 vs.\ 一维边缘消融（表~\ref{tab:ablation2d1d} 与图~\ref{fig:traffic}(e)）：} 在一维纵向边缘差仅 $0.0053\text{--}0.0164$ 的等边缘错车测试中，一维边缘法准确率跌至 \textbf{0.0\%}，而二维耦合张量借助 $|\mathcal{I}_{\mathrm{counter}}|\in[0.111,0.239]$ 与分道曲率差 $\Delta\kappa_{\mathrm{L-R}}\in[1.15,2.49]\text{ m}^{-1}$ 实现 \textbf{100.0\%} 精准分离。
+  \item \textbf{历史遗产反演：} 比萨斜塔呈现单列潮汐特征（$\hat{N}_{\mathrm{total}} = \mathbf{4.164\times 10^7}$ 步，$\hat{\alpha}_{\mathrm{up}} = \mathbf{0.4993}, m=1$）；威尔斯大教堂下段则呈现显著双向错车（$\hat{N}_{\mathrm{total}} = \mathbf{1.432\times 10^8}$ 步，$\hat{\alpha}_{\mathrm{up}} = \mathbf{0.4766}, m=2, \hat{\zeta}=0.6539$）。
+\end{itemize}
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=0.98\textwidth]{../../figures/fig3_2d_traffic_regimes_inversion.pdf}
+  \caption{\textbf{四类二维交通流态、二维 vs.\ 一维消融分离及跨级反演精度。} (a--d) 四类流态二维磨损场、车道分界与上下行流向箭头。(e) $(|\mathcal{I}_{\mathrm{counter}}|, \Delta\kappa_{\mathrm{L-R}})$ 相平面实现 100\% 二维错车分离（对比一维 0\%）。(f) 28 组合成梯段跨级反演精度。}
+  \label{fig:traffic}
+\end{figure}
+
+\begin{table}[tbp]
+  \centering
+  \caption{等边缘双向错车场景下二维耦合核与一维边缘独立法消融对比表。}
+  \label{tab:ablation2d1d}
+  \footnotesize\setlength{\tabcolsep}{4pt}
+  \resizebox{\textwidth}{!}{%
+  \begin{tabular}{@{}lcccccc@{}}
+    \toprule
+    \rowcolor{mcmnavy!8}
+    \textbf{对比场景编号} & \textbf{真实流态} & \textbf{1D 纵向 $L_1$ 差} & $|\mathcal{I}_{\mathrm{counter}}|$ & $\Delta\kappa_{\mathrm{L-R}}$ ($\mathrm{m}^{-1}$) & \textbf{1D 准确率 (\%)} & \textbf{2D 准确率 (\%)} \\
+    \midrule
+    \texttt{eq\_marg\_A\_parallel\_asym} & 同向并排 ($\zeta=0$) & 0.00000 & 0.0022 & 1.4238 & 100.0 & 100.0 \\
+    \texttt{eq\_marg\_B\_counterflow\_zeta100} & 双向错车 ($\zeta=1.0$) & 0.01638 & \textbf{0.2394} & \textbf{2.1293} & \textbf{0.0} & \textbf{100.0} \\
+    \texttt{eq\_marg\_D\_counterflow\_zeta055} & 双向错车 ($\zeta=0.55$) & 0.00530 & \textbf{0.1113} & \textbf{1.1515} & \textbf{0.0} & \textbf{100.0} \\
+    \texttt{syn\_regime3\_counterflow\_2d} & 双向错车 ($\zeta=0.80$) & 0.01506 & \textbf{0.2140} & \textbf{2.4856} & \textbf{0.0} & \textbf{100.0} \\
+    \bottomrule
+  \end{tabular}}
+\end{table}

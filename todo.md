@@ -4,32 +4,33 @@
   - [x] 建立与 2025C (`MCM_FirstTest`) 对齐的目录骨架 (`data/raw/`, `data/processed/`, `code/`, `results/`, `figures/`, `reports/`, `paper/en/sections/`, `paper/zh/sections/`)
   - [x] 配置 `.gitignore`（保留 `*.pdf` 与 `*.tex`）并编写 `README.md` 编译与目录说明
   - [x] 完成 2025 MCM Problem A 原题逐条拆解、建模蓝图与风险控制，写入 `plan.md`
+  - [x] 对标 5 篇 2025A 真实 O 奖论文，将 8 项核心优化（二维车道-步态耦合流态、真实非线性形貌演化 PDE、全场景四维对称性破缺、3 个真实遗产楼梯+合成真值双轨基准、整梯段跨级联合反演、原木树龄 $A_{\text{tree}}$ 区分、考古现场 Playbook、快速充分统计量代理 MCMC）全部增补固化至 `plan.md` 与 `todo.md`
   - [x] 生成阶段性待办清单 `todo.md`
   - [x] 初始化本地 Git 仓库并完成初始框架提交
 - [ ] 0.5 关联并推送至 GitHub 仓库 `MCM_Second`（待用户确认后执行）
-- [ ] 1. 赛题分析与建模设计 - `2analysis-modeling`
-  - [ ] 明确 3 个顶层子问题（5 大核心模块）的输入输出、决策/反演变量、评价指标、约束条件与依赖关系
-  - [ ] 完成关键模糊表述假设敏感性预检（线性 vs. 风化耦合磨损、单列 vs. 混合人流分布、石材 vs. 木材本构假设）
-  - [ ] 收集并校验同行评审文献中的摩擦学（石材/木材 $K/H$、硬度、风化率）与上下行步态生物力学参数表
-  - [ ] 推导无损三维重构、Archard 正演核、正则化反演、分层贝叶斯定年、翻修变点检测、材料溯源与体制解耦完整公式与算法
-  - [ ] 输出 `reports/ANALYSIS_MODELING_REPORT.md`
-- [ ] 2. 编程实现和图表生成 - `3coding-visual`
-  - [ ] 编写参数库构建与可控带真值多场景合成基准生成脚本（`code/preprocess_benchmarks.py` -> `data/raw/`, `data/processed/`）
-  - [ ] 实现子问题一：无损基准面重构、三维磨损正演模拟器与使用频率/方向偏好/并排人数反演（`code/problem1_forward_inverse.py`）
-  - [ ] 实现子问题二：先验一致性 $D^2/p_{\text{PPC}}$ 检验、分层贝叶斯 MCMC 定年及跨级序翻修诊断（`code/problem2_dating_renovation.py`）
-  - [ ] 实现子问题三：石材采石场/木材树种树龄溯源及“短时大量 vs. 长时少量”三重对称性破缺解耦（`code/problem3_provenance_regime.py`）
-  - [ ] 运行全局敏感性分析、SfM 测量噪声鲁棒性检验与极端边界测试（`code/sensitivity_analysis.py`）
-  - [ ] 生成英文高清矢量数据图表（`figures/*.pdf`）、导出数值结果表（`results/`）并撰写 `reports/RESULTS_REPORT.md`
-- [ ] 3. 流程与架构图绘制 - `4drawio`
-  - [ ] 绘制总体建模技术路线图（Overall Technical Roadmap / Our Work）
-  - [ ] 绘制现场无损测量与三维基准面重构工作流程图
-  - [ ] 绘制“正演耦合核–贝叶斯反演–三重对称性破缺”方法架构图
-  - [ ] 导出对应英文矢量 PDF 至 `figures/`，保留 `.drawio` 源文件并撰写 `reports/DRAWIO_REPORT.md`
-- [ ] 4. 竞赛论文撰写（英文主论文 + 中文同步翻译版 `.tex`）- `5writing`
-  - [ ] 撰写英文主论文 `paper/en/main.tex` 与 `paper/en/sections/*.tex`（严格控制 ≤ 25 页含 Summary Sheet/TOC/References + 文末 AI Use Report）
-  - [ ] 撰写中文同步翻译版 `paper/zh/main.tex` 与 `paper/zh/sections/*.tex`（直接复用 `../../figures/*.pdf` 英文图表）
-  - [ ] 英文主论文与中文版均运行两遍 `xelatex` 编译验证无误（并按需生成中文审阅 `.docx`）
-- [ ] 5. 验证和验收 - `6verity`
-  - [ ] 核查正文、Summary Sheet、图表与 `reports/RESULTS_REPORT.md` 数值 100% 一致性
-  - [ ] 检查无占位符残留、无内部文件名泄露、文献真实可查、英文版严格满足 25 页上限及代码一键复现性
-  - [ ] 输出最终验收报告 `reports/VERIFY_REPORT.md`
+- [x] 1. 赛题分析与建模设计 - `2analysis-modeling`
+  - [x] 明确 3 个顶层子问题（5 大核心模块）的输入输出、反演/检验变量、评价指标、约束条件、依赖关系及图表规划
+  - [x] 完成关键模糊表述假设敏感性预检与快速物理量级验算（二维非分离流态 vs. 边缘独立假设、非线性形貌演化 PDE vs. 静态线性积分、室内/窄梯四维解耦 vs. 纯室外风化、原木树龄 $A_{\text{tree}}$ vs. 楼梯年代 $T_{\text{stair}}$、整梯段联合反演 vs. 单级反演）
+  - [x] 收集并核实同行评审文献中的摩擦学（大理岩/石灰岩/砂岩/花岗岩与老龄橡木/松木 $K, H$、早晚材参数、风化/老化速率）、上下行步态生物力学（GRF 峰值、接触面积、切向微滑移）以及 3 个真实历史楼梯案例（比萨斜塔、威尔斯大教堂分会堂阶梯、欧洲古建橡木楼梯）基准参数表
+  - [x] 推导无损三维重构（RANSAC 倾角剥离）、非线性形貌演化 PDE、二维耦合流态与跨级联合反演、快速代理分层贝叶斯定年、4 类翻修变点诊断、石材/木材（含树龄 $A_{\text{tree}}$）溯源、四维对称性破缺解耦及考古学家决策手册完整公式与算法
+  - [x] 输出 `reports/ANALYSIS_MODELING_REPORT.md` 并附可直接交付编码阶段的任务接口清单
+- [x] 2. 编程实现和图表生成 - `3coding-visual`
+  - [x] 编写文献物性参数库、3 个真实历史楼梯文献几何/档案基准及可控真值数字孪生合成基准生成脚本（`code/preprocess_benchmarks.py` -> `data/raw/`, `data/processed/`）
+  - [x] 实现子问题一：无损倾斜基准面重构、二维非线性形貌演化 PDE 正演模拟器与整梯段跨级使用频率/方向偏好/4 类流态反演（`code/problem1_forward_inverse.py`）
+  - [x] 实现子问题二：先验一致性 $D^2/p_{\text{PPC}}$ 检验、快速代理两阶段分层贝叶斯 MCMC 定年及跨级序 4 类修缮诊断（`code/problem2_dating_renovation.py`）
+  - [x] 实现子问题三：石材采石场/木材树种与原木树龄 $A_{\text{tree}}$ 溯源、全场景四维对称性破缺解耦及考古决策手册评估矩阵（`code/problem3_provenance_regime.py`）
+  - [x] 运行全局敏感性分析、SfM 测量噪声鲁棒性检验与室内/窄梯极端边界测试（`code/sensitivity_analysis.py`）
+  - [x] 生成英文高清矢量数据图表（`figures/*.pdf`）、导出数值结果表（`results/`）并撰写 `reports/RESULTS_REPORT.md`
+- [x] 3. 流程与架构图绘制 - `4drawio`
+  - [x] 绘制总体建模技术路线图（Overall Technical Roadmap / Our Work）
+  - [x] 绘制低成本现场无损测量 SOP、三维基准面重构与考古学家决策流程图（Archaeologist Playbook）
+  - [x] 绘制“非线性形貌 PDE 正演–跨级贝叶斯反演–四维对称性破缺”方法架构图
+  - [x] 导出对应英文矢量 PDF 至 `figures/`，保留 `.drawio` 源文件并撰写 `reports/DRAWIO_REPORT.md`
+- [x] 4. 竞赛论文撰写（英文主论文 + 中文同步翻译版 `.tex`）- `5writing`
+  - [x] 撰写英文主论文 `paper/en/main.tex` 与 `paper/en/sections/*.tex`（严格控制 ≤ 25 页含 Summary Sheet/TOC/References + 文末 AI Use Report）
+  - [x] 撰写中文同步翻译版 `paper/zh/main.tex` 与 `paper/zh/sections/*.tex`（直接复用 `../../figures/*.pdf` 英文图表）
+  - [x] 英文主论文与中文版均运行两遍 `xelatex` 编译验证无误（并按需生成中文审阅 `.docx`）
+- [x] 5. 验证和验收 - `6verity`
+  - [x] 核查正文、Summary Sheet、图表与 `reports/RESULTS_REPORT.md` 数值 100% 一致性
+  - [x] 检查无占位符残留、无内部文件名泄露、文献真实可查、英文版严格满足 25 页上限及代码一键复现性
+  - [x] 输出最终验收报告 `reports/VERIFY_REPORT.md`

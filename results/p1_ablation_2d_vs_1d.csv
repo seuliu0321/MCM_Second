@@ -1,0 +1,9 @@
+scenario_id,true_regime,marginal_1d_x_L1_diff,marginal_1d_y_L1_diff,I_counter_obs,delta_kappa_LR_inv_m,pred_1d_marginal,pred_2d_coupled,acc_1d_pct,acc_2d_pct
+eq_marg_A_parallel_asym,regime2_parallel_same,0.0,0.0,0.0022,1.4238,regime2_parallel_same,regime2_parallel_same,100.0,100.0
+eq_marg_B_counterflow_zeta100,regime3_counterflow_2d,0.02045,0.01638,-0.23944,2.1293,regime2_parallel_same,regime3_counterflow_2d,0.0,100.0
+eq_marg_C_parallel_sym,regime2_parallel_same,0.0,0.0,0.0,-0.0,regime2_parallel_same,regime2_parallel_same,100.0,100.0
+eq_marg_D_counterflow_zeta055,regime3_counterflow_2d,0.24908,0.0053,-0.11131,1.1515,regime2_parallel_same,regime3_counterflow_2d,0.0,100.0
+syn_regime1_single_tidal,regime1_single_tidal,0.0,0.0,0.0001,0.0227,regime1_single_tidal,regime1_single_tidal,100.0,100.0
+syn_regime2_parallel_same,regime2_parallel_same,0.0,0.0,-0.0002,-0.0061,regime2_parallel_same,regime2_parallel_same,100.0,100.0
+syn_regime3_counterflow_2d,regime3_counterflow_2d,0.42802,0.01506,-0.21397,2.4856,regime2_parallel_same,regime3_counterflow_2d,0.0,100.0
+syn_regime4_wide_crowd,regime4_wide_crowd,0.0,0.0,-0.06416,0.8034,regime4_wide_crowd,regime4_wide_crowd,100.0,100.0

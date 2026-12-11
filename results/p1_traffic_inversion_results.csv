@@ -1,0 +1,32 @@
+track,case_id,regime_true,regime_pred,N_total_true,N_total_est,N_total_rel_err_pct,alpha_up_true,alpha_up_est,alpha_up_abs_err,m_true,m_est,pi_1_est,pi_2_est,zeta_true,zeta_est,I_counter,bic_m1,bic_m2,bic_m3
+Synthetic Ground-Truth,regime1_single_tidal,regime1_single_tidal,regime1_single_tidal,18000000.0,17668421.5,1.842,0.78,0.7791,0.0009,1.0,1,1.0,0.0,0.0,0.0,0.0001,-657.68,51.63,-95.32
+Synthetic Ground-Truth,regime2_parallel_same,regime2_parallel_same,regime2_parallel_same,24000000.0,23340764.8,2.747,0.5,0.4971,0.0029,2.0,2,0.5,0.5,0.0,0.0,-0.0002,82.39,-582.04,-62.12
+Synthetic Ground-Truth,regime3_counterflow_2d,regime3_counterflow_2d,regime3_counterflow_2d,24000000.0,23682300.1,1.324,0.5,0.4989,0.0011,2.0,2,0.5166,0.4834,0.92,0.9224,-0.21397,87.24,-409.48,-51.51
+Synthetic Ground-Truth,regime4_wide_crowd,regime4_wide_crowd,regime4_wide_crowd,38000000.0,37158963.5,2.213,0.44,0.4327,0.0073,3.0,3,0.2952,0.4032,0.35,0.3571,-0.06414,67.31,-18.69,-674.18
+Synthetic Ground-Truth,aug_regime1_single_tidal_01,regime1_single_tidal,regime1_single_tidal,25353261.3,24792807.8,2.211,0.7192,0.7182,0.0011,1.0,1,1.0,0.0,0.0,0.0,-4e-05,-540.04,65.22,-171.79
+Synthetic Ground-Truth,aug_regime1_single_tidal_02,regime1_single_tidal,regime1_single_tidal,17912194.6,17454979.7,2.553,0.3521,0.3471,0.005,1.0,1,1.0,0.0,0.0,0.0,-0.00016,-522.63,71.8,-134.28
+Synthetic Ground-Truth,aug_regime1_single_tidal_03,regime1_single_tidal,regime1_single_tidal,28403040.4,28258148.7,0.51,0.3479,0.3448,0.0031,1.0,1,1.0,0.0,0.0,0.0,-0.00014,-403.85,44.32,-112.86
+Synthetic Ground-Truth,aug_regime1_single_tidal_04,regime1_single_tidal,regime1_single_tidal,26160850.1,25930292.9,0.881,0.7522,0.7513,0.0009,1.0,1,1.0,0.0,0.0,0.0,0.00013,-606.98,73.15,-131.87
+Synthetic Ground-Truth,aug_regime1_single_tidal_05,regime1_single_tidal,regime1_single_tidal,25341191.2,25028018.2,1.236,0.4243,0.4223,0.002,1.0,1,1.0,0.0,0.0,0.0,-0.00016,-424.58,67.01,-147.76
+Synthetic Ground-Truth,aug_regime1_single_tidal_06,regime1_single_tidal,regime1_single_tidal,24424054.8,24009256.7,1.698,0.3681,0.364,0.0042,1.0,1,1.0,0.0,0.0,0.0,8e-05,-472.83,64.6,-165.21
+Synthetic Ground-Truth,aug_regime2_parallel_same_01,regime2_parallel_same,regime2_parallel_same,31974614.6,31488985.0,1.519,0.4483,0.4462,0.0021,2.0,2,0.4999,0.5001,0.0,0.0002,-1e-05,74.96,-456.38,-54.55
+Synthetic Ground-Truth,aug_regime2_parallel_same_02,regime2_parallel_same,regime2_parallel_same,18538789.8,18061708.3,2.573,0.3137,0.3074,0.0063,2.0,2,0.5,0.5,0.0,0.0,2e-05,76.05,-581.12,-48.92
+Synthetic Ground-Truth,aug_regime2_parallel_same_03,regime2_parallel_same,regime2_parallel_same,16435273.1,15887135.2,3.335,0.6079,0.6043,0.0035,2.0,2,0.4998,0.5002,0.0,0.0,-5e-05,80.06,-735.44,-66.79
+Synthetic Ground-Truth,aug_regime2_parallel_same_04,regime2_parallel_same,regime2_parallel_same,16603692.4,16189850.3,2.492,0.5179,0.5129,0.005,2.0,2,0.5,0.5,0.0,0.0,-2e-05,90.29,-720.42,-39.92
+Synthetic Ground-Truth,aug_regime2_parallel_same_05,regime2_parallel_same,regime2_parallel_same,21064262.4,20871432.5,0.915,0.3006,0.2959,0.0047,2.0,2,0.4996,0.5004,0.0,0.0007,9e-05,78.11,-523.54,-74.12
+Synthetic Ground-Truth,aug_regime2_parallel_same_06,regime2_parallel_same,regime2_parallel_same,22368810.5,21901056.5,2.091,0.6989,0.6977,0.0012,2.0,2,0.4999,0.5001,0.0,0.0007,0.00021,77.95,-736.07,-42.01
+Synthetic Ground-Truth,aug_regime3_counterflow_2d_01,regime3_counterflow_2d,regime3_counterflow_2d,33233009.6,32875060.6,1.077,0.5971,0.5956,0.0015,2.0,2,0.4991,0.5009,0.6593,0.6614,-0.15399,88.8,-450.41,-46.02
+Synthetic Ground-Truth,aug_regime3_counterflow_2d_02,regime3_counterflow_2d,regime3_counterflow_2d,16983995.7,16667327.6,1.865,0.7085,0.7067,0.0018,2.0,2,0.4962,0.5038,0.7102,0.721,-0.17898,87.85,-717.09,-46.12
+Synthetic Ground-Truth,aug_regime3_counterflow_2d_03,regime3_counterflow_2d,regime3_counterflow_2d,25960416.1,25696824.2,1.015,0.2951,0.2927,0.0024,2.0,2,0.5079,0.4921,0.7097,0.7067,-0.10295,92.44,-327.09,-38.89
+Synthetic Ground-Truth,aug_regime3_counterflow_2d_04,regime3_counterflow_2d,regime3_counterflow_2d,22814114.0,22445164.0,1.617,0.3561,0.353,0.0031,2.0,2,0.5021,0.4979,0.8404,0.8434,-0.16274,96.22,-389.41,-28.98
+Synthetic Ground-Truth,aug_regime3_counterflow_2d_05,regime3_counterflow_2d,regime3_counterflow_2d,20835434.4,20469909.2,1.754,0.357,0.3532,0.0037,2.0,2,0.5004,0.4996,0.7145,0.7174,-0.12507,99.48,-453.02,-19.19
+Synthetic Ground-Truth,aug_regime3_counterflow_2d_06,regime3_counterflow_2d,regime3_counterflow_2d,24295786.0,23919372.1,1.549,0.6397,0.6383,0.0014,2.0,2,0.4989,0.5011,0.8411,0.8482,-0.20662,87.42,-582.26,-49.49
+Synthetic Ground-Truth,aug_regime4_wide_crowd_01,regime4_wide_crowd,regime4_wide_crowd,47814561.2,46882102.2,1.95,0.3534,0.3468,0.0066,3.0,3,0.2969,0.402,0.3387,0.3432,-0.04908,64.77,-6.22,-550.97
+Synthetic Ground-Truth,aug_regime4_wide_crowd_02,regime4_wide_crowd,regime4_wide_crowd,34783497.5,33919922.0,2.483,0.6052,0.5991,0.0061,3.0,3,0.2967,0.4025,0.3109,0.3182,-0.07578,62.66,-9.53,-696.38
+Synthetic Ground-Truth,aug_regime4_wide_crowd_03,regime4_wide_crowd,regime4_wide_crowd,29751607.8,28660842.5,3.666,0.5798,0.5731,0.0066,3.0,3,0.2949,0.4035,0.3601,0.3702,-0.0849,68.07,-23.67,-698.88
+Synthetic Ground-Truth,aug_regime4_wide_crowd_04,regime4_wide_crowd,regime4_wide_crowd,30270658.6,29540003.4,2.414,0.3542,0.3433,0.0109,3.0,3,0.2957,0.4026,0.2507,0.257,-0.03642,56.52,-2.26,-722.91
+Synthetic Ground-Truth,aug_regime4_wide_crowd_05,regime4_wide_crowd,regime4_wide_crowd,41836155.0,40585740.8,2.989,0.4994,0.4933,0.0061,3.0,3,0.2998,0.4009,0.0099,0.0097,-0.00175,33.17,-2.1,-770.19
+Synthetic Ground-Truth,aug_regime4_wide_crowd_06,regime4_wide_crowd,regime4_wide_crowd,41420093.2,40423743.1,2.405,0.5804,0.5755,0.0048,3.0,3,0.2993,0.4013,0.0938,0.0955,-0.02187,41.74,-5.09,-765.24
+Heritage Literature Benchmark,pisa_tower,unobserved,regime1_single_tidal,,41640943.0,,,0.4993,,,1,1.0,0.0,,0.0,0.0034,-378.1,46.42,-45.36
+Heritage Literature Benchmark,wells_cathedral_lower,unobserved,regime3_counterflow_2d,,143187867.3,,,0.4766,,,2,0.517,0.483,,0.6539,-0.11954,78.99,-216.64,-79.61
+Heritage Literature Benchmark,wells_cathedral_upper,unobserved,regime3_counterflow_2d,,72442682.7,,,0.4796,,,2,0.5039,0.4961,,0.5481,-0.09235,51.45,-291.57,-149.01

@@ -1,0 +1,36 @@
+\section[Sensitivity \& Ablation]{Sensitivity, Noise Robustness, and Mechanism Ablation}
+
+To verify physical stability under measurement uncertainty and parameter misspecification, we conduct three structured stress tests (Figure~\ref{fig:sens}):
+\begin{enumerate}[leftmargin=1.5em]
+  \item \textbf{Tornado Parameter Elasticity ($\pm 30\%$ Swing, Figure~\ref{fig:sens}(a)):} Directional preference $\hat{\alpha}_{\mathrm{up}}$ exhibits exact \textbf{0.0\% invariance} to scalar wear-rate $k_{\mathrm{eff}}$, body mass $BW$, and weathering $r_{\mathrm{env}}$, because directional ratios cancel uniform multiplicative factors. Cumulative step count $N_{\mathrm{total}}$ follows exact inverse scaling ($(1+\delta)^{-1}-1$, $+42.86\%$ at $-30\%$ to $-23.08\%$ at $+30\%$). Crucially, thanks to the edge-clock anchor $w_{\mathrm{edge}}=r_{\mathrm{env}}T_{\mathrm{stair}}$, a $+10\%$ shift in $k_{\mathrm{eff}}$ shifts $\hat{T}_{\mathrm{MAP}}$ by only $-0.473\%$ (normalized elasticity \textbf{$-0.0473$}), while deep-groove drift $\beta_w$ induces $<2.3\%$ variation.
+  \item \textbf{SfM Noise $\times$ Settlement Tilt Grid (20 Scenarios, Figure~\ref{fig:sens}(b)):} Varying $\sigma_z \in [0.1, 1.5]\text{ mm}$ and $\theta_{\mathrm{tilt}}\in[0^\circ,6^\circ]$, RANSAC+Huber maintains tilt error $\le \mathbf{0.0175^\circ}$ at the $\sigma_z=0.5\text{ mm}$ SfM bound ($<0.08^\circ$ limit) and preserves \textbf{100.0\%} 4-regime classification accuracy across the entire grid.
+  \item \textbf{5-Variant Core Mechanism Ablation (Table~\ref{tab:ablation_mech} \& Figure~\ref{fig:sens}(c--d)):} Removing any major component degrades reliability severely: omitting RANSAC tilt correction inflates $N_{\mathrm{total}}$ MAPE to \textbf{263.77\%}; dropping 2D lane-gait coupling collapses counterflow accuracy to \textbf{0.0\%}; dropping Boltzmann groove drift nearly triples $\alpha_{\mathrm{up}}$ MAE ($0.0051 \to 0.0149$); and single-step isolation degrades dating $\mathrm{RI}$ ($0.962 \to 0.908$), repair F1 ($1.000 \to 0.793$), and 4D decoupling AUC ($1.000 \to 0.849$).
+\end{enumerate}
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=0.98\textwidth]{../../figures/fig8_sensitivity_ablation_dashboard.pdf}
+  \caption{\textbf{Global sensitivity, SfM noise robustness, and mechanism ablation.} (a) Tornado elasticity at $\pm 30\%$ perturbation confirming exact $0.0\%$ invariance of $\alpha_{\mathrm{up}}$ to $k_{\mathrm{eff}}, BW$. (b) Tilt recovery error vs.\ SfM noise $\sigma_z$ remaining well below the $0.08^\circ$ limit up to $1.5\text{ mm}$. (c) Four-quadrant channel redundancy. (d) Whole-framework ablation across 5 model variants.}
+  \label{fig:sens}
+\end{figure}
+
+\begin{table}[tbp]
+  \centering
+  \caption{Comprehensive 5-variant mechanism ablation on synthetic stress benchmarks.}
+  \label{tab:ablation_mech}
+  \footnotesize\setlength{\tabcolsep}{4pt}
+  \resizebox{\textwidth}{!}{%
+  \begin{tabular}{@{}lcccccc@{}}
+    \toprule
+    \rowcolor{mcmnavy!8}
+    \textbf{Ablation Variant} & $N_{\mathrm{total}}$ \textbf{MAPE (\%)} & $\alpha_{\mathrm{up}}$ \textbf{MAE} & \textbf{Counterflow Acc. (\%)} & \textbf{Dating $\mathrm{RI}$} & \textbf{Repair F1} & \textbf{4D AUC} \\
+    \midrule
+    \rowcolor{mcmteal!10}
+    \textbf{Full CHRONO-WEAR Model} & \textbf{6.612} & \textbf{0.0051} & \textbf{100.0} & \textbf{0.962} & \textbf{1.000} & \textbf{1.000} \\
+    No RANSAC Tilt Removal & 263.773 & 0.0585 & 33.33 & 0.963 & 0.800 & 1.000 \\
+    1D Marginal ($\zeta=0$) & 6.612 & 0.0051 & \textbf{0.00} & 0.963 & 1.000 & 1.000 \\
+    Linear PDE (No Drift) & 6.804 & \textbf{0.0149} & 100.0 & 0.966 & 1.000 & 1.000 \\
+    Single-Step Isolation & 9.484 & 0.0050 & 100.0 & \textbf{0.908} & \textbf{0.793} & \textbf{0.849} \\
+    \bottomrule
+  \end{tabular}}
+\end{table}

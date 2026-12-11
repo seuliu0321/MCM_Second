@@ -1,0 +1,98 @@
+\section[Subproblem 2: Dating \& Repairs]{Subproblem 2: Prior Consistency, Bayesian Dating, and Repair Diagnostics}
+
+\subsection{Coupled Architecture and 6D Sufficient-Statistic Consistency Gate}
+Evaluating MCMC likelihoods directly on an $81\times 41$ PDE grid over tens of thousands of iterations is computationally prohibitive. Instead, we project every reconstructed tread onto a 6D orthogonal morphological sufficient-statistic vector:
+\begin{equation}
+  \mathbf{S}(w_s) = \Big(V_s,\; \bar{y}_{w,s},\; \kappa_{\mathrm{nosing},s},\; \sigma_{x,s},\; \mathrm{Kurt}_{x,s},\; \mathcal{I}_{\mathrm{counter},s}\Big)^\top \in \mathbb{R}^6,
+  \label{eq:suff_stats}
+\end{equation}
+and calibrate a Chebyshev semi-analytical surrogate $\widetilde{\mathcal{F}}_S(\boldsymbol{\vartheta})$ against the full ADI PDE ($<0.2\text{ ms}$ per evaluation, $<0.3\%$ relative deviation), as diagrammed in Figure~\ref{fig:arch}.
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=0.98\textwidth]{../../figures/fig_pde_bayes_arch.pdf}
+  \caption{\textbf{Mathematical coupling architecture.} Column~A links the free-boundary wear PDE and Boltzmann feedback to the 6D calibrated surrogate $\widetilde{\mathcal{F}}_S(\boldsymbol{\vartheta})$. Column~B performs cross-step DE+MCMC dating and boundary-stripped PELT repair classification with an intact-step refinement loop. Column~C intersects the $N_{\mathrm{daily}}\cdot T_{\mathrm{stair}}$ hyperbola via four orthogonal observables.}
+  \label{fig:arch}
+\end{figure}
+
+To test whether observed wear is consistent with archaeological priors $\mathcal{I}_{\mathrm{prior}}$, we draw $M=2000$ Monte Carlo prior predictive samples $\mathbf{S}_{\mathrm{sim}}^{(r)}$ and evaluate the Mahalanobis statistic $D_{\mathrm{prior}}^2 = (\bar{\mathbf{S}}_{\mathrm{obs}}-\boldsymbol{\mu}_S^{\mathrm{prior}})^\top (\boldsymbol{\Sigma}_S^{\mathrm{prior}}+\boldsymbol{\Sigma}_{\mathrm{meas}})^{-1}(\bar{\mathbf{S}}_{\mathrm{obs}}-\boldsymbol{\mu}_S^{\mathrm{prior}})$ alongside the posterior predictive tail probability $p_{\mathrm{PPC}} = \frac{1}{M}\sum_{r=1}^M \mathbb{I}(D^2(\mathbf{S}_{\mathrm{sim}}^{(r)}) \ge D_{\mathrm{prior}}^2)$.
+
+\subsection{Module 4.2: Fast Surrogate Hierarchical MCMC Dating and Reliability Index}
+Over intact steps $\mathcal{S}_{\mathrm{intact}}$, we infer joint posteriors over $(T_{\mathrm{stair}}, \lambda_{\mathrm{daily}}, \mu_k, r_{\mathrm{env}})$, accounting for cross-step heterogeneity $\ln k_{\mathrm{eff},s}\sim\mathcal{N}(\ln\mu_k,\tau_k^2)$ and edge-clock terms $w_{\mathrm{edge},s}\sim\mathcal{N}(r_{\mathrm{env}}T_{\mathrm{stair}},\sigma_{\mathrm{edge}}^2)$. Two-stage Differential Evolution initialization plus 4-chain adaptive Metropolis--Hastings sampling ($15{,}000$ steps/chain, $5{,}000$ burn-in) guarantees rapid convergence. To quantify dating reliability, we combine relative credible interval tightness and variance contraction against a weak prior:
+\begin{equation}
+  \mathrm{RI} = \mathrm{clip}\!\left(\frac{1}{2}\left[1 - \frac{T_{0.975}-T_{0.025}}{2\,\hat{T}_{\mathrm{MAP}}}\right] + \frac{1}{2}\left[1 - \frac{\mathrm{Var}(T_{\mathrm{stair}}\mid\mathrm{Data})}{\mathrm{Var}(T_{\mathrm{stair}}\mid\mathrm{WeakPrior})}\right],\; 0,\; 1\right).
+  \label{eq:reliability_index}
+\end{equation}
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=0.98\textwidth]{../../figures/fig4_prior_consistency_bayesian_dating.pdf}
+  \caption{\textbf{Prior consistency diagnostics and hierarchical Bayesian dating.} (a) 6D Mahalanobis $D_{\mathrm{prior}}^2$ checks cleanly separate consistent heritage flights ($p_{\mathrm{PPC}}=0.79\text{--}1.00$) from surge and counterflow conflicts ($p_{\mathrm{PPC}}<0.001$). (b) Pisa joint posterior contour ($T_{\mathrm{MAP}}=650.72\text{ yr}$, 95\% CI $[603.57, 701.78]\text{ yr}$). (c) 25-flight synthetic benchmark achieves \textbf{96.0\%} 95\% CI coverage. (d) Posterior interval comparison and $\mathrm{RI}$ across heritage cases.}
+  \label{fig:dating}
+\end{figure}
+
+Table~\ref{tab:dating} and Figure~\ref{fig:dating} summarize both tracks. Across all 32 MCMC runs, convergence diagnostics satisfy $\hat{R}_{\max} = \mathbf{1.00516} < 1.05$ and $\mathrm{ESS}_{\min} = \mathbf{1719.56} > 1000$, while the 25-flight synthetic suite attains \textbf{96.0\%} empirical coverage ($24/25$). Pisa is dated at $\mathbf{650.72\text{ yr}}$ ($\mathrm{RI}=0.9593$), Wells Cathedral lower flight at $\mathbf{761.59\text{ yr}}$, the 1460~AD Chain Gate upper flight (with $155/230$ flow branching) at $\mathbf{567.16\text{ yr}}$, and the 1765~AD oak stair at $\mathbf{260.34\text{ yr}}$.
+
+\begin{table}[tbp]
+  \centering
+  \caption{Prior consistency ($D_{\mathrm{prior}}^2, p_{\mathrm{PPC}}$) and hierarchical Bayesian dating across synthetic and heritage flights.}
+  \label{tab:dating}
+  \footnotesize\setlength{\tabcolsep}{4pt}
+  \resizebox{\textwidth}{!}{%
+  \begin{tabular}{@{}llcccccc@{}}
+    \toprule
+    \rowcolor{mcmnavy!8}
+    \textbf{Track} & \textbf{Case ID} & $D_{\mathrm{prior}}^2$ ($p_{\mathrm{PPC}}$) & \textbf{Prior / True (yr)} & $\hat{T}_{\mathrm{MAP}}$ \textbf{(yr)} & \textbf{95\% CI (yr)} & $\mathrm{RI}$ & $\hat{R}_{\max}$ \\
+    \midrule
+    Synthetic & \texttt{consistent\_case} & 0.89 (0.966) & 500 / 480 & 472.96 & [441.46, 508.37] & 0.962 & 1.002 \\
+    Synthetic & \texttt{inconsistent\_surge} & \textbf{137.32 (0.000)} & 480 / 520 & 595.16 & [530.96, 641.94] & 0.946 & 1.002 \\
+    Synthetic & \texttt{inconsistent\_counterflow} & \textbf{249.26 (0.000)} & 540 / 550 & 528.91 & [475.00, 585.36] & 0.942 & 1.002 \\
+    \rowcolor{mcmteal!10}
+    Heritage & Pisa Tower & 0.09 (1.000) & 650 (est.) & \textbf{650.72} & [603.57, 701.78] & \textbf{0.959} & 1.001 \\
+    Heritage & Wells Lower (1275 AD) & 0.67 (0.982) & 750 (est.) & \textbf{761.59} & [707.15, 816.56] & 0.961 & 1.002 \\
+    Heritage & Wells Upper (1460 AD) & 1.95 (0.787) & 565 (est.) & \textbf{567.16} & [526.00, 609.44] & 0.960 & 1.003 \\
+    Heritage & Historic Oak (1765 AD) & 0.07 (1.000) & 260 (est.) & \textbf{260.34} & [221.84, 305.80] & 0.906 & 1.001 \\
+    \bottomrule
+  \end{tabular}}
+\end{table}
+
+\subsection{Module 4.3: Boundary-Stripped PELT Changepoints and 4-Type Repairs}
+Raw end-step wear spikes naturally at $s=1,2$ and $s=S-1,S$. Normalizing step volume by $\tilde{V}_s = V_{\mathrm{obs},s}/\psi_{\mathrm{bound}}(s)$ eliminates end-step false alarms, reducing intact end-step false positives from \textbf{50.0\%} to \textbf{0.0\%} across a 20-flight (400-step) synthetic batch while achieving \textbf{F1 = 1.0000}. Within each homogeneous phase segmented by the linear-cost PELT algorithm~\cite{killick2012}, multi-modal residuals classify four distinct repair types:
+\begin{enumerate}[leftmargin=1.5em]
+  \item \textbf{Type I (Full Step Replacement):} Volume residual $Z_{V,s} < -2.6$ with uniform wear shape; service age since replacement scales as $\hat{T}_{\mathrm{rep},s} = \hat{T}_{\mathrm{stair}}(\tilde{V}_s/\bar{V}_{(k)})(\hat{k}_{\mathrm{eff,orig}}/\hat{k}_{\mathrm{eff},s})$.
+  \item \textbf{Type II ($180^\circ$ Tread Flipping):} Reversed longitudinal skewness ($\Delta\gamma_{y,s} > 0.6$) shifting wear into the riser root ($y\in[0,0.25D]$) while preserving near-normal volume.
+  \item \textbf{Type III (Mortar / Stone Patching):} Sharp spatial Laplacian discontinuities ($L_{\max,s} > \tau_{\mathrm{Lap}}$) paired with intra-tread hardness jump $\Delta H_{L,s} > 45\text{ HLD}$.
+  \item \textbf{Type IV (Phased Expansion):} Sustained PELT mean volume shift ($\ge 18\%$ drop with $\mathrm{SNR} > 3.5\sigma$).
+\end{enumerate}
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=0.98\textwidth]{../../figures/fig5_renovation_changepoint_diagnosis.pdf}
+  \caption{\textbf{Multi-modal repair and staged-expansion diagnostics.} (a) Wells Cathedral normalized volume detects the exact 1275/1460~AD PELT changepoint at Step~19. (b) Subtracting $\psi_{\mathrm{bound}}(s)$ suppresses end-step FPR from $50.0\%$ to $0.0\%$ ($\mathrm{F1}=1.000$). (c) 4-type diagnostic signals on the 28-step synthetic flight. (d) 2D spatial residual maps distinguishing Step~11 flipping (riser-root trough) from Step~15 patching (sharp rectangular boundary).}
+  \label{fig:reno}
+\end{figure}
+
+As shown in Figure~\ref{fig:reno} and Table~\ref{tab:reno_diag}, PELT hits Wells Cathedral's historical 1460~AD Chain Gate split at \textbf{Step~19}, isolates Pisa's Carrara replacement steps~12--13 and the oak staircase's pine replacement steps~7--8, and on the 28-step synthetic flight recovers Step~6 replacement age at $\hat{T}_{\mathrm{rep}}=\mathbf{91.04\text{ yr}}$ (true $90.0\text{ yr}$), Step~11 flip ($\Delta\gamma_y=+1.35$), and Step~15 patch ($L_{\max}=70{,}367\,\mathrm{m}^{-2}$, $\Delta H_L=95.8\text{ HLD}$).
+
+\begin{table}[tbp]
+  \centering
+  \caption{Multi-modal repair signatures and PELT changepoint detections across synthetic and heritage flights.}
+  \label{tab:reno_diag}
+  \footnotesize\setlength{\tabcolsep}{4pt}
+  \resizebox{\textwidth}{!}{%
+  \begin{tabular}{@{}llccccc@{}}
+    \toprule
+    \rowcolor{mcmnavy!8}
+    \textbf{Flight / Case} & \textbf{Step(s)} & \textbf{Diagnostic Signature} & $Z_V$ / $\Delta\gamma_y$ & $\Delta H_L$ (HLD) & \textbf{Detected Class} & \textbf{Age / Event} \\
+    \midrule
+    Synthetic 28-Step & Step 6 & Volume deficit ($192.5\text{ cm}^3$) & $Z_V=-34.49$ & 31.97 & Type I: Replacement & $\hat{T}_{\mathrm{rep}}=91.04\text{ yr}$ \\
+    Synthetic 28-Step & Step 11 & Reversed skewness (root wear) & $\Delta\gamma_y=+1.35$ & 33.05 & Type II: $180^\circ$ Flip & Preserved volume \\
+    Synthetic 28-Step & Step 15 & High Laplacian ($70{,}367\,\mathrm{m}^{-2}$) & $Z_V=-17.51$ & \textbf{95.82} & Type III: Mortar Patch & Sharp boundary \\
+    Synthetic 28-Step & Steps 19--28 & PELT mean shift ($-18\%+$) & $\mathrm{SNR}>3.5\sigma$ & 32.53 & Type IV: Phased Exp. & Exact step 19 \\
+    \rowcolor{mcmteal!10}
+    Heritage: Wells Cathedral & Steps 19--32 & Flow-split step shift ($155/230$) & $\mathrm{SNR}>3.5\sigma$ & -- & Type IV: Phased Exp. & 1460~AD Chain Gate \\
+    Heritage: Pisa Tower & Steps 12--13 & Low volume + Carrara $\ln BF$ & $Z_V < -2.6$ & +35.0 & Type I: Replacement & $\sim 120\text{ yr}$ repair \\
+    Heritage: Historic Oak & Steps 7--8 & Pine ring switch ($\Delta z=0.56\text{ mm}$) & $Z_V < -2.6$ & $-90.0$ & Type I: Replacement & $\hat{T}_{\mathrm{rep}}=105.8\text{ yr}$ \\
+    \bottomrule
+  \end{tabular}}
+\end{table}

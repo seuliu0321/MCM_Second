@@ -1,0 +1,8 @@
+track,case_id,D_prior_sq,dof,p_ppc,consistent_flag,max_z_feature,max_z_score,diagnosis_summary
+Synthetic Ground-Truth,consistent_case,0.8858029714605153,6,0.966,True,V_m3,-0.27842708774068625,"Consistent with archaeological prior (p_PPC=0.966, max |Z|=0.28 on V_m3)."
+Synthetic Ground-Truth,inconsistent_surge_case,137.31819854358164,6,0.0,False,V_m3,10.844858571440321,Volume surge conflict (Z=+10.84): cumulative traffic far exceeds historical prior.
+Synthetic Ground-Truth,inconsistent_counterflow_case,249.25865362132072,6,0.0,False,I_counter,-15.54105155366675,Counterflow asymmetry conflict (Z=-15.54): simultaneous two-way lane separation contradicts prior.
+Heritage Literature Benchmark,pisa_tower,0.09194762580645828,6,1.0,True,I_counter,-0.1256001458057471,"Consistent with archaeological prior (p_PPC=1.000, max |Z|=0.13 on I_counter)."
+Heritage Literature Benchmark,wells_cathedral_lower,0.6660448313494701,6,0.982,True,V_m3,0.5152217415113632,"Consistent with archaeological prior (p_PPC=0.982, max |Z|=0.52 on V_m3)."
+Heritage Literature Benchmark,wells_cathedral_upper,1.9539652795943048,6,0.7865,True,V_m3,1.2356312226867703,"Consistent with archaeological prior (p_PPC=0.786, max |Z|=1.24 on V_m3)."
+Heritage Literature Benchmark,historic_oak_stair,0.06976157271377845,6,1.0,True,sigma_x_m,-0.158252610675823,"Consistent with archaeological prior (p_PPC=1.000, max |Z|=0.16 on sigma_x_m)."

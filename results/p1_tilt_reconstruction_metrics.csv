@@ -1,0 +1,10 @@
+track,case_id,tilt_true_deg,tilt_est_deg,tilt_error_deg,mad_mm,volume_true_cm3,volume_ransac_cm3,volume_level_baseline_cm3,ransac_rel_err_pct,level_rel_err_pct
+Synthetic Ground-Truth,tilt_4p5deg_sigma025mm,4.5,4.5052,0.0052,0.1762,1915.434,1927.253,12138.2,0.617,533.705
+Synthetic Ground-Truth,tilt_4p5deg_sigma050mm,4.5,4.5138,0.0138,0.3267,1915.434,1936.208,12193.812,1.085,536.608
+Synthetic Ground-Truth,regime1_single_tidal,1.0,1.0077,0.0077,0.1694,503.198,516.829,3017.987,2.709,499.761
+Synthetic Ground-Truth,regime2_parallel_same,0.8,0.8002,0.0002,0.1719,1712.81,1724.93,5758.417,0.708,236.197
+Synthetic Ground-Truth,regime3_counterflow_2d,0.8,0.8038,0.0038,0.1719,1741.064,1751.796,5802.858,0.616,233.294
+Synthetic Ground-Truth,regime4_wide_crowd,0.6,0.6013,0.0013,0.1666,1553.365,1569.93,6891.76,1.066,343.666
+Heritage Literature Benchmark,pisa_tower,4.5,4.5023,0.0023,0.173,1139.38,1149.773,11417.272,0.912,902.06
+Heritage Literature Benchmark,wells_cathedral_lower,0.4,0.4076,0.0076,0.1815,9986.214,9979.646,12648.373,0.066,26.658
+Heritage Literature Benchmark,wells_cathedral_upper,0.3,0.2903,0.0097,0.1847,4964.602,4945.256,6026.017,0.39,21.38

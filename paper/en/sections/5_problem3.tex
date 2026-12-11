@@ -1,0 +1,108 @@
+\section[Subproblem 3: Provenance \& 4D]{Subproblem 3: Material Provenance, 4D Regime Decoupling, and Field Playbook}
+
+\subsection{Module 5.1: Stone Quarry Provenance and Orthotropic Wood Tree Age (\texorpdfstring{$A_{\mathrm{tree}}$}{A\_tree})}
+\paragraph{Stone Quarry Bayes Factor Provenance.} For lithic staircases, each candidate quarry $Q_j$ is modeled by a multivariate Gaussian prior $\mathcal{N}(\boldsymbol{\mu}_{Q_j}, \boldsymbol{\Sigma}_{Q_j})$ over the non-destructive physical feature vector $\boldsymbol{\xi}_{\mathrm{stone}} = (\ln k_{\mathrm{eff}}, H_L, \Delta_{\mathrm{aniso}})^\top$~\cite{archard1953,rabinowicz1995,aoki2007}. Combining posterior wear-rate uncertainty $\boldsymbol{\Sigma}_{\mathrm{est}}$ with field measurements $\hat{\boldsymbol{\xi}}_{\mathrm{obs}}$ yields the marginal likelihood ratio (Bayes factor):
+\begin{equation}
+  BF_{j0} = \frac{\mathcal{N}\big(\hat{\boldsymbol{\xi}}_{\mathrm{obs}};\, \boldsymbol{\mu}_{Q_j},\, \boldsymbol{\Sigma}_{Q_j}+\boldsymbol{\Sigma}_{\mathrm{est}}\big)}{\mathcal{N}\big(\hat{\boldsymbol{\xi}}_{\mathrm{obs}};\, \boldsymbol{\mu}_{Q_0},\, \boldsymbol{\Sigma}_{Q_0}+\boldsymbol{\Sigma}_{\mathrm{est}}\big)}.
+  \label{eq:bayes_factor}
+\end{equation}
+Across all 23 stone test samples (20 synthetic across 5 quarries + 3 heritage groups), quarry attribution reaches \textbf{100.0\%} accuracy with minimum true-vs.-runner-up $\ln BF = \mathbf{2.8469}$ ($>2.3$ Jeffreys strong evidence). On heritage benchmarks (Table~\ref{tab:stone_wood} and Figure~\ref{fig:mat}(a--b)), Pisa original steps match San Giuliano marble ($\ln BF = \mathbf{10.9464}$), Pisa repair steps~12--13 reject San Giuliano ($p = 2.2\times 10^{-5}$) and match foreign \textbf{Carrara white marble} ($\ln BF = \mathbf{11.8749}$), and Wells steps match Doulting oolitic limestone ($\ln BF = \mathbf{54.7033}$).
+
+\paragraph{Orthotropic Wood Ring Washboard Physics ($A_{\mathrm{tree}}$ vs.\ $T_{\mathrm{stair}}$).} Timber treads exhibit periodic earlywood (EW) and latewood (LW) density bands~\cite{ross2021}. Biological tree age at felling $A_{\mathrm{tree}}$ determines mean ring spacing $d_{\mathrm{ring}}(A_{\mathrm{tree}})=d_{\infty}+(d_0-d_\infty)e^{-A_{\mathrm{tree}}/\tau_{\mathrm{g}}}$ and latewood fraction $\phi_{\mathrm{LW}}(A_{\mathrm{tree}})$, whereas stair service age $T_{\mathrm{stair}}$ separately modulates cellulose degradation $\eta_{\mathrm{age}}(T_{\mathrm{stair}})=e^{-\gamma_{\mathrm{deg}}T_{\mathrm{stair}}}$. Under elastic shoe-sole bridging, steady-state EW/LW differential erosion produces a measurable washboard micro-relief amplitude:
+\begin{equation}
+  \Delta z_{\mathrm{ring}}(A_{\mathrm{tree}}) = c_{\mathrm{bridge}}\, d_{\mathrm{ring}}(A_{\mathrm{tree}})\,\frac{H_{\mathrm{LW}}-H_{\mathrm{EW}}}{H_{\mathrm{LW}}+H_{\mathrm{EW}}}\tanh\!\left(\frac{\bar{w}_{\mathrm{obs}}}{w_{\mathrm{sat}}}\right).
+  \label{eq:washboard}
+\end{equation}
+Fitting macro ring spacing and washboard profiles (Figure~\ref{fig:mat}(c--d), mean $R^2 = \mathbf{0.9682}$) yields species identification $\ln BF = \mathbf{988.86}$ (oak) and $\mathbf{2393.68}$ (pine), recovering original European oak tree age $\hat{A}_{\mathrm{tree}}=\mathbf{139.98\text{ yr}}$ ($T_{\mathrm{stair}}=260\text{ yr}$, $d_{\mathrm{ring}}=1.795\text{ mm}$, $\Delta z=0.120\text{ mm}$) and replacement Scots pine tree age $\hat{A}_{\mathrm{tree}}=\mathbf{27.99\text{ yr}}$ ($T_{\mathrm{rep}}=105.8\text{ yr}$, $d_{\mathrm{ring}}=5.600\text{ mm}$, $\Delta z=0.557\text{ mm}$). Absolute error on $A_{\mathrm{tree}}$ never exceeds $0.04\text{ yr}$ across $T_{\mathrm{stair}}\in[60,400]\text{ yr}$.
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=0.98\textwidth]{../../figures/fig6_material_provenance_wood_rings.pdf}
+  \caption{\textbf{Stone quarry provenance and orthotropic wood tree-age decoupling.} (a) Quarry 95\% confidence ellipses separating Pisa original (San Giuliano), Pisa repair (Carrara), and Wells (Doulting). (b) Log Bayes factors exceeding the $\ln BF=2.3$ strong-evidence threshold. (c) Annual-ring washboard relief with shaded EW/LW bands comparing aged oak ($A_{\mathrm{tree}}=140\text{ yr}$) vs.\ young pine ($28\text{ yr}$). (d) Exact recovery of $A_{\mathrm{tree}}$ independently of $T_{\mathrm{stair}}$.}
+  \label{fig:mat}
+\end{figure}
+
+\begin{table}[tbp]
+  \centering
+  \caption{Heritage material provenance Bayes factors and wood biological tree-age ($A_{\mathrm{tree}}$) decoupling.}
+  \label{tab:stone_wood}
+  \footnotesize\setlength{\tabcolsep}{4pt}
+  \resizebox{\textwidth}{!}{%
+  \begin{tabular}{@{}llccccc@{}}
+    \toprule
+    \rowcolor{mcmnavy!8}
+    \textbf{Material Benchmark} & \textbf{Matched Origin / Species} & $\ln BF$ & \textbf{True $A_{\mathrm{tree}}$} & $\hat{A}_{\mathrm{tree}}$ \textbf{(yr)} & $T_{\mathrm{stair}}$ \textbf{(yr)} & \textbf{Washboard $R^2$} \\
+    \midrule
+    Pisa Original Steps & San Giuliano Marble & \textbf{10.95} & -- & -- & 650.7 & -- \\
+    Pisa Repair (Steps 12--13) & Carrara Marble (Foreign) & \textbf{11.87} & -- & -- & $\sim 120$ & -- \\
+    Wells Cathedral Steps & Doulting Oolitic Limestone & \textbf{54.70} & -- & -- & 761.6 & -- \\
+    \rowcolor{mcmteal!10}
+    Historic Oak Original & Aged Oak (\textit{Q.~robur}) & \textbf{988.86} & 140.0 & \textbf{139.98} & 260.0 & 0.9588 \\
+    Historic Pine Repair (7--8) & Young Pine (\textit{P.~sylvestris}) & \textbf{2393.68} & 28.0 & \textbf{27.99} & 100.0 & 0.9831 \\
+    \bottomrule
+  \end{tabular}}
+\end{table}
+
+\subsection{Module 5.2: Full-Scenario 4D Symmetry-Breaking Regime Decoupling}
+Because total volume fixes only the product hyperbola $\mathcal{M}_{\mathrm{deg}} = \{(T_{\mathrm{stair}}, N_{\mathrm{daily}}): T_{\mathrm{stair}}\cdot N_{\mathrm{daily}} = \hat{N}_{\mathrm{total}}/(365\,\nu_{\mathrm{trip}})\}$, an intense short-term burst ($60\text{ yr} \times 342\text{ users/d}$) and sparse long-term traffic ($600\text{ yr} \times 34\text{ users/d}$) produce identical step counts. Relying solely on outdoor rainwater weathering fails indoors, while relying on lateral crowd spread fails on narrow spiral stairs ($W \le 0.90\text{ m}$). We introduce four orthogonal physical channels that resolve the hyperbola across \textit{every} architectural quadrant:
+\begin{enumerate}[leftmargin=1.5em]
+  \item \textbf{Generalized Edge Clock ($g_1$):} Outdoor stone weathering recession $w_{\mathrm{edge}}(T_{\mathrm{stair}})=r_{\mathrm{weath}}T_{\mathrm{stair}}^{\alpha_w}$, or indoor margin patina color shift $\Delta E_{\mathrm{patina}}(T_{\mathrm{stair}})=\Delta E_{\max}(1-e^{-T_{\mathrm{stair}}/\tau_{\mathrm{pat}}})$ and wood edge aging $H_{\mathrm{edge}}/H_0=e^{-\gamma_{\mathrm{deg}}T_{\mathrm{stair}}}$.
+  \item \textbf{Interval Softening Coupling ($g_2$):} Long inter-step intervals $\Delta t=1/\lambda_{\mathrm{daily}}$ allow moisture/carbonation micro-films to form and peel, amplifying effective wear: $k_{\mathrm{eff}}(\lambda_{\mathrm{daily}},q)=k_{\mathrm{2b}}[1+\eta_{\mathrm{soft}}(1-e^{-1/(\lambda_{\mathrm{daily}}\tau_c)})]+(k_{\mathrm{3b}}-k_{\mathrm{2b}})\Theta_{\mathrm{grit}}(q)$.
+  \item \textbf{2-Body Polishing vs.\ 3-Body Grit Roughness ($g_3$, Active Indoors \& Narrow!):} Dense bursts carry abrasive external quartz grit ($\Theta_{\mathrm{grit}}(q)\uparrow$), driving surface roughness from mirror polishing ($R_a\approx 0.4\text{--}1.0\,\mu\mathrm{m}$) to scored three-body abrasion ($R_a\approx 2.2\text{--}5.5\,\mu\mathrm{m}$).
+  \item \textbf{Congestion Lateral Dispersion ($g_4$, Wide Stairs):} Crowd avoidance widens $\sigma_x^2(q,W)$ and lowers lateral kurtosis $\mathrm{Kurt}_x$.
+\end{enumerate}
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=0.98\textwidth]{../../figures/fig7_4d_symmetry_breaking_decoupling.pdf}
+  \caption{\textbf{4D hyperbola symmetry breaking at fixed $N_{\mathrm{total}}=1.5\times 10^7$ steps.} (a) Orthogonal bands $g_1$ (edge/patina clock), $g_3$ (roughness $R_a$), and $g_4$ (congestion threshold) intersect the degeneracy hyperbola cleanly to isolate Short-Burst vs.\ Long-Sparse regimes. (b) ROC curves showing full 4D and roughness $g_3$ rescuing indoor narrow stairs where classical edge-only clocks degrade. (c) Four-quadrant AUC comparison.}
+  \label{fig:4d}
+\end{figure}
+
+Evaluated across 320 equal-step ($N_{\mathrm{total}}=1.5\times 10^7$) flights spanning all four environmental-width quadrants (Table~\ref{tab:4d} and Figure~\ref{fig:4d}), classical outdoor-only edge clocks fall to $\mathrm{AUC}=0.6322$ (indoor wide) and $0.7622$ (indoor narrow), and lateral spread collapses to $0.5000$ on narrow stairs. Combining all four orthogonal channels attains \textbf{AUC = 1.0000} in every quadrant and contracts $T_{\mathrm{stair}}$ 95\% credible intervals by \textbf{73.97\%--92.45\%}.
+
+\begin{table}[tbp]
+  \centering
+  \caption{Equal-step ($N_{\mathrm{total}}=1.5\times 10^7$) burst-vs.-sparse decoupling across all four architectural quadrants.}
+  \label{tab:4d}
+  \footnotesize\setlength{\tabcolsep}{4pt}
+  \resizebox{\textwidth}{!}{%
+  \begin{tabular}{@{}lcccccc@{}}
+    \toprule
+    \rowcolor{mcmnavy!8}
+    \textbf{Quadrant ($n=80$ each)} & \textbf{Full 4D AUC} & \textbf{Edge-Only AUC} & \textbf{Roughness $g_3$ AUC} & \textbf{Mean $\mathrm{LPO}_{\mathrm{burst}}$} & \textbf{Mean $\mathrm{LPO}_{\mathrm{sparse}}$} & \textbf{CI Contraction (\%)} \\
+    \midrule
+    Outdoor Wide & \textbf{1.0000} & 1.0000 & 1.0000 & +95.03 & $-338.40$ & 91.26 \\
+    Indoor Wide & \textbf{1.0000} & 0.6322 & 1.0000 & +59.17 & $-45.35$ & 75.45 \\
+    Outdoor Narrow & \textbf{1.0000} & 1.0000 & 1.0000 & +83.07 & $-259.20$ & 92.45 \\
+    \rowcolor{mcmteal!10}
+    Indoor Narrow & \textbf{1.0000} & 0.7622 & \textbf{1.0000} & +48.97 & $-42.34$ & 73.97 \\
+    \bottomrule
+  \end{tabular}}
+\end{table}
+
+\subsection{Module 5.3: Condition-Graded Archaeologist Playbook Matrix}
+Synthesizing 16 site combinations of environment, width, wear depth, and prior strength yields the actionable reliability matrix in Table~\ref{tab:playbook_tiers}: \textbf{Tier~A} ($w_{\max}\ge 3\text{ mm}$, clear geometry/clocks, expected error $<15\%$), \textbf{Tier~B} (indoor/narrow or weak prior, 15--28\% interval uncertainty requiring $H_L$/$R_a$ calibration), and \textbf{Tier~C} (shallow micro-worn granite $w_{\max}<1\text{ mm}$, $\mathrm{RI}<0.45$, where quarry provenance remains reliable but $T_{\mathrm{stair}}$ requires archival anchoring).
+
+\begin{table}[tbp]
+  \centering
+  \caption{Condition-graded archaeologist reliability matrix across representative field scenarios.}
+  \label{tab:playbook_tiers}
+  \footnotesize\setlength{\tabcolsep}{4pt}
+  \resizebox{\textwidth}{!}{%
+  \begin{tabular}{@{}lllllc@{}}
+    \toprule
+    \rowcolor{mcmnavy!8}
+    \textbf{Tier} & \textbf{Site Condition} & \textbf{Depth / Prior} & \textbf{Reliably Identifiable Outputs} & \textbf{Required Tools} & \textbf{Max Err. (\%)} \\
+    \midrule
+    \rowcolor{mcmteal!10}
+    Tier A & Outdoor Wide ($>1.1\text{ m}$) & Deep ($\ge 15\text{ mm}$) / Strong & $\alpha_{\mathrm{up}}, m, \pi, \mathcal{I}_{\mathrm{cnt}}, N_{\mathrm{total}}, \ln BF$, repairs, $T_{\mathrm{stair}}, N_{\mathrm{daily}}$ & Full 6-tool kit (\$325) & 8.0 \\
+    Tier A & Semi-Outdoor (Pisa/Wells) & Deep ($\ge 15\text{ mm}$) / Mod. & $\alpha_{\mathrm{up}}, m, \mathcal{I}_{\mathrm{cnt}}, N_{\mathrm{total}}, \ln BF$, phased split, $T_{\mathrm{stair}}$ & Kits 1--5 (\$295) & 11.0--12.0 \\
+    Tier A & Indoor Dual-Phase Wood & Mod. ($3\text{--}15\text{ mm}$) / Mod. & $\alpha_{\mathrm{up}}, N_{\mathrm{total}}$, species $BF$, $A_{\mathrm{tree}}$, $\Delta z_{\mathrm{ring}}$, $T_{\mathrm{stair}}$ & Kits 1--4, 6 (\$280) & 12.0 \\
+    Tier B & Indoor Narrow Spiral & Mod. ($3\text{--}15\text{ mm}$) / Weak & $\alpha_{\mathrm{up}}, m=1, N_{\mathrm{total}}$ ($H_L$-cal.), $R_a$ burst/sparse & Full 6-tool kit (\$325) & 22.0--28.0 \\
+    Tier B & Outdoor Shallow Stone & Shallow ($<3\text{ mm}$) / Strong & $N_{\mathrm{total}}, \ln BF, R_a$ regime, $w_{\mathrm{edge}}$ clock & Kits 1--5 (\$295) & 26.0 \\
+    \rowcolor{mcmcrimson!8}
+    Tier C & Indoor Narrow Granite & Shallow ($<1\text{ mm}$) / Weak & Quarry $\ln BF$ ($H_L\approx 760$), lower-bound $N_{\mathrm{total}}$ only & Kits 1--4 (\$250) & 48.0--65.0 \\
+    \bottomrule
+  \end{tabular}}
+\end{table}

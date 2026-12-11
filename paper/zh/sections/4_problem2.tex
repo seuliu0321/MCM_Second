@@ -1,0 +1,90 @@
+\section[子问题二：一致性、贝叶斯定年与修缮诊断]{子问题二：先验一致性检验、贝叶斯定年与修缮翻修诊断}
+
+\subsection{耦合计算架构与 6 维充分统计量先验一致性检验}
+为避免在数万步 MCMC 采样中重复求解 $81\times 41$ 二维 PDE 网格，我们从每级踏面提取 6 维物理正交充分统计特征向量：
+\begin{equation}
+  \mathbf{S}(w_s) = \Big(V_s,\; \bar{y}_{w,s},\; \kappa_{\mathrm{nosing},s},\; \sigma_{x,s},\; \mathrm{Kurt}_{x,s},\; \mathcal{I}_{\mathrm{counter},s}\Big)^\top \in \mathbb{R}^6,
+  \label{eq:suff_stats}
+\end{equation}
+并在 ADI PDE 上预标定切比雪夫半解析快速代理 $\widetilde{\mathcal{F}}_S(\boldsymbol{\vartheta})$（单次求值 $<0.2\text{ ms}$，相对偏差 $<0.3\%$），整体耦合逻辑如图~\ref{fig:arch} 所示。
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=0.98\textwidth]{../../figures/fig_pde_bayes_arch.pdf}
+  \caption{\textbf{非线性 PDE 正演--跨级贝叶斯反演--四维对称性破缺耦合架构图。} A 栏展示自由边界 PDE、几何反馈缩略图与 6 维快速代理；B 栏展示带完好级回环的跨级 DE+MCMC 定年与去边界 PELT 修缮识别；C 栏展示四维正交通道切穿 $N_{\mathrm{daily}}\cdot T_{\mathrm{stair}}$ 退化双曲线的机理。}
+  \label{fig:arch}
+\end{figure}
+
+针对考古先验 $\mathcal{I}_{\mathrm{prior}}$，抽取 $M=2000$ 次先验预测模拟 $\mathbf{S}_{\mathrm{sim}}^{(r)}$，计算 6 维马氏距离统计量 $D_{\mathrm{prior}}^2$ 与后验预测检验 $p_{\mathrm{PPC}} = \frac{1}{M}\sum_{r=1}^M \mathbb{I}(D^2(\mathbf{S}_{\mathrm{sim}}^{(r)}) \ge D_{\mathrm{prior}}^2)$，定量判别观测磨损是否与先验客流及交通流态一致。
+
+\subsection{模块 4.2：快速代理分层贝叶斯定年与可靠性指数}
+在完好级集合 $\mathcal{S}_{\mathrm{intact}}$ 上构建涵盖跨级材质随机效应 $\ln k_{\mathrm{eff},s}\sim\mathcal{N}(\ln\mu_k,\tau_k^2)$ 与边缘时间时钟 $w_{\mathrm{edge},s}\sim\mathcal{N}(r_{\mathrm{env}}T_{\mathrm{stair}},\sigma_{\mathrm{edge}}^2)$ 的分层贝叶斯模型。采用差分进化（DE）全局定位 MAP 点并启动 4 链自适应 Metropolis--Hastings 采样（每链 $15{,}000$ 步，前 $5{,}000$ 步 burn-in），同时定义综合区间紧凑度与方差收缩率的定年可靠性指数：
+\begin{equation}
+  \mathrm{RI} = \mathrm{clip}\!\left(\frac{1}{2}\left[1 - \frac{T_{0.975}-T_{0.025}}{2\,\hat{T}_{\mathrm{MAP}}}\right] + \frac{1}{2}\left[1 - \frac{\mathrm{Var}(T_{\mathrm{stair}}\mid\mathrm{Data})}{\mathrm{Var}(T_{\mathrm{stair}}\mid\mathrm{WeakPrior})}\right],\; 0,\; 1\right).
+  \label{eq:reliability_index}
+\end{equation}
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=0.98\textwidth]{../../figures/fig4_prior_consistency_bayesian_dating.pdf}
+  \caption{\textbf{先验一致性检验与分层贝叶斯定年结果。} (a) 马氏距离 $D_{\mathrm{prior}}^2$ 显著区分一致遗产案例（$p_{\mathrm{PPC}}=0.79\text{--}1.00$）与客流暴涨/双向错车冲突案例（$p_{\mathrm{PPC}}<0.001$）。(b) 比萨斜塔二维联合后验等高线（$T_{\mathrm{MAP}}=650.72\text{ yr}$，95\% CI $[603.57, 701.78]\text{ yr}$）。(c) 25 组合成梯段 95\% CI 覆盖率达 \textbf{96.0\%}。(d) 遗产基准定年区间与可靠性 $\mathrm{RI}$ 对比。}
+  \label{fig:dating}
+\end{figure}
+
+表~\ref{tab:dating} 与图~\ref{fig:dating} 显示，全部 32 组 MCMC 采样满足 $\hat{R}_{\max}=\mathbf{1.00516}<1.05$ 与 $\mathrm{ESS}_{\min}=\mathbf{1719.56}>1000$，25 组合成基准 95\% CI 经验覆盖率为 \textbf{96.0\%}（$24/25$）。比萨斜塔定年 $\mathbf{650.72\text{ yr}}$（$\mathrm{RI}=0.9593$），威尔斯大教堂下段与 1460~AD 上延段分别为 $\mathbf{761.59\text{ yr}}$ 与 $\mathbf{567.16\text{ yr}}$，古建橡木梯为 $\mathbf{260.34\text{ yr}}$。
+
+\begin{table}[tbp]
+  \centering
+  \caption{合成基准与历史遗产案例的 6 维先验一致性及分层贝叶斯定年汇总表。}
+  \label{tab:dating}
+  \footnotesize\setlength{\tabcolsep}{4pt}
+  \resizebox{\textwidth}{!}{%
+  \begin{tabular}{@{}llcccccc@{}}
+    \toprule
+    \rowcolor{mcmnavy!8}
+    \textbf{验证轨道} & \textbf{案例编号} & $D_{\mathrm{prior}}^2$ ($p_{\mathrm{PPC}}$) & \textbf{先验 / 真值 (yr)} & $\hat{T}_{\mathrm{MAP}}$ \textbf{(yr)} & \textbf{95\% 可信区间 (yr)} & $\mathrm{RI}$ & $\hat{R}_{\max}$ \\
+    \midrule
+    数字孪生真值 & 一致性基准案例 & 0.89 (0.966) & 500 / 480 & 472.96 & [441.46, 508.37] & 0.962 & 1.002 \\
+    数字孪生真值 & 客流暴涨冲突案例 & \textbf{137.32 (0.000)} & 480 / 520 & 595.16 & [530.96, 641.94] & 0.946 & 1.002 \\
+    数字孪生真值 & 双向对流冲突案例 & \textbf{249.26 (0.000)} & 540 / 550 & 528.91 & [475.00, 585.36] & 0.942 & 1.002 \\
+    \rowcolor{mcmteal!10}
+    历史遗产基准 & 比萨斜塔 & 0.09 (1.000) & 650 (文献先验) & \textbf{650.72} & [603.57, 701.78] & \textbf{0.959} & 1.001 \\
+    历史遗产基准 & 威尔斯大教堂下段 (1275) & 0.67 (0.982) & 750 (文献先验) & \textbf{761.59} & [707.15, 816.56] & 0.961 & 1.002 \\
+    历史遗产基准 & 威尔斯大教堂上段 (1460) & 1.95 (0.787) & 565 (文献先验) & \textbf{567.16} & [526.00, 609.44] & 0.960 & 1.003 \\
+    历史遗产基准 & 欧洲古橡木梯 (1765) & 0.07 (1.000) & 260 (文献先验) & \textbf{260.34} & [221.84, 305.80] & 0.906 & 1.001 \\
+    \bottomrule
+  \end{tabular}}
+\end{table}
+
+\subsection{模块 4.3：去边界 PELT 变点检测与 4 类修缮行为识别}
+将每级磨损体积按平台步态过渡曲线归一化为 $\tilde{V}_s = V_{\mathrm{obs},s}/\psi_{\mathrm{bound}}(s)$ 后，在 20 组合成梯段（400 级）上，首末级完好踏面假阳性率由不扣除时的 \textbf{50.0\%} 降至 \textbf{0.0\%}，4 类修缮分类微平均 \textbf{F1 = 1.0000}。联合 PELT 线性复杂度变点检测~\cite{killick2012} 与空间指纹实现四类诊断（图~\ref{fig:reno} 与表~\ref{tab:reno_diag}）：（I）整级换新（$Z_{V,s}<-2.6$，反推换阶年代 $\hat{T}_{\mathrm{rep}}$）；（II）$180^\circ$ 翻转重铺（$\Delta\gamma_{y,s}>0.6$，旧磨损槽移至踢面根部）；（III）局部砂浆补丁（高空间拉普拉斯峰值 $L_{\max,s}$ 且硬度跃变 $\Delta H_{L,s}>45\text{ HLD}$）；（IV）分期扩建变点（PELT 精准命中威尔斯大教堂 1275/1460~AD 分界点 \textbf{Step~19}）。
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=0.98\textwidth]{../../figures/fig5_renovation_changepoint_diagnosis.pdf}
+  \caption{\textbf{多模态修缮诊断与分期扩建变点检测。} (a) 威尔斯大教堂归一化体积序列精准定位 1275/1460~AD PELT 变点（Step~19）。(b) 扣除 $\psi_{\mathrm{bound}}(s)$ 将首末级假阳性率由 $50.0\%$ 降至 $0.0\%$（$\mathrm{F1}=1.000$）。(c) 28 级合成梯段 4 类修缮多特征指纹。(d) 第 11 级翻转（根部凹槽）与第 15 级砂浆补丁（矩形锐边界）二维拉普拉斯残差对比。}
+  \label{fig:reno}
+\end{figure}
+
+\begin{table}[tbp]
+  \centering
+  \caption{合成与历史遗产梯段 4 类修缮诊断及变点检测定量结果。}
+  \label{tab:reno_diag}
+  \footnotesize\setlength{\tabcolsep}{4pt}
+  \resizebox{\textwidth}{!}{%
+  \begin{tabular}{@{}llccccc@{}}
+    \toprule
+    \rowcolor{mcmnavy!8}
+    \textbf{梯段 / 案例} & \textbf{异常级次} & \textbf{关键诊断特征} & $Z_V$ / $\Delta\gamma_y$ & $\Delta H_L$ (HLD) & \textbf{识别类别} & \textbf{反演年代 / 事件} \\
+    \midrule
+    合成 28 级梯段 & 第 6 级 & 体积显著偏低（$192.5\text{ cm}^3$） & $Z_V=-34.49$ & 31.97 & I 类：整级换新 & $\hat{T}_{\mathrm{rep}}=91.04\text{ yr}$ \\
+    合成 28 级梯段 & 第 11 级 & 纵向偏度反转（根部深槽） & $\Delta\gamma_y=+1.35$ & 33.05 & II 类：$180^\circ$ 翻转 & 体积接近基线 \\
+    合成 28 级梯段 & 第 15 级 & 拉普拉斯高梯度（$70{,}367\,\mathrm{m}^{-2}$） & $Z_V=-17.51$ & \textbf{95.82} & III 类：砂浆补丁 & 锐利补丁边界 \\
+    合成 28 级梯段 & 第 19--28 级 & PELT 阶跃均值下降（$\ge 18\%$） & $\mathrm{SNR}>3.5\sigma$ & 32.53 & IV 类：分期扩建 & 精准命中第 19 级 \\
+    \rowcolor{mcmteal!10}
+    威尔斯大教堂 & 第 19--32 级 & 155/230 分流台阶跃变 & $\mathrm{SNR}>3.5\sigma$ & -- & IV 类：分期扩建 & 1460~AD Chain Gate \\
+    比萨斜塔 & 第 12--13 级 & 低磨损量 + 卡拉拉 $\ln BF$ & $Z_V < -2.6$ & +35.0 & I 类：整级换新 & $\sim 120\text{ yr}$ 近代换阶 \\
+    欧洲古橡木梯 & 第 7--8 级 & 赤松年轮转换（$\Delta z=0.56\text{ mm}$） & $Z_V < -2.6$ & $-90.0$ & I 类：整级换新 & $\hat{T}_{\mathrm{rep}}=105.8\text{ yr}$ \\
+    \bottomrule
+  \end{tabular}}
+\end{table}

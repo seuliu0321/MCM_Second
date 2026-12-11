@@ -1,0 +1,9 @@
+mode,beta_pelt,precision,recall,f1_score,endstep_fpr_pct
+with_psi_bound,1.5,1.0,1.0,1.0,0.0
+with_psi_bound,2.0,1.0,1.0,1.0,0.0
+with_psi_bound,2.5,1.0,1.0,1.0,0.0
+with_psi_bound,3.0,1.0,1.0,1.0,0.0
+without_psi_bound,1.5,0.687,0.9375,0.793,50.0
+without_psi_bound,2.0,0.687,0.9375,0.793,50.0
+without_psi_bound,2.5,0.687,0.9375,0.793,50.0
+without_psi_bound,3.0,0.687,0.9375,0.793,50.0

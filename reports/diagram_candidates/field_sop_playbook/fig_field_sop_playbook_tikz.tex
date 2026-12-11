@@ -1,0 +1,123 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext,newtxmath}
+\usepackage{amsmath}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,fit,backgrounds,calc,shapes.geometric}
+
+\definecolor{FillBlue}{HTML}{E8F1F8}
+\definecolor{EdgeBlue}{HTML}{4A7EB3}
+\definecolor{FillGreen}{HTML}{E9F5EE}
+\definecolor{EdgeGreen}{HTML}{3B8E6C}
+\definecolor{FillOrange}{HTML}{FDF0E6}
+\definecolor{EdgeOrange}{HTML}{D47A3A}
+\definecolor{FillRed}{HTML}{FBEAEA}
+\definecolor{EdgeRed}{HTML}{C24B4B}
+\definecolor{FillPurple}{HTML}{F1ECF7}
+\definecolor{EdgePurple}{HTML}{7A5EA8}
+\definecolor{FillGray}{HTML}{F7F8FA}
+\definecolor{EdgeGray}{HTML}{8D99AE}
+\definecolor{Ink}{HTML}{222222}
+\definecolor{ArrowInk}{HTML}{3B4252}
+
+\begin{document}
+\begin{tikzpicture}[
+  font=\footnotesize\color{Ink},
+  mblue/.style={rectangle, rounded corners=3.5pt, draw=EdgeBlue, fill=FillBlue, line width=0.85pt, inner sep=4pt, align=center, text=Ink},
+  mgreen/.style={rectangle, rounded corners=3.5pt, draw=EdgeGreen, fill=FillGreen, line width=0.85pt, inner sep=4.5pt, align=center, text=Ink},
+  morange/.style={rectangle, rounded corners=3.5pt, draw=EdgeOrange, fill=FillOrange, line width=0.85pt, inner sep=4.5pt, align=left, text=Ink},
+  mred/.style={rectangle, rounded corners=3.5pt, draw=EdgeRed, fill=FillRed, line width=0.85pt, inner sep=4.5pt, align=left, text=Ink},
+  mpurple/.style={rectangle, rounded corners=3.5pt, draw=EdgePurple, fill=FillPurple, line width=0.85pt, inner sep=5pt, align=left, text=Ink},
+  decision/.style={diamond, aspect=2.1, draw=EdgeOrange, fill=FillOrange, line width=0.9pt, inner sep=2pt, align=center, text=Ink, font=\scriptsize\bfseries},
+  zone/.style={rectangle, rounded corners=5pt, draw=EdgeGray, fill=FillGray, dashed, line width=0.8pt},
+  zonetitle/.style={font=\footnotesize\bfseries\color{Ink}, anchor=north west, inner sep=2pt},
+  arr/.style={-{Stealth[length=4.8pt,width=3.6pt]}, line width=0.9pt, color=ArrowInk, rounded corners=3pt}
+]
+
+% --- Phase 1: 6 Field Tools (Row 1, total span ~20.4 cm) ---
+\node[mblue, text width=2.92cm] (t1) at (0, 0) {\textbf{1. SfM Camera + Scale}\\[1.5pt]\scriptsize \$50 \,|\, $\pm 0.25\text{ mm}$\\[-0.5pt]3D cloud $z_{\text{raw}}(x,y)$};
+\node[mblue, text width=2.92cm, right=0.22cm of t1] (t2) {\textbf{2. Laser + Clinometer}\\[1.5pt]\scriptsize \$45 \,|\, $\pm 0.05^\circ$\\[-0.5pt]Tilt $\theta_{\text{macro}}$, $\mathbf{n}_{\text{riser}}$};
+\node[mblue, text width=2.92cm, right=0.22cm of t2] (t3) {\textbf{3. Contour + Caliper}\\[1.5pt]\scriptsize \$35 \,|\, $\pm 0.05\text{ mm}$\\[-0.5pt]Nosing $\kappa$, $w_{\max}$};
+\node[mblue, text width=2.92cm, right=0.22cm of t3] (t4) {\textbf{4. Leeb D / Shore D}\\[1.5pt]\scriptsize \$120 \,|\, $\pm 6\text{ HLD}$\\[-0.5pt]Hardness $H_L, H_{\text{edge}}$};
+\node[mblue, text width=2.92cm, right=0.22cm of t4] (t5) {\textbf{5. Roughness / Gloss}\\[1.5pt]\scriptsize \$45 \,|\, $\pm 0.2\,\mu\text{m}$\\[-0.5pt]$R_{a,\text{ctr}}, R_{a,\text{edge}}, \Delta_{\text{aniso}}$};
+\node[mblue, text width=2.92cm, right=0.22cm of t5] (t6) {\textbf{6. Macro + Color Card}\\[1.5pt]\scriptsize \$30 \,|\, $\pm 0.03\text{ mm}$\\[-0.5pt]$d_{\text{ring}}, \phi_{\text{LW}}, \Delta E_{\text{patina}}$};
+
+% --- Phase 2: Reconstruction Pipeline (Row 2) ---
+\node[mgreen, text width=4.35cm] (r1) at (0.75, -2.55) {
+  \textbf{2.1 Unworn-Margin Extraction}\\[1.5pt]
+  \scriptsize $\Omega_{\text{margin}}: x\in[0,\delta_x]\cup[W-\delta_x,W]$ or $y\in[0,\delta_y]$
+};
+\node[mgreen, text width=4.65cm, right=0.42cm of r1] (r2) {
+  \textbf{2.2 RANSAC + Huber Tilt Strip}\\[1.5pt]
+  \scriptsize 300+ iters + $\lambda_\perp(\mathbf{n}_{\text{tread}}\!\cdot\!\mathbf{n}_{\text{riser}})^2 \to z_{0,s}$
+};
+\node[mgreen, text width=4.45cm, right=0.42cm of r2] (r3) {
+  \textbf{2.3 Net Wear \& 6D Stats}\\[1.5pt]
+  \scriptsize $w_{\text{obs}} = \max(0, z_0 - z_{\text{raw}})$ $\to$ $\mathbf{S}(w_s)$
+};
+\node[mgreen, text width=4.35cm, right=0.42cm of r3] (r4) {
+  \textbf{2.4 Boundary \& Material Prep}\\[1.5pt]
+  \scriptsize Strip $\psi_{\text{bound}}(s)$; build $\mathbf{y}_{\text{mat}}$ vector
+};
+
+% --- Phase 3: Decision Tree (Left: x = -0.5 .. 8.3) & Tier A/B/C Matrix (Right: x = 11.4 .. 19.3) ---
+\node[decision, text width=1.85cm] (q1) at (-0.15, -5.35) {Depth\\$w_{\max}\!\ge\!3\text{ mm}$?};
+\node[decision, text width=1.85cm, right=0.52cm of q1] (q2) {Width\\$W\!\ge\!0.90\text{ m}$?};
+\node[decision, text width=2.0cm, right=0.52cm of q2] (q3) {Exposure +\\Prior Strong?};
+
+\node[mpurple, text width=8.95cm] (quad) at (3.05, -8.35) {
+  \textbf{4-Quadrant Active Observability Channels (Fixed $N_{\text{total}}$ Decoupling)}\\[2pt]
+  \scriptsize $\bullet$ \textbf{Outdoor Wide:} $g_1(w_{\text{edge}}) + g_2(\Delta t) + g_3(R_a) + g_4(\sigma_x, \pi_2)$ \hfill $\to$ \textbf{Tier A} ($\text{AUC}\!>\!0.98$)\\
+  $\bullet$ \textbf{Indoor Wide:} $g_1(\Delta E / H_{\text{edge}}) + g_2(\Delta t) + g_3(R_a) + g_4(\sigma_x)$ \hfill $\to$ \textbf{Tier A/B}\\
+  $\bullet$ \textbf{Outdoor Narrow:} $g_1(w_{\text{edge}}) + g_2(\Delta t) + g_3(R_a)$ \hfill $\to$ \textbf{Tier B}\\
+  $\bullet$ \textbf{Indoor Narrow:} $g_1(\Delta E / H_{\text{edge}}) + g_3(R_{a,\text{ctr}}\text{ polish vs. grit})$ \hfill $\to$ \textbf{Tier B/C} ($\text{AUC}\!>\!0.85$)
+};
+
+\node[mgreen, align=left, text width=7.9cm] (ta) at (15.15, -5.35) {
+  \textbf{Tier A: High-Confidence Quantitative (Rel. Err. $<15\%$)}\\[1.5pt]
+  \scriptsize \textit{Scope:} $w_{\max}\ge 3\text{ mm}$, clear geometry ($W\ge 0.90\text{ m}$ or clean tidal)\\[-0.5pt]
+  \textit{Outputs:} $\hat{\alpha}_{\text{up}}$, 4-regime ID ($\hat{m}, \hat{\boldsymbol{\pi}}, \mathcal{I}_{\text{counter}}$), 4-type renovations, $\ln BF > 2.3$
+};
+\node[morange, text width=7.9cm, below=0.38cm of ta] (tb) {
+  \textbf{Tier B: Moderate-Confidence Interval (Uncertainty $15\text{--}30\%$)}\\[1.5pt]
+  \scriptsize \textit{Scope:} Indoor/narrow ($W<0.90\text{ m}$), or moderate edge/prior calibration\\[-0.5pt]
+  \textit{Outputs:} $\hat{N}_{\text{total}}$ ($H_L$-calibrated), wood $\hat{A}_{\text{tree}}$, $\hat{T}_{\text{stair}}$ CI ($\text{RI}\in[0.45,0.75]$), Burst/Sparse
+};
+\node[mred, text width=7.9cm, below=0.38cm of tb] (tc) {
+  \textbf{Tier C: Strong-Prior Dependent ($\text{RI}<0.45$ Caution)}\\[1.5pt]
+  \scriptsize \textit{Scope:} Indoor narrow granite, shallow wear ($w_{\max}<1\text{ mm}$), weak prior\\[-0.5pt]
+  \textit{Action:} Report wide Bayesian CI; flag low $\text{RI}$; require archival/quarry anchor
+};
+
+% --- Background Containers ---
+\begin{scope}[on background layer]
+  \node[zone, fit=(t1)(t6), inner xsep=7pt, inner ysep=10pt, yshift=7pt] (z1) {};
+  \node[zonetitle] at ($(z1.north west)+(0.12,-0.04)$) {Phase 1: Low-Cost Nondestructive Field SOP (2 Persons \,|\, $\sim$45 min / 20 Steps \,|\, Total \$325 $<\$350$)};
+
+  \node[zone, fit=(r1)(r4), inner xsep=7pt, inner ysep=10pt, yshift=7pt] (z2) {};
+  \node[zonetitle] at ($(z2.north west)+(0.12,-0.04)$) {Phase 2: Unworn-Margin Tilt Stripping \& Physical Feature Extraction};
+
+  \node[zone, fit=(q1)(quad)(ta)(tc), inner xsep=7pt, inner ysep=10pt, yshift=7pt] (z3) {};
+  \node[zonetitle] at ($(z3.north west)+(0.12,-0.04)$) {Phase 3: Archaeologist Diagnostic Decision Tree \& Tier A/B/C Reliability Matrix};
+\end{scope}
+
+% --- Clean Orthogonal Arrows (Zero Crossing Over Boxes) ---
+\draw[arr] ($(z1.south)+(0,0)$) -- ($(z2.north)+(0,0)$);
+\draw[arr] (r1.east) -- (r2.west);
+\draw[arr] (r2.east) -- (r3.west);
+\draw[arr] (r3.east) -- (r4.west);
+\draw[arr] ($(z2.south)+(-6.8,0)$) -- ++(0,-0.32) -| (q1.north);
+
+\draw[arr, color=EdgeGreen] (q1.east) -- node[above, font=\scriptsize, text=EdgeGreen] {Yes} (q2.west);
+\draw[arr, color=EdgeGreen] (q2.east) -- node[above, font=\scriptsize, text=EdgeGreen] {Yes} (q3.west);
+\draw[arr, color=EdgeGreen] (q3.east) -- node[pos=0.45, above, font=\scriptsize, text=EdgeGreen] {Strong} (ta.west);
+
+% Route q2 -> Tier B cleanly through channel above quad box, with label inside open corridor
+\draw[arr, color=EdgeOrange] (q2.south) -- ++(0,-0.45) -- node[midway, above, font=\scriptsize, text=EdgeOrange] {Indoor / Narrow} ++(6.0,0) |- (tb.west);
+
+% Route q1 -> Tier C cleanly through dedicated corridor x = 8.45, label in open corridor x=8.45..11.0
+\draw[arr, color=EdgeRed] (q1.south) -- ++(0,-0.78) -| (8.45,-8.65) |- node[pos=0.68, above, font=\scriptsize, text=EdgeRed] {$w_{\max}<1\text{ mm}$} (tc.west);
+
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,108 @@
+\section[子问题三：材料溯源、四维解耦与决策手册]{子问题三：材料来源溯源、四维对称性破缺与考古决策手册}
+
+\subsection{模块 5.1：石材采石场溯源与正交各向异性木材原木树龄（\texorpdfstring{$A_{\mathrm{tree}}$}{A\_tree}）鉴定}
+\paragraph{石材采石场多维物性贝叶斯因子。} 针对石材阶梯，由各候选采石场 $Q_j$ 的无损物性向量 $\boldsymbol{\xi}_{\mathrm{stone}}=(\ln k_{\mathrm{eff}}, H_L, \Delta_{\mathrm{aniso}})^\top$ 构建多元高斯先验 $\mathcal{N}(\boldsymbol{\mu}_{Q_j}, \boldsymbol{\Sigma}_{Q_j})$~\cite{archard1953,rabinowicz1995,aoki2007}，计算原采石场假说相对于备选源的边缘似然比：
+\begin{equation}
+  BF_{j0} = \frac{\mathcal{N}\big(\hat{\boldsymbol{\xi}}_{\mathrm{obs}};\, \boldsymbol{\mu}_{Q_j},\, \boldsymbol{\Sigma}_{Q_j}+\boldsymbol{\Sigma}_{\mathrm{est}}\big)}{\mathcal{N}\big(\hat{\boldsymbol{\xi}}_{\mathrm{obs}};\, \boldsymbol{\mu}_{Q_0},\, \boldsymbol{\Sigma}_{Q_0}+\boldsymbol{\Sigma}_{\mathrm{est}}\big)}.
+  \label{eq:bayes_factor}
+\end{equation}
+全样本 23 组石材测试（20 组跨 5 采石场合成样本 + 3 组历史遗产）溯源准确率达 \textbf{100.0\%}（最小真值 $\ln BF = \mathbf{2.8469}>2.3$）。表~\ref{tab:stone_wood} 与图~\ref{fig:mat}(a--b) 显示，比萨原装台阶强匹配圣朱利亚诺大理岩（$\ln BF=\mathbf{10.9464}$），第 12--13 级修补台阶以 $\ln BF=\mathbf{11.8749}$ 锁定外来\textbf{卡拉拉白大理岩}（原假设 $p=2.2\times 10^{-5}$），威尔斯大教堂台阶强匹配 Doulting 鲕粒石灰岩（$\ln BF=\mathbf{54.7033}$）。
+
+\paragraph{正交各向异性木材年轮搓板起伏（$A_{\mathrm{tree}}$ 与 $T_{\mathrm{stair}}$ 解耦）。} 顺纹铺设的木质踏面在长期踩踏下因早材（EW）与晚材（LW）密度硬度差形成稳态\textbf{年轮搓板状微起伏}~\cite{ross2021}：
+\begin{equation}
+  \Delta z_{\mathrm{ring}}(A_{\mathrm{tree}}) = c_{\mathrm{bridge}}\, d_{\mathrm{ring}}(A_{\mathrm{tree}})\,\frac{H_{\mathrm{LW}}-H_{\mathrm{EW}}}{H_{\mathrm{LW}}+H_{\mathrm{EW}}}\tanh\!\left(\frac{\bar{w}_{\mathrm{obs}}}{w_{\mathrm{sat}}}\right),
+  \label{eq:washboard}
+\end{equation}
+其中原木砍伐树龄 $A_{\mathrm{tree}}$ 控制平均年轮间距 $d_{\mathrm{ring}}(A_{\mathrm{tree}})$ 与晚材比 $\phi_{\mathrm{LW}}(A_{\mathrm{tree}})$，而楼梯服役年限 $T_{\mathrm{stair}}$ 单独驱动纤维素老化衰减 $\eta_{\mathrm{age}}(T_{\mathrm{stair}})=e^{-\gamma_{\mathrm{deg}}T_{\mathrm{stair}}}$。图~\ref{fig:mat}(c--d) 显示年轮微起伏拟合平均 $R^2=\mathbf{0.9682}$，树种鉴别 $\ln BF$ 达 $\mathbf{988.86}$（橡木）与 $\mathbf{2393.68}$（赤松），精准反演出原装欧洲橡木树龄 $\hat{A}_{\mathrm{tree}}=\mathbf{139.98\text{ yr}}$（$T_{\mathrm{stair}}=260\text{ yr}$）及第 7--8 级赤松修补踏面树龄 $\hat{A}_{\mathrm{tree}}=\mathbf{27.99\text{ yr}}$（$T_{\mathrm{rep}}=105.8\text{ yr}$），全跨度绝对误差 $<0.04\text{ yr}$。
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=0.98\textwidth]{../../figures/fig6_material_provenance_wood_rings.pdf}
+  \caption{\textbf{石材采石场溯源与木材原木树龄 $A_{\mathrm{tree}}$ 解耦。} (a) 采石场 95\% 置信椭圆分离比萨原材、比萨卡拉拉修补材与威尔斯石灰岩。(b) 对数贝叶斯因子全面越过 $\ln BF=2.3$ 强证据红线。(c) 早晚材阴影带对比古建橡木（$A_{\mathrm{tree}}=140\text{ yr}$）与赤松（$28\text{ yr}$）搓板状微起伏。(d) $A_{\mathrm{tree}}$ 精准反演不受服役年限 $T_{\mathrm{stair}}$ 干扰。}
+  \label{fig:mat}
+\end{figure}
+
+\begin{table}[tbp]
+  \centering
+  \caption{历史遗产石材采石场与木材树种及原木树龄（$A_{\mathrm{tree}}$）溯源汇总。}
+  \label{tab:stone_wood}
+  \footnotesize\setlength{\tabcolsep}{4pt}
+  \resizebox{\textwidth}{!}{%
+  \begin{tabular}{@{}llccccc@{}}
+    \toprule
+    \rowcolor{mcmnavy!8}
+    \textbf{遗产材质基准} & \textbf{匹配来源 / 树种} & $\ln BF$ & \textbf{真实 $A_{\mathrm{tree}}$} & $\hat{A}_{\mathrm{tree}}$ \textbf{(yr)} & $T_{\mathrm{stair}}$ \textbf{(yr)} & \textbf{搓板 $R^2$} \\
+    \midrule
+    比萨原装阶梯 & 圣朱利亚诺大理岩 & \textbf{10.95} & -- & -- & 650.7 & -- \\
+    比萨修补阶 (12--13 级) & 卡拉拉白大理岩（外源） & \textbf{11.87} & -- & -- & $\sim 120$ & -- \\
+    威尔斯大教堂阶梯 & Doulting 鲕粒石灰岩 & \textbf{54.70} & -- & -- & 761.6 & -- \\
+    \rowcolor{mcmteal!10}
+    古建橡木原阶 & 老龄欧洲橡木（\textit{Q.~robur}） & \textbf{988.86} & 140.0 & \textbf{139.98} & 260.0 & 0.9588 \\
+    古建赤松换阶 (7--8 级) & 幼龄赤松（\textit{P.~sylvestris}） & \textbf{2393.68} & 28.0 & \textbf{27.99} & 100.0 & 0.9831 \\
+    \bottomrule
+  \end{tabular}}
+\end{table}
+
+\subsection{模块 5.2：全场景四维对称性破缺体制解耦}
+线性磨损体积仅锁定双曲退化流形 $\mathcal{M}_{\mathrm{deg}} = \{(T_{\mathrm{stair}}, N_{\mathrm{daily}}): T_{\mathrm{stair}}\cdot N_{\mathrm{daily}} = \hat{N}_{\mathrm{total}}/(365\,\nu_{\mathrm{trip}})\}$。为在包含\textbf{室内封闭梯}与\textbf{窄螺旋梯}在内的全部建筑场景中彻底打破这一退化，我们引入四个正交物理观测量：
+\begin{enumerate}[leftmargin=1.5em]
+  \item \textbf{泛化边缘时间时钟（$g_1$）：} 室外采用边缘微风化蚀刻 $w_{\mathrm{edge}}(T_{\mathrm{stair}})=r_{\mathrm{weath}}T_{\mathrm{stair}}^{\alpha_w}$，室内采用氧化包浆色差 $\Delta E_{\mathrm{patina}}(T_{\mathrm{stair}})$ 与木材边缘自然老化硬度比 $H_{\mathrm{edge}}/H_0=e^{-\gamma_{\mathrm{deg}}T_{\mathrm{stair}}}$，直接锚定时间轴。
+  \item \textbf{踩踏间隔表层软化耦合（$g_2$）：} 长时稀疏间隔 $\Delta t=1/\lambda_{\mathrm{daily}}$ 允许表层吸湿碳酸化薄层反复生成并剥离，放大有效磨损率 $k_{\mathrm{eff}}(\lambda_{\mathrm{daily}},q)$。
+  \item \textbf{二体抛光 vs.\ 三体磨粒粗糙度（$g_3$，室内窄梯强有效！）：} 短时高密人群携带外源砂砾形成三体切削（$R_a\approx 2.2\text{--}5.5\,\mu\mathrm{m}$），而长时稀疏通行以二体柔性抛光包浆为主（$R_a\approx 0.4\text{--}1.0\,\mu\mathrm{m}$）。
+  \item \textbf{拥挤横向展宽效应（$g_4$，宽梯信号）：} 高瞬时客流诱发侧向避让，展宽 $\sigma_x^2(q,W)$ 并降低横向峰度 $\mathrm{Kurt}_x$。
+\end{enumerate}
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=0.98\textwidth]{../../figures/fig7_4d_symmetry_breaking_decoupling.pdf}
+  \caption{\textbf{等总步数 $N_{\mathrm{total}}=1.5\times 10^7$ 下的四维双曲对称性破缺解耦。} (a) 正交通道 $g_1$（边缘时钟）、$g_3$（粗糙度 $R_a$）与 $g_4$（拥挤阈值）交汇锁定短时暴增 vs.\ 长时稀疏体制。(b) 四维联合与粗糙度 $g_3$ 在室内窄梯上维持 $\mathrm{AUC}=1.00$，彻底挽救传统室外风化时钟的失效。(c) 四象限 AUC 全景对比。}
+  \label{fig:4d}
+\end{figure}
+
+如表~\ref{tab:4d} 与图~\ref{fig:4d} 所示，在 320 组等总步数（$N_{\mathrm{total}}=1.5\times 10^7$）四象限压力测试中，传统室外风化基线在室内跌至 $\mathrm{AUC}=0.6322\text{--}0.7622$，纯横向展宽在窄梯退化为 $0.5000$，而四维联合架构在全部四象限保持 \textbf{AUC = 1.0000}，并将 $T_{\mathrm{stair}}$ 95\% 可信区间收窄 \textbf{73.97\%--92.45\%}。
+
+\begin{table}[tbp]
+  \centering
+  \caption{等累计步数（$N_{\mathrm{total}}=1.5\times 10^7$）下四象限客流体制解耦性能表。}
+  \label{tab:4d}
+  \footnotesize\setlength{\tabcolsep}{4pt}
+  \resizebox{\textwidth}{!}{%
+  \begin{tabular}{@{}lcccccc@{}}
+    \toprule
+    \rowcolor{mcmnavy!8}
+    \textbf{建筑象限（各 $n=80$）} & \textbf{四维联合 AUC} & \textbf{纯边缘基线 AUC} & \textbf{粗糙度 $g_3$ AUC} & \textbf{短时暴增 $\mathrm{LPO}$} & \textbf{长时稀疏 $\mathrm{LPO}$} & \textbf{区间收缩率 (\%)} \\
+    \midrule
+    室外宽梯 & \textbf{1.0000} & 1.0000 & 1.0000 & +95.03 & $-338.40$ & 91.26 \\
+    室内宽梯 & \textbf{1.0000} & 0.6322 & 1.0000 & +59.17 & $-45.35$ & 75.45 \\
+    室外窄梯 & \textbf{1.0000} & 1.0000 & 1.0000 & +83.07 & $-259.20$ & 92.45 \\
+    \rowcolor{mcmteal!10}
+    室内窄梯 & \textbf{1.0000} & 0.7622 & \textbf{1.0000} & +48.97 & $-42.34$ & 73.97 \\
+    \bottomrule
+  \end{tabular}}
+\end{table}
+
+\subsection{模块 5.3：分场景考古可辨识度分级手册}
+结合 16 种“环境 $\times$ 梯宽 $\times$ 磨深 $\times$ 先验”现场组合，表~\ref{tab:playbook_tiers} 将结论可靠性划分为 \textbf{Tier~A}（$<15\%$ 误差高精度）、\textbf{Tier~B}（15--28\% 区间估计）与 \textbf{Tier~C}（$w_{\max}<1\text{ mm}$ 室内极窄花岗岩梯，$\mathrm{RI}<0.45$ 预警，需结合档案锚定）。
+
+\begin{table}[tbp]
+  \centering
+  \caption{面向考古现场的条件分级可辨识度决策矩阵（Tier A/B/C）。}
+  \label{tab:playbook_tiers}
+  \footnotesize\setlength{\tabcolsep}{4pt}
+  \resizebox{\textwidth}{!}{%
+  \begin{tabular}{@{}lllllc@{}}
+    \toprule
+    \rowcolor{mcmnavy!8}
+    \textbf{可靠性分级} & \textbf{现场工况} & \textbf{磨深 / 先验条件} & \textbf{高置信可反演指标} & \textbf{建议携带工具} & \textbf{误差上限 (\%)} \\
+    \midrule
+    \rowcolor{mcmteal!10}
+    Tier A & 室外宽梯（$>1.1\text{ m}$） & 深磨（$\ge 15\text{ mm}$）/ 强先验 & $\alpha_{\mathrm{up}}, m, \pi, \mathcal{I}_{\mathrm{cnt}}, N_{\mathrm{total}}, \ln BF$, 修缮, $T_{\mathrm{stair}}, N_{\mathrm{daily}}$ & 全套 6 工具 (\$325) & 8.0 \\
+    Tier A & 半敞开纪念梯（比萨/威尔斯） & 深磨 / 中等先验 & $\alpha_{\mathrm{up}}, m, \mathcal{I}_{\mathrm{cnt}}, N_{\mathrm{total}}, \ln BF$, 分期变点, $T_{\mathrm{stair}}$ & 工具 1--5 (\$295) & 11.0--12.0 \\
+    Tier A & 室内双期古木梯 & 中等（$3\text{--}15\text{ mm}$）/ 中先验 & $\alpha_{\mathrm{up}}, N_{\mathrm{total}}$, 树种 $BF$, $A_{\mathrm{tree}}$, $\Delta z_{\mathrm{ring}}$, $T_{\mathrm{stair}}$ & 工具 1--4, 6 (\$280) & 12.0 \\
+    Tier B & 室内窄螺旋梯 & 中等（$3\text{--}15\text{ mm}$）/ 弱先验 & $\alpha_{\mathrm{up}}, m=1, N_{\mathrm{total}}$ ($H_L$校准), $R_a$ 体制判别 & 全套 6 工具 (\$325) & 22.0--28.0 \\
+    Tier B & 室外浅磨石梯 & 浅磨（$<3\text{ mm}$）/ 强先验 & $N_{\mathrm{total}}, \ln BF, R_a$ 体制, $w_{\mathrm{edge}}$ 时钟 & 工具 1--5 (\$295) & 26.0 \\
+    \rowcolor{mcmcrimson!8}
+    Tier C & 室内极窄花岗岩梯 & 微磨（$<1\text{ mm}$）/ 弱先验 & 仅采石场 $\ln BF$ ($H_L\approx 760$) 与 $N_{\mathrm{total}}$ 下界 & 工具 1--4 (\$250) & 48.0--65.0 \\
+    \bottomrule
+  \end{tabular}}
+\end{table}

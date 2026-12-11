@@ -1,0 +1,40 @@
+\section[Conclusions \& Field Memo]{Conclusions and Archaeologist Field Guidance}
+
+\subsection{Summary of Findings}
+We established \textbf{CHRONO-WEAR}, a non-destructive physical-statistical framework connecting portable \$325 surface measurements to quantitative architectural history. Across controlled digital-twin benchmarks and three monumental literature cases (Leaning Tower of Pisa, Wells Cathedral Chapter House, and historic European oak stairs), the framework removes settlement tilt down to $0.0175^\circ$ error, recovers cumulative traffic within $1.96\%$ MAPE, classifies four 2D traffic regimes with $100\%$ accuracy, dates stairs with $96.0\%$ 95\% credible-interval coverage, achieves $\mathrm{F1}=1.000$ across four repair archetypes (including Wells's 1275/1460~AD Step~19 changepoint), traces stone quarries and biological tree age $A_{\mathrm{tree}}$ ($\ln BF \ge 2.85$, washboard $R^2=0.9682$), and decouples burst from sparse daily crowds across all four environmental-width quadrants ($\mathrm{AUC}=1.0000$).
+
+\clearpage
+\subsection[Archaeologist Field Guidance]{Executive Memorandum: Field Guidance for Archaeologists}
+
+\begin{tcolorbox}[
+  colback=mcmnavy!3,
+  colframe=mcmnavy,
+  boxrule=1.0pt,
+  arc=3pt,
+  left=7pt, right=7pt, top=4pt, bottom=4pt,
+  title={\textbf{\small MEMORANDUM \quad|\quad CHRONO-WEAR Archaeological Field Protocol \& Decision Guide}},
+  coltitle=white,
+  fonttitle=\sffamily
+]
+\footnotesize
+\noindent\textbf{To:} Monument Conservation \& Excavation Teams \hfill \textbf{Equipment Budget:} \$325 (6 Portable Tools, 45~min / 20 Steps)\\
+\textbf{Subject:} Non-Destructive Staircase Survey SOP and Reliability Boundaries
+
+\vspace{0.2em}
+\begin{enumerate}[leftmargin=1.35em, itemsep=1.2pt, topsep=1.5pt]
+  \item \textbf{Never Use a Level Plane as Reference:} Always capture multi-view SfM images extending to wall margins ($\Omega_{\mathrm{margin}}$) and riser faces; apply RANSAC+Huber plane fitting to eliminate structural tilt before computing wear volume (preventing $>500\%$--$900\%$ bias).
+  \item \textbf{Always Inspect 2D Lane-Direction Coupling:} On flights wider than $0.90\text{ m}$, compute left-vs.-right half-tread longitudinal centroids ($\mathcal{I}_{\mathrm{counter}}$) and nosing curvature differentials rather than 1D averages to distinguish simultaneous counterflow from side-by-side tidal traffic.
+  \item \textbf{Strip End-Step Gait Transitions Before Flagging Repairs:} Normalize volume profiles by $\psi_{\mathrm{bound}}(s)$ so heavy entry/exit steps ($s=1,2,S$) are not misclassified as replacements; combine $Z_V$, $\Delta\gamma_y$, $\Delta H_L$, and spatial Laplacians to separate replacements, $180^\circ$ flips, mortar patches, and phased expansions.
+  \item \textbf{Pair Roughness ($R_a$) with Patina/Edge Clocks Indoors:} Inside enclosed or narrow stairwells, optical roughness comparator readings separate 3-body crowd grit from 2-body sparse polishing, breaking the $N_{\mathrm{daily}}\cdot T_{\mathrm{stair}}$ ambiguity even when lateral crowd spread vanishes.
+  \item \textbf{Respect Reliability Tiers (A/B/C):} Report quantitative point estimates under Tier~A ($<15\%$ err.), calibrated intervals under Tier~B (15--30\%), and flag shallow micro-worn granite ($w_{\max}<1\text{ mm}$) as Tier~C requiring archival or quarry anchors.
+\end{enumerate}
+\end{tcolorbox}
+
+Figure~\ref{fig:playbook} integrates the six-tool field kit, RANSAC+Huber reconstruction pipeline, and site-condition diagnostic tiers into an operational field workflow.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.82\textwidth]{../../figures/fig_field_sop_playbook.pdf}
+  \caption{\textbf{Portable non-destructive field SOP and archaeologist Tier A/B/C diagnostic playbook.} Top: \$325 six-tool survey kit. Middle: three-stage RANSAC+Huber surface reconstruction and 6D morphological fingerprinting. Bottom: site-condition diagnostic matrix routing wear regimes and stair geometry into confidence tiers and active 4D decoupling channels.}
+  \label{fig:playbook}
+\end{figure}
